@@ -9,7 +9,11 @@
   "orientation": "portrait",
   "background_color": "#F8FAFC",
   "theme_color": "#10B981",
-  "categories": ["health", "medical", "lifestyle"],
+  "categories": [
+    "health",
+    "medical",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
