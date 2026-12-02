@@ -5,7 +5,7 @@
   "description": "Votre compagnon quotidien pour apaiser et comprendre le Syndrome de l'Intestin Irritable (SII).",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#F8FAFC",
   "theme_color": "#10B981",
@@ -33,5 +33,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
