@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digestiv-v2-green';
+const CACHE_NAME = 'digestiv-v3-green';
 const ASSETS = [
   './',
   './index.html',
