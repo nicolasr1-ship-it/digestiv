@@ -4,6 +4,7 @@
     "namespace": "android_app",
     "package_name": "fr.digestiv.app",
     "sha256_cert_fingerprints": [
+      "64:B6:6C:F8:E7:CD:AA:38:91:CB:AE:2E:0F:7A:D0:E8:09:39:20:0D:DE:FE:EA:0F:2D:97:3B:43:3C:EE:F9:FB",
       "B9:D0:BA:50:AD:65:6D:DC:AE:41:19:F4:F9:2E:34:21:75:B2:A0:2F:4C:B1:56:70:5F:DF:3E:81:E8:DA:9D:79",
       "8D:BD:A1:91:4C:C0:E5:B3:E2:C9:ED:CF:A2:47:8B:B6:F2:91:09:5F:A4:D9:DE:F5:12:4A:DC:12:50:DD:AB:0F"
     ]
