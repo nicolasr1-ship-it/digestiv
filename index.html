@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#10B981">
     <link rel="icon" type="image/png" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-512.png">
-    <title>Digestiv - Suivi et Bien-être Digestif</title>
+    <title>Digestiv - Suivi et Corrélations SII</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -166,7 +166,7 @@
                         </button>
                     </div>
                     <p class="text-emerald-50/95 text-xs leading-relaxed mb-4">
-                        Enregistrez vos ressentis, votre transit et vos habitudes chaque jour pour repérer ce qui vous apaise ou vous irrite.
+                        Enregistrez vos ressentis, votre transit et vos facteurs chaque jour pour repérer ce qui vous apaise ou vous irrite.
                     </p>
                     <div class="space-y-2.5">
                         <button onclick="openCheckinModal()" class="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-sm active:scale-[0.99]">
@@ -195,34 +195,20 @@
                     </div>
                 </div>
 
-                <!-- Bulle Météo Intestinale (Navigable / Swipeable) & Série Quotidienne -->
+                <!-- Bulle Météo Intestinale & Série Quotidienne -->
                 <div class="app-bubble p-4 space-y-3.5">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between">
                         <div>
                             <h3 class="font-bold text-slate-800 text-sm">🌤️ Météo Intestinale & Série</h3>
-                            <p class="text-[10px] text-slate-500 font-medium" id="weather-range-label">7 derniers jours</p>
+                            <p class="text-[10px] text-slate-400" id="weather-since-label">Depuis votre installation</p>
                         </div>
-                        <div class="flex items-center gap-1 bg-softGray border border-slate-200/80 rounded-xl p-1">
-                            <button type="button" onclick="shiftWeatherOffset(7)" id="btn-weather-prev" title="Semaine précédente" aria-label="Semaine précédente" class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold text-xs flex items-center justify-center shadow-2xs transition active:scale-95">
-                                ‹
-                            </button>
-                            <button type="button" onclick="resetWeatherOffset()" id="btn-weather-today" title="Revenir à aujourd'hui" class="px-2 h-7 rounded-lg text-[10px] font-bold text-slate-600 hover:text-emerald-700 transition hidden">
-                                Aujourd'hui
-                            </button>
-                            <button type="button" onclick="shiftWeatherOffset(-7)" id="btn-weather-next" title="Semaine suivante" aria-label="Semaine suivante" disabled class="w-7 h-7 rounded-lg bg-white text-slate-400 font-bold text-xs flex items-center justify-center shadow-2xs transition opacity-40 cursor-not-allowed">
-                                ›
-                            </button>
-                        </div>
+                        <span class="text-[10px] font-medium bg-softGray text-slate-500 px-2.5 py-1 rounded-full">Touchez un jour</span>
                     </div>
 
-                    <!-- Zone swipeable des 7 jours -->
-                    <div id="weather-swipe-zone" class="touch-pan-y select-none">
+                    <!-- Météo des 7 derniers jours -->
+                    <div>
                         <div id="weekly-weather-grid" class="grid grid-cols-7 gap-1.5 text-center"></div>
-                        <div class="flex items-center justify-between mt-2 px-0.5">
-                            <span class="text-[9px] text-slate-400">⇄ Glissez ou utilisez ‹ › pour explorer</span>
-                            <span class="text-[9px] text-slate-400">Touchez un jour</span>
-                        </div>
-                        <div id="day-detail-banner" class="mt-2.5 p-3 bg-softGray/90 border border-slate-200/70 rounded-2xl text-xs text-slate-600 hidden"></div>
+                        <div id="day-detail-banner" class="mt-3 p-3 bg-softGray/90 border border-slate-200/70 rounded-2xl text-xs text-slate-600 hidden"></div>
                     </div>
 
                     <!-- Série quotidienne intégrée -->
@@ -255,16 +241,11 @@
             <!-- ONGLET 2 : ANALYSES & CORRÉLATIONS                              -->
             <!-- =============================================================== -->
             <div id="tab-stats" class="space-y-4 hidden">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <h2 class="font-bold text-slate-900 text-lg">Analyses & Corrélations</h2>
-                        <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-                            Repérez clairement vos tendances, vos déclencheurs et vos alliés digestifs.
-                        </p>
-                    </div>
-                    <button type="button" onclick="openFactorsLegendModal()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 transition flex items-center gap-1">
-                        <span>💡</span><span>Guide</span>
-                    </button>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-lg">Analyses & Corrélations</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
+                        Visualisez l'évolution de vos symptômes, votre transit (Bristol) et les facteurs ou duos associés à vos crises et accalmies.
+                    </p>
                 </div>
 
                 <!-- ÉTAT PÉDAGOGIQUE DÉBUTANT (< 5 bilans enregistrés) -->
@@ -289,16 +270,12 @@
 
                 <!-- ÉTAT COMPLET (>= 5 bilans enregistrés) -->
                 <div id="stats-full-view" class="space-y-4 hidden">
-                    <!-- Synthèse Clé Pédagogique en 1 coup d'œil -->
-                    <div id="stats-smart-insight" class="app-bubble bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/80 border-emerald-200/70 p-4 space-y-1.5"></div>
-
                     <!-- Graphique Courbe -->
                     <div class="app-bubble p-4">
-                        <div class="flex items-center justify-between mb-1">
-                            <h3 class="font-bold text-slate-800 text-sm">📈 Évolution des symptômes</h3>
-                            <span class="text-[10px] text-slate-400">7 derniers bilans (0-10)</span>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-800 text-sm">📈 Douleur, Ballonnements & Gaz</h3>
+                            <span class="text-[10px] text-slate-400">Échelle 0-10</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mb-2">Plus la courbe descend vers 0, plus votre confort digestif s'améliore.</p>
                         <div class="chart-container">
                             <canvas id="trendChart"></canvas>
                         </div>
@@ -307,52 +284,36 @@
                     <!-- Répartition Échelle de Bristol -->
                     <div class="app-bubble p-4 space-y-3">
                         <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-slate-800 text-sm">🚽 Répartition du Transit (Bristol)</h3>
+                            <h3 class="font-bold text-slate-800 text-sm">🚽 Répartition du Transit (Bristol 1-7)</h3>
                             <span class="text-[10px] text-slate-400" id="bristol-total-label">0 bilan</span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Les <strong>types 3 et 4</strong> correspondent à un transit équilibré. Les types 1-2 indiquent une tendance lente et 6-7 un transit accéléré.</p>
                         <div id="bristol-distribution-list" class="space-y-2"></div>
                     </div>
 
-                    <!-- Score d'Impact Réel (Uniquement les facteurs pertinents, sans les neutres) -->
-                    <div class="app-bubble p-4 space-y-3">
+                    <!-- Score d'Impact Réel (Différentiel Crise vs Calme) -->
+                    <div class="app-bubble p-4 space-y-3.5">
                         <div class="flex items-center justify-between">
                             <h3 class="font-bold text-slate-800 text-sm">🎯 Score d'Impact Réel</h3>
-                            <span class="text-[10px] bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold">Facteurs marquants</span>
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold">Crise vs Calme</span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Seuls les facteurs ayant un <strong>impact significatif</strong> (irritants ou protecteurs) sont affichés ici ; les habitudes neutres sont automatiquement masquées pour plus de clarté.
+                            Compare le taux de crise <strong>avec</strong> ce facteur par rapport au taux <strong>sans</strong> ce facteur (isole les vrais déclencheurs des habitudes neutres).
                         </p>
-                        <div id="correlations-list" class="space-y-2.5"></div>
+                        <div id="correlations-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Historique Visuel (10 derniers bilans + bouton Calendrier ludique) -->
-                    <div class="app-bubble p-4 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <h3 class="font-bold text-slate-800 text-sm">🗓️ 10 derniers bilans</h3>
-                                <p class="text-[10px] text-slate-400">Touchez une case pour consulter ou modifier</p>
+                    <!-- Historique Visuel -->
+                    <div class="app-bubble p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-slate-800 text-sm">🗓️ Historique de vos bilans</h3>
+                            <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
+                                <span class="w-2.5 h-2.5 rounded-sm bg-success/40 inline-block"></span>Calme
+                                <span class="w-2.5 h-2.5 rounded-sm bg-warning/50 inline-block"></span>Modéré
+                                <span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span>Crise
                             </div>
-                            <button type="button" onclick="openHistoryCalendarModal()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95 shrink-0">
-                                <span>📆</span><span>Calendrier complet</span>
-                            </button>
                         </div>
-                        <div class="flex items-center gap-3 text-[10px] text-slate-500 bg-softGray/80 px-3 py-1.5 rounded-xl">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-success/40 inline-block"></span>Calme (0-3)</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-warning/50 inline-block"></span>Modéré (4-6)</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span>Crise (7-10)</span>
-                        </div>
-                        <div id="monthly-heatmap" class="grid grid-cols-5 gap-2"></div>
+                        <div id="monthly-heatmap" class="grid grid-cols-7 gap-1.5"></div>
                     </div>
-                </div>
-
-                <!-- Encart compact : Comprendre Déclencheurs vs Guérisseurs -->
-                <div class="bg-white/90 border border-slate-200/80 rounded-2xl px-3.5 py-2.5 flex items-start gap-2.5 text-[11px] text-slate-600 leading-snug">
-                    <span class="text-sm shrink-0 mt-0.5">🧭</span>
-                    <p>
-                        <strong class="text-amber-800">Déclencheur :</strong> facteur que vous suspectez d'irriter votre ventre.
-                        <strong class="text-emerald-700 ml-1">Guérisseur :</strong> habitude que vous jugez apaisante pour vous.
-                    </p>
                 </div>
 
                 <!-- RADAR DES COMBOS DÉCLENCHEURS -->
@@ -365,7 +326,6 @@
                                 ?
                             </button>
                         </div>
-                        <span class="text-[10px] text-amber-700 font-semibold">Duos irritants</span>
                     </div>
                     <div id="combos-radar-container"></div>
                 </div>
@@ -380,7 +340,6 @@
                                 ?
                             </button>
                         </div>
-                        <span class="text-[10px] text-emerald-700 font-semibold">Duos apaisants</span>
                     </div>
                     <div id="healing-combos-radar-container"></div>
                 </div>
@@ -411,9 +370,9 @@
             <!-- =============================================================== -->
             <div id="tab-community" class="space-y-4 hidden">
                 <div>
-                    <h2 class="font-bold text-slate-900 text-lg">📚 Ressources Santé & Digestion</h2>
+                    <h2 class="font-bold text-slate-900 text-lg">📚 Ressources Médicales SII</h2>
                     <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-                        Référentiels médicaux, nutrition pauvre en FODMAP, axe cerveau-intestin, solutions validées et associations de patients.
+                        Référentiels cliniques internationaux, nutrition FODMAP, axe cerveau-intestin, traitements validés et associations de patients.
                     </p>
                 </div>
 
@@ -449,7 +408,7 @@
                             <h3 class="font-bold text-slate-900 text-base" id="profile-user-title">Mon Espace Digestiv</h3>
                             <button onclick="openUserNameModal()" class="text-[11px] text-emerald-700 font-semibold hover:underline">✏️ Prénom</button>
                         </div>
-                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi digestif personnel • 100% Hors-ligne</p>
+                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi personnel SII • 100% Hors-ligne</p>
                         <span class="inline-block mt-1 text-[10px] bg-success/15 text-success font-semibold px-2 py-0.5 rounded-full" id="total-entries-badge">0 bilan enregistré</span>
                     </div>
                 </div>
@@ -471,7 +430,7 @@
                 <!-- Bulle Rapport PDF Médecin -->
                 <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-[1.75rem] p-5 shadow-lg space-y-3.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] bg-white/15 px-2.5 py-1 rounded-full text-emerald-200 font-medium">🩺 Synthèse Consultation</span>
+                        <span class="text-[11px] bg-white/15 px-2.5 py-1 rounded-full text-emerald-200 font-medium">🩺 Synthèse Gastro-entérologue</span>
                         <span class="text-lg">📄</span>
                     </div>
                     <h3 class="font-bold text-base">Rapport Clinique de Suivi</h3>
@@ -524,7 +483,7 @@
 
         </main>
 
-        <!-- Barre de Navigation Inférieure Native -->
+        <!-- Barre de Navigation Inférieure Native (Grille 5 colonnes pour centrage exact du +) -->
         <nav class="bg-white/95 backdrop-blur-md border-t border-slate-100 px-1.5 pt-2 safe-bottom grid grid-cols-5 items-center z-20 shrink-0 shadow-[0_-4px_20px_rgba(15,23,42,0.03)]">
             <button onclick="switchTab('home')" id="nav-home" class="w-full flex flex-col items-center justify-center text-emerald-600 transition space-y-0.5 py-1">
                 <span class="text-lg">🏠</span>
@@ -549,95 +508,6 @@
             </button>
         </nav>
 
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODALE : CALENDRIER LUDIQUE DE L'HISTORIQUE DES BILANS                -->
-    <!-- ===================================================================== -->
-    <div id="history-calendar-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-white w-full max-w-md rounded-[2rem] p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto hide-scrollbar">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">📆</span>
-                    <div>
-                        <h3 class="font-bold text-slate-900 text-sm">Calendrier de vos bilans</h3>
-                        <p class="text-[10px] text-slate-500">Explorez vos mois passés et touchez un jour</p>
-                    </div>
-                </div>
-                <button onclick="document.getElementById('history-calendar-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
-            </div>
-
-            <!-- Navigation mois par mois -->
-            <div class="flex items-center justify-between bg-softGray rounded-2xl p-2">
-                <button type="button" onclick="changeHistoryCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 font-bold text-sm shadow-2xs transition active:scale-95">
-                    ‹
-                </button>
-                <div class="text-center">
-                    <span id="cal-month-title" class="font-bold text-slate-900 text-sm capitalize block">Décembre 2026</span>
-                    <span id="cal-month-stats" class="text-[10px] text-emerald-700 font-semibold">0 bilan ce mois</span>
-                </div>
-                <button type="button" id="cal-next-month-btn" onclick="changeHistoryCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 font-bold text-sm shadow-2xs transition active:scale-95">
-                    ›
-                </button>
-            </div>
-
-            <!-- Légende ludique -->
-            <div class="flex items-center justify-around text-[10px] text-slate-600 bg-slate-50 py-2 px-2 rounded-xl border border-slate-100">
-                <span>🟢 Calme (0-3)</span>
-                <span>🟠 Modéré (4-6)</span>
-                <span>🔴 Crise (7-10)</span>
-                <span>➕ À remplir</span>
-            </div>
-
-            <!-- Grille jours de la semaine + dates -->
-            <div>
-                <div class="grid grid-cols-7 gap-1.5 text-center mb-1.5">
-                    <span class="text-[10px] font-bold text-slate-400">Lun</span>
-                    <span class="text-[10px] font-bold text-slate-400">Mar</span>
-                    <span class="text-[10px] font-bold text-slate-400">Mer</span>
-                    <span class="text-[10px] font-bold text-slate-400">Jeu</span>
-                    <span class="text-[10px] font-bold text-slate-400">Ven</span>
-                    <span class="text-[10px] font-bold text-slate-400">Sam</span>
-                    <span class="text-[10px] font-bold text-slate-400">Dim</span>
-                </div>
-                <div id="history-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
-            </div>
-
-            <!-- Détail du jour sélectionné dans le calendrier -->
-            <div id="cal-selected-day-card" class="bg-softGray/90 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-600 hidden"></div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODALE : EXPLICATION DÉCLENCHEURS VS GUÉRISSEURS (ANALYSES)           -->
-    <!-- ===================================================================== -->
-    <div id="factors-legend-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">🧭</span>
-                    <h3 class="font-bold text-slate-900 text-sm">Comprendre vos facteurs</h3>
-                </div>
-                <button onclick="document.getElementById('factors-legend-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
-            </div>
-            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
-                <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 space-y-1">
-                    <span class="font-bold text-amber-900 block">⚠️ Qu'est-ce qu'un Déclencheur ?</span>
-                    <p class="text-[11px] text-slate-700">
-                        C'est un aliment, une émotion ou une situation que <strong>vous pensez être négatif ou irritant</strong> pour votre système digestif (ex. caféine, repas riche, stress). L'application vérifie ensuite s'il est réellement lié à vos crises.
-                    </p>
-                </div>
-                <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3.5 space-y-1">
-                    <span class="font-bold text-emerald-900 block">💚 Qu'est-ce qu'un Guérisseur ?</span>
-                    <p class="text-[11px] text-slate-700">
-                        C'est une habitude, un soin ou un aliment que <strong>vous pensez être positif et apaisant</strong> pour votre ventre (ex. bouillotte, tisane, marche, cohérence cardiaque). L'application repère les duos qui vous réussissent le mieux.
-                    </p>
-                </div>
-            </div>
-            <button onclick="document.getElementById('factors-legend-modal').classList.add('hidden')" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-xs">
-                C'est très clair ✨
-            </button>
-        </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -670,7 +540,7 @@
                 <div class="text-center space-y-1.5">
                     <h2 class="font-brand font-bold text-2xl text-slate-900">Bienvenue sur Digestiv</h2>
                     <p class="text-xs text-slate-500 leading-relaxed">
-                        Votre compagnon quotidien pour apaiser et comprendre vos inconforts digestifs, que votre trouble soit diagnostiqué ou non.
+                        Votre compagnon quotidien pour apaiser et comprendre le Syndrome de l'Intestin Irritable (SII).
                     </p>
                 </div>
                 <div class="bg-softGray/90 rounded-2xl p-3.5 space-y-2 text-xs text-slate-700">
@@ -717,7 +587,7 @@
                     <div class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 flex items-start gap-2.5">
                         <span class="text-base shrink-0">📚</span>
                         <div>
-                            <strong class="text-slate-900 block">Ressources Santé & Urgence Crise</strong>
+                            <strong class="text-slate-900 block">Ressources Médicales & Urgence Crise</strong>
                             <span class="text-slate-600 text-[11px]">Accédez aux guides cliniques validés et aux exercices de respiration/postures en cas de crise.</span>
                         </div>
                     </div>
@@ -961,7 +831,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODALE : BILAN EN 2 ÉTAPES (DATE AU CHOIX + ÉCHELLE DE BRISTOL 0-7)   -->
+    <!-- MODALE : BILAN EN 2 ÉTAPES (DATE AU CHOIX + ÉCHELLE DE BRISTOL 1-7)   -->
     <!-- ===================================================================== -->
     <div id="checkin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden no-print">
         <div class="bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
@@ -1029,7 +899,7 @@
                         </div>
                     </div>
 
-                    <!-- Échelle de Bristol Visuelle (Types 0 à 7) -->
+                    <!-- Échelle de Bristol Visuelle (Types 1 à 7) -->
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <label class="text-xs font-bold text-slate-700">🚽 Échelle de Bristol (Transit)</label>
@@ -1053,24 +923,16 @@
                     </div>
                 </div>
 
-                <!-- ÉTAPE 2 : FACTEURS DÉCLENCHEURS & GUÉRISSEURS -->
-                <div id="step-2" class="space-y-4 hidden">
-                    <!-- Encart compact pédagogique -->
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-3 py-2 flex items-start gap-2 text-[10px] text-slate-600 leading-snug">
-                        <span class="text-xs shrink-0 mt-0.5">💡</span>
-                        <p>
-                            Indiquez ici les facteurs que vous pensez être <strong class="text-amber-800">négatifs (déclencheurs)</strong> ou <strong class="text-emerald-700">positifs (guérisseurs)</strong> pour votre ventre aujourd'hui.
-                        </p>
-                    </div>
-
-                    <div class="space-y-2.5">
+                <!-- ÉTAPE 2 : FACTEURS DÉCLENCHEURS & PROTECTEURS -->
+                <div id="step-2" class="space-y-5 hidden">
+                    <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <label class="block text-xs font-bold text-slate-800">⚠️ Facteurs déclencheurs</label>
-                                <p class="text-[10px] text-slate-500">Ce que vous suspectez d'être irritant pour vous</p>
+                                <label class="block text-xs font-bold text-slate-800">⚠️ Facteurs déclencheurs / irritants</label>
+                                <p class="text-[10px] text-slate-500">Sélectionnez parmi quelques pistes ou ajoutez les vôtres.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('trigger')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
-                                + Ajouter
+                                + Ajouter un facteur
                             </button>
                         </div>
 
@@ -1094,14 +956,14 @@
 
                     <hr class="border-slate-100">
 
-                    <div class="space-y-2.5">
+                    <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div>
-                                <label class="block text-xs font-bold text-slate-800">💚 Facteurs guérisseurs (protecteurs)</label>
-                                <p class="text-[10px] text-slate-500">Ce que vous jugez positif et apaisant pour vous</p>
+                                <label class="block text-xs font-bold text-slate-800">💚 Facteurs protecteurs (« Ce qui m'a fait du bien »)</label>
+                                <p class="text-[10px] text-slate-500">Quelques alliés courants ou vos propres habitudes apaisantes.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('protective')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
-                                + Ajouter
+                                + Ajouter un facteur
                             </button>
                         </div>
 
@@ -1141,26 +1003,26 @@
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <div>
                     <h3 class="font-bold text-slate-900 text-sm">🧩 Créer un facteur personnalisé</h3>
-                    <p class="text-[11px] text-slate-500">Déclencheur (suspect négatif) ou Guérisseur (positif)</p>
+                    <p class="text-[11px] text-slate-500">Déclencheur irritant ou facteur protecteur apaisant</p>
                 </div>
                 <button onclick="document.getElementById('factor-creator-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nature du facteur pour vous</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nature du facteur</label>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-warning has-[:checked]:bg-warning/10">
                         <input type="radio" name="fc-role" value="trigger" class="accent-warning" checked onchange="onFactorRoleChange(this.value)">
                         <div>
                             <span class="text-xs font-bold text-slate-800 block">⚠️ Déclencheur</span>
-                            <span class="text-[10px] text-slate-500">Négatif / Irritant</span>
+                            <span class="text-[10px] text-slate-500">Suspect / Irritant</span>
                         </div>
                     </label>
                     <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-success has-[:checked]:bg-success/10">
                         <input type="radio" name="fc-role" value="protective" class="accent-success" onchange="onFactorRoleChange(this.value)">
                         <div>
-                            <span class="text-xs font-bold text-slate-800 block">💚 Guérisseur</span>
-                            <span class="text-[10px] text-slate-500">Positif / Apaisant</span>
+                            <span class="text-xs font-bold text-slate-800 block">💚 Protecteur</span>
+                            <span class="text-[10px] text-slate-500">Apaise / Fait du bien</span>
                         </div>
                     </label>
                 </div>
@@ -1381,113 +1243,59 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODALE : APERÇU & EXPORT PDF MÉDECIN (DESIGN ÉDITORIAL + LOGO + PUB)  -->
+    <!-- MODALE : APERÇU & EXPORT PDF MÉDECIN                                  -->
     <!-- ===================================================================== -->
     <div id="medical-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between no-print">
-                <h3 class="font-bold text-slate-900 text-sm">🩺 Aperçu du Rapport Médical PDF</h3>
+                <h3 class="font-bold text-slate-900 text-sm">🩺 Aperçu du Rapport Médical</h3>
                 <button onclick="document.getElementById('medical-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 bg-white" id="medical-report-content">
-                <!-- En-tête Premium avec Logo Digestiv -->
-                <div class="bg-gradient-to-r from-emerald-50 via-teal-50/70 to-sky-50/60 border border-emerald-200/80 rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-emerald-200/80 shadow-xs flex items-center justify-center p-1.5 shrink-0">
-                            <img src="./icon-512.png" alt="Logo Digestiv" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-brand font-bold text-xl text-slate-900 leading-none">Digestiv</span>
-                                <span class="text-[9px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-full">Bilan Clinique</span>
-                            </div>
-                            <h4 class="font-bold text-sm text-slate-900 mt-1">Synthèse de Suivi Digestif</h4>
-                            <p class="text-[11px] font-semibold text-emerald-700 hidden" id="rep-patient-name"></p>
-                            <p class="text-[11px] text-slate-500" id="rep-period-label">Suivi personnel du patient</p>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <span class="text-[10px] text-slate-400 block">Édité le</span>
-                        <strong class="text-[11px] text-slate-800" id="rep-generated-date">—</strong>
-                    </div>
-                </div>
-
-                <!-- 5 Indicateurs Clés (Douleur, Ballonnements, Gaz, Paix Digestive, Stress) -->
-                <div class="grid grid-cols-5 gap-1.5 bg-slate-50 border border-slate-200/70 p-3 rounded-2xl text-center">
+            <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700" id="medical-report-content">
+                <div class="border-b border-slate-200 pb-3 flex justify-between items-start">
                     <div>
-                        <span class="text-[9px] text-slate-500 block">Douleur moy.</span>
-                        <strong class="text-xs text-slate-900" id="rep-avg-pain">—</strong>
+                        <h4 class="font-bold text-base text-slate-900">Bilan Clinique SII — Digestiv</h4>
+                        <p class="text-xs font-semibold text-emerald-700 mt-0.5 hidden" id="rep-patient-name"></p>
+                        <p class="text-slate-500" id="rep-period-label">Suivi personnel du patient</p>
+                    </div>
+                    <span class="bg-emerald-500/10 text-emerald-700 font-bold px-2.5 py-1 rounded-lg">Synthèse</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-softGray p-3 rounded-2xl text-center">
+                    <div>
+                        <span class="text-[10px] text-slate-400 block">Douleur moy.</span>
+                        <strong class="text-sm text-slate-900" id="rep-avg-pain">—</strong>
                     </div>
                     <div>
-                        <span class="text-[9px] text-slate-500 block">Ballon. moy.</span>
-                        <strong class="text-xs text-amber-700" id="rep-avg-bloating">—</strong>
+                        <span class="text-[10px] text-slate-400 block">Gaz moy.</span>
+                        <strong class="text-sm text-indigo-600" id="rep-avg-flatulence">—</strong>
                     </div>
                     <div>
-                        <span class="text-[9px] text-slate-500 block">Gaz moy.</span>
-                        <strong class="text-xs text-indigo-600" id="rep-avg-flatulence">—</strong>
+                        <span class="text-[10px] text-slate-400 block">Paix Digestive</span>
+                        <strong class="text-sm text-emerald-600" id="rep-peace-score">—</strong>
                     </div>
                     <div>
-                        <span class="text-[9px] text-slate-500 block">Paix Digestive</span>
-                        <strong class="text-xs text-emerald-600" id="rep-peace-score">—</strong>
-                    </div>
-                    <div>
-                        <span class="text-[9px] text-slate-500 block">Stress moy.</span>
-                        <strong class="text-xs text-slate-900" id="rep-avg-stress">—</strong>
+                        <span class="text-[10px] text-slate-400 block">Stress moy.</span>
+                        <strong class="text-sm text-slate-900" id="rep-avg-stress">—</strong>
                     </div>
                 </div>
-
-                <!-- Répartition Transit Bristol -->
-                <div class="border border-slate-200/70 rounded-2xl p-3 space-y-1">
-                    <h5 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                        <span>🚽</span><span>Répartition du transit (Échelle de Bristol 0-7)</span>
-                    </h5>
-                    <p id="rep-bristol-summary" class="text-[11px] text-slate-600 leading-relaxed">—</p>
+                <div>
+                    <h5 class="font-bold text-slate-900 mb-1">Répartition du transit (Échelle de Bristol 1-7) :</h5>
+                    <p id="rep-bristol-summary" class="text-slate-600 bg-softGray/60 p-2.5 rounded-xl">—</p>
                 </div>
-
-                <!-- Facteurs Marquants (Déclencheurs & Protecteurs, hors neutres) -->
-                <div class="border border-slate-200/70 rounded-2xl p-3 space-y-1.5">
-                    <h5 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                        <span>🎯</span><span>Facteurs à impact significatif (Crise vs Calme)</span>
-                    </h5>
-                    <ul id="rep-triggers-list" class="space-y-1 list-disc pl-4 text-[11px] text-slate-700"></ul>
+                <div>
+                    <h5 class="font-bold text-slate-900 mb-1.5">Facteurs observés lors des jours symptomatiques :</h5>
+                    <ul id="rep-triggers-list" class="space-y-1.5 list-disc pl-4 text-slate-700"></ul>
                 </div>
-
-                <!-- Combos Déclencheurs & Guérisseurs côte à côte -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div class="bg-amber-50/50 border border-amber-200/70 rounded-2xl p-3 space-y-1">
-                        <h5 class="font-bold text-amber-950 text-[11px]">📡 Combos déclencheurs (duos)</h5>
-                        <ul id="rep-combos-list" class="space-y-1 list-disc pl-4 text-[10px] text-slate-700"></ul>
-                    </div>
-                    <div class="bg-emerald-50/50 border border-emerald-200/70 rounded-2xl p-3 space-y-1">
-                        <h5 class="font-bold text-emerald-950 text-[11px]">💚 Combos guérisseurs (duos)</h5>
-                        <ul id="rep-healing-combos-list" class="space-y-1 list-disc pl-4 text-[10px] text-slate-700"></ul>
-                    </div>
+                <div>
+                    <h5 class="font-bold text-slate-900 mb-1.5">Combos déclencheurs identifiés (duos) :</h5>
+                    <ul id="rep-combos-list" class="space-y-1.5 list-disc pl-4 text-slate-700"></ul>
                 </div>
-
-                <!-- Journal des 10 derniers bilans -->
-                <div class="border border-slate-200/70 rounded-2xl p-3 space-y-1.5">
-                    <h5 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                        <span>📅</span><span>Historique récent (10 derniers bilans)</span>
-                    </h5>
-                    <div id="rep-recent-entries-table" class="text-[10px] text-slate-600"></div>
+                <div>
+                    <h5 class="font-bold text-slate-900 mb-1.5">Combos guérisseurs identifiés (duos apaisants) :</h5>
+                    <ul id="rep-healing-combos-list" class="space-y-1.5 list-disc pl-4 text-slate-700"></ul>
                 </div>
-
-                <!-- Pied de page avec Lien de téléchargement / Promotion Digestiv -->
-                <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="./icon-512.png" alt="Logo Digestiv" class="w-8 h-8 rounded-xl bg-white p-1 shrink-0">
-                        <div class="min-w-0">
-                            <p class="font-bold text-[11px] text-emerald-300">Suivi réalisé avec l'application Digestiv</p>
-                            <p class="text-[10px] text-slate-300 leading-snug">
-                                Gratuit pour tous les patients : <a href="https://play.google.com/store/apps/details?id=app.digestiv.twa" target="_blank" rel="noopener noreferrer" class="underline font-bold text-white">Télécharger Digestiv (Android & Web)</a>
-                            </p>
-                        </div>
-                    </div>
-                    <span class="text-[9px] font-mono text-emerald-300 bg-white/10 px-2 py-1 rounded-lg shrink-0">digestiv.app</span>
-                </div>
-
-                <p class="text-[9px] text-slate-400 italic text-center">
-                    Document généré à partir de l'auto-évaluation quotidienne du patient pour faciliter l'échange médical. Ne remplace pas un diagnostic clinique.
+                <p class="text-[10px] text-slate-400 italic pt-2 border-t border-slate-100">
+                    Document généré automatiquement à partir de l'auto-évaluation quotidienne du patient pour faciliter la consultation gastro-entérologique.
                 </p>
             </div>
             <div class="px-5 py-4 border-t border-slate-100 bg-softGray flex gap-2 no-print">
@@ -1545,7 +1353,7 @@
         <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
-                    <img src="./icon-192.png" alt="Logo Digestiv" class="w-6 h-6 rounded-lg">
+                    <span class="text-xl">🔔</span>
                     <div>
                         <h3 class="font-bold text-slate-900 text-sm">Rappel quotidien du soir</h3>
                         <p class="text-[11px] text-slate-500">Complétez votre bilan digestif avant de dormir</p>
@@ -1569,7 +1377,7 @@
 
             <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3">
                 <p class="text-[11px] text-slate-600 leading-relaxed">
-                    💡 <strong>Astuce :</strong> Autorisez les notifications de votre téléphone pour recevoir votre alerte du soir avec le logo Digestiv, ou retrouvez le rappel directement sur l'accueil dès l'heure choisie.
+                    💡 <strong>Astuce :</strong> Autorisez les notifications de votre téléphone pour recevoir votre alerte du soir, ou retrouvez le rappel directement sur l'accueil de l'application dès l'heure choisie.
                 </p>
             </div>
 
@@ -1746,13 +1554,13 @@
         // Échelle de Bristol complète (Types 0 à 7)
         const bristolScaleData = [
             { type: 0, icon: '🚫', title: 'Aucune selle ce jour-là', desc: 'Pas de passage à la selle sur la journée', badge: 'Aucune selle', color: 'border-slate-400 bg-slate-100 text-slate-800' },
-            { type: 1, icon: '🪨', title: 'Type 1 : Petites billes dures', desc: 'Transit très lent (difficiles à évacuer)', badge: 'Transit très lent', color: 'border-rose-300 bg-rose-50/70 text-rose-800' },
+            { type: 1, icon: '🪨', title: 'Type 1 : Petites billes dures', desc: 'Constipation sévère (difficiles à évacuer)', badge: 'Constipation sévère', color: 'border-rose-300 bg-rose-50/70 text-rose-800' },
             { type: 2, icon: '🍇', title: 'Type 2 : En saucisse bosselée', desc: 'Légère constipation', badge: 'Légère constipation', color: 'border-amber-300 bg-amber-50/70 text-amber-800' },
             { type: 3, icon: '🥖', title: 'Type 3 : Saucisse craquelée', desc: 'Transit normal', badge: 'Transit normal', color: 'border-emerald-300 bg-emerald-50/60 text-emerald-800' },
             { type: 4, icon: '🍌', title: 'Type 4 : Saucisse lisse et souple', desc: 'Transit idéal', badge: 'Transit idéal', color: 'border-emerald-400 bg-emerald-50 text-emerald-800' },
             { type: 5, icon: '☁️', title: 'Type 5 : Morceaux mous à bords nets', desc: 'Tendance molle', badge: 'Tendance molle', color: 'border-amber-300 bg-amber-50/60 text-amber-800' },
-            { type: 6, icon: '🥣', title: 'Type 6 : Morceaux duveteux / pâteux', desc: 'Transit accéléré', badge: 'Transit accéléré', color: 'border-orange-300 bg-orange-50/70 text-orange-800' },
-            { type: 7, icon: '💧', title: 'Type 7 : Entièrement liquide', desc: 'Selles liquides', badge: 'Selles liquides', color: 'border-rose-400 bg-rose-50 text-rose-800' }
+            { type: 6, icon: '🥣', title: 'Type 6 : Morceaux duveteux / pâteux', desc: 'Diarrhée légère', badge: 'Diarrhée légère', color: 'border-orange-300 bg-orange-50/70 text-orange-800' },
+            { type: 7, icon: '💧', title: 'Type 7 : Entièrement liquide', desc: 'Diarrhée', badge: 'Diarrhée', color: 'border-rose-400 bg-rose-50 text-rose-800' }
         ];
 
         // Base documentaire médicale élargie (14 ressources cliniques & scientifiques)
@@ -1762,17 +1570,17 @@
                 badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
                 source: "SNFGE — Société Nationale Française de Gastro-Entérologie",
                 year: "Référentiel Clinique",
-                title: "Troubles fonctionnels intestinaux et hypersensibilité : diagnostic et prise en charge",
-                summary: "Synthèse médicale officielle détaillant les critères cliniques des sensibilités intestinales, le bilan d'exclusion et les approches validées en France.",
-                url: "https://www.snfge.org/content/syndrome-lintestin-irritable-sii"
+                title: "Syndrome de l'Intestin Irritable (SII) : Diagnostic et prise en charge",
+                summary: "Synthèse médicale officielle détaillant les critères diagnostiques, l'absence d'atteinte organique grave et les traitements validés en France.",
+                url: "https://www.snfge.org/content/syndrome-de-lintestin-irritable-sii"
             },
             {
                 category: "Recommandations",
                 badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
                 source: "Rome Foundation — Critères de Rome IV",
                 year: "Consensus International",
-                title: "Troubles de l'interaction intestin-cerveau (DGBI) : comprendre les différents profils",
-                summary: "Classification mondiale définissant les troubles de la communication entre le système nerveux et le tube digestif (transit accéléré, lent ou mixte).",
+                title: "Troubles de l'interaction intestin-cerveau (DGBI) : Sous-types SII-D, SII-C, SII-M",
+                summary: "Classification mondiale définissant les critères cliniques du SII et validant la composante neuro-gastro-entérologique.",
                 url: "https://theromefoundation.org/rome-iv/rome-iv-criteria/"
             },
             {
@@ -1780,7 +1588,7 @@
                 badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
                 source: "NICE — National Institute for Health and Care Excellence",
                 year: "Guidelines Cliniques",
-                title: "Prise en charge des inconforts digestifs en soins primaires : alimentation et hygiène de vie",
+                title: "Prise en charge du SII en soins primaires : alimentation et hygiène de vie",
                 summary: "Recommandations cliniques britanniques sur la régularité des repas, l'hydratation, l'ajustement des fibres et l'activité physique.",
                 url: "https://www.nice.org.uk/guidance/cg61"
             },
@@ -1789,8 +1597,8 @@
                 badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
                 source: "Assurance Maladie (Ameli.fr)",
                 year: "Fiche Santé Officielle",
-                title: "Troubles fonctionnels digestifs : symptômes, causes et consultation médicale",
-                summary: "Guide pratique pour reconnaître les symptômes digestifs chroniques et identifier les signes d'alarme nécessitant un avis médical rapide.",
+                title: "Colopathie fonctionnelle (SII) : symptômes, causes et consultation médicale",
+                summary: "Guide pratique pour reconnaître les signes typiques du SII et identifier les symptômes d'alarme nécessitant un avis médical rapide.",
                 url: "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable"
             },
             {
@@ -1808,7 +1616,7 @@
                 source: "CREGG — Club de Réflexion des Cabinets et Groupes d'Hépato-Gastroentérologie",
                 year: "Fiche Diététique",
                 title: "Fibres solubles vs insolubles et conseils diététiques selon le transit",
-                summary: "Distinction pratique entre les fibres douces (psyllium blond, avoine) et les fibres irritantes selon le profil de transit.",
+                summary: "Distinction pratique entre les fibres douces (psyllium blond, avoine) et les fibres irritantes selon le profil constipation ou diarrhée.",
                 url: "https://www.cregg.org/"
             },
             {
@@ -1816,7 +1624,7 @@
                 badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
                 source: "British Dietetic Association (BDA)",
                 year: "Recommandations Diététiques",
-                title: "Conseils nutritionnels de première ligne pour apaiser les sensibilités intestinales",
+                title: "Conseils nutritionnels de première ligne pour le Syndrome de l'Intestin Irritable",
                 summary: "Recommandations graduées : fractionnement des repas, réduction de la caféine, de l'alcool, des graisses cuites et des édulcorants.",
                 url: "https://www.bda.uk.com/resource/irritable-bowel-syndrome-diet.html"
             },
@@ -1844,7 +1652,7 @@
                 source: "Cochrane Library — Revues Systématiques",
                 year: "Méta-analyse Scientifique",
                 title: "Efficacité de l'huile essentielle de menthe poivrée et des antispasmodiques",
-                summary: "Synthèse des essais cliniques randomisés évaluant les solutions antispasmodiques sur les douleurs et spasmes abdominaux.",
+                summary: "Synthèse des essais cliniques randomisés évaluant les solutions antispasmodiques sur les douleurs abdominales du SII.",
                 url: "https://www.cochranelibrary.com/"
             },
             {
@@ -1852,8 +1660,8 @@
                 badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
                 source: "World Gastroenterology Organisation (WGO)",
                 year: "Guidelines Mondiales",
-                title: "Probiotiques et prébiotiques dans les troubles digestifs",
-                summary: "État des connaissances scientifiques sur les souches probiotiques étudiées et la durée minimale d'évaluation (4 semaines).",
+                title: "Probiotiques et prébiotiques dans les troubles fonctionnels intestinaux",
+                summary: "État des connaissances scientifiques sur les souches probiotiques étudiées dans le SII et la durée minimale d'évaluation (4 semaines).",
                 url: "https://www.worldgastroenterology.org/guidelines/probiotics-and-prebiotics"
             },
             {
@@ -1861,17 +1669,17 @@
                 badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
                 source: "American College of Gastroenterology (ACG)",
                 year: "Monographie Clinique",
-                title: "Prise en charge pharmacologique et non pharmacologique des troubles digestifs",
+                title: "Prise en charge pharmacologique et non pharmacologique du SII",
                 summary: "Revue complète fondée sur les preuves concernant les fibres solubles, antispasmodiques, neuromodulateurs et thérapies psychocorporelles.",
                 url: "https://gi.org/topics/irritable-bowel-syndrome/"
             },
             {
                 category: "Patients",
                 badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
-                source: "APSSII — Association des Patients Souffrant d'Hypersensibilité Intestinale",
+                source: "APSSII — Association des Patients Souffrant du SII",
                 year: "Association Agréée Santé",
-                title: "Vivre au quotidien avec des troubles digestifs : fiches pratiques et accompagnement",
-                summary: "Ressources validées par un comité scientifique de gastro-entérologues pour préparer sa consultation et mieux vivre au quotidien.",
+                title: "Vivre au quotidien avec le SII : Fiches pratiques, conférences et accompagnement",
+                summary: "Ressources validées par un comité scientifique de gastro-entérologues pour préparer sa consultation et mieux vivre avec la maladie.",
                 url: "https://www.apssii.org/"
             },
             {
@@ -1879,8 +1687,8 @@
                 badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
                 source: "AFA Crohn RCH France / Filière FIMATHO",
                 year: "Orientation Diagnostique",
-                title: "Troubles fonctionnels vs MICI (Crohn, Rectocolite) : examens clés et orientation",
-                summary: "Explication claire sur le rôle de la calprotectine fécale, de l'endoscopie et du bilan biologique pour diagnostiquer une inflammation intestinale.",
+                title: "SII vs MICI (Crohn, Rectocolite) : comprendre les différences et examens clés",
+                summary: "Explication claire sur le rôle de la calprotectine fécale et du bilan biologique pour écarter une inflammation intestinale chronique.",
                 url: "https://www.afa.asso.fr/"
             }
         ];
@@ -1958,13 +1766,6 @@
         let trendChartInstance = null;
         let badgeUnlockQueue = [];
 
-        // Variables de navigation météo intestinale (swap de dates)
-        let weatherOffsetDays = 0; // 0 = se termine aujourd'hui, 7 = semaine précédente, etc.
-
-        // Variables du calendrier ludique dans Analyses
-        let historyCalYear = new Date().getFullYear();
-        let historyCalMonth = new Date().getMonth();
-
         // Variables cohérence cardiaque
         let breathingInterval = null;
         let breathingSecondsLeft = 60;
@@ -1974,7 +1775,6 @@
             const now = new Date();
             const options = { weekday: 'long', day: 'numeric', month: 'short' };
             document.getElementById('header-date').innerText = now.toLocaleDateString('fr-FR', options);
-            initWeatherSwipeGesture();
             evaluateGamificationBadges(true);
             refreshAllViews();
             startEveningReminderWatcher();
@@ -2493,100 +2293,38 @@
             document.getElementById('peace-info-modal').classList.remove('hidden');
         }
 
-        // --- MÉTÉO INTESTINALE (SWAP / NAVIGATION ENTRE SEMAINES PASSÉES) ---
-        function initWeatherSwipeGesture() {
-            const zone = document.getElementById('weather-swipe-zone');
-            if (!zone) return;
-            let startX = 0;
-            let startY = 0;
-
-            zone.addEventListener('touchstart', (e) => {
-                if (e.touches && e.touches.length === 1) {
-                    startX = e.touches[0].clientX;
-                    startY = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
-            zone.addEventListener('touchend', (e) => {
-                if (!e.changedTouches || e.changedTouches.length === 0) return;
-                const dx = e.changedTouches[0].clientX - startX;
-                const dy = e.changedTouches[0].clientY - startY;
-                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                    if (dx > 0) {
-                        // Swipe vers la droite => remonter dans le passé
-                        shiftWeatherOffset(7);
-                    } else if (weatherOffsetDays > 0) {
-                        // Swipe vers la gauche => revenir vers aujourd'hui
-                        shiftWeatherOffset(-7);
-                    }
-                }
-            }, { passive: true });
-        }
-
-        function shiftWeatherOffset(deltaDays) {
-            weatherOffsetDays = Math.max(0, weatherOffsetDays + deltaDays);
-            document.getElementById('day-detail-banner')?.classList.add('hidden');
-            renderIntestinalWeather();
-        }
-
-        function resetWeatherOffset() {
-            weatherOffsetDays = 0;
-            document.getElementById('day-detail-banner')?.classList.add('hidden');
-            renderIntestinalWeather();
-        }
-
+        // --- MÉTÉO INTESTINALE (7 DERNIERS JOURS / CLIQUABLE POUR COMPLÉTER UN JOUR PASSÉ) ---
         function renderIntestinalWeather() {
             const grid = document.getElementById('weekly-weather-grid');
-            const rangeLabel = document.getElementById('weather-range-label');
-            const nextBtn = document.getElementById('btn-weather-next');
-            const todayBtn = document.getElementById('btn-weather-today');
+            const sinceLabel = document.getElementById('weather-since-label');
+            sinceLabel.innerText = `Suivi depuis le ${formatIsoShort(installDate)}`;
 
+            const [fy, fm, fd] = installDate.split('-').map(Number);
+            const startObj = new Date(fy, fm - 1, fd);
             const todayIso = getTodayIso();
             const [ty, tm, td] = todayIso.split('-').map(Number);
-            const endObj = new Date(ty, tm - 1, td);
-            endObj.setDate(endObj.getDate() - weatherOffsetDays);
+            const todayObj = new Date(ty, tm - 1, td);
 
+            const daysSinceStart = Math.max(0, Math.round((todayObj - startObj) / (1000 * 60 * 60 * 24)));
+            const countToShow = Math.min(7, daysSinceStart + 1);
             const slots = [];
-            const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 
-            for (let i = 6; i >= 0; i--) {
-                const d = new Date(endObj);
-                d.setDate(endObj.getDate() - i);
+            for (let i = countToShow - 1; i >= 0; i--) {
+                const d = new Date(todayObj);
+                d.setDate(todayObj.getDate() - i);
                 const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 const dayNum = d.getDate();
-                const dayShort = dayNames[d.getDay()];
                 const matchingEntries = entries.filter(e => e.isoDate === iso);
                 const latestEntry = matchingEntries.length > 0 ? matchingEntries[matchingEntries.length - 1] : null;
-                slots.push({ iso, dayNum, dayShort, entry: latestEntry });
-            }
-
-            if (rangeLabel && slots.length === 7) {
-                const startLbl = formatIsoShort(slots[0].iso);
-                const endLbl = formatIsoShort(slots[6].iso);
-                rangeLabel.innerText = weatherOffsetDays === 0
-                    ? `Du ${startLbl} à aujourd'hui`
-                    : `Du ${startLbl} au ${endLbl}`;
-            }
-
-            if (nextBtn) {
-                const isCurrent = weatherOffsetDays === 0;
-                nextBtn.disabled = isCurrent;
-                nextBtn.className = isCurrent
-                    ? 'w-7 h-7 rounded-lg bg-white text-slate-400 font-bold text-xs flex items-center justify-center shadow-2xs transition opacity-40 cursor-not-allowed'
-                    : 'w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-bold text-xs flex items-center justify-center shadow-2xs transition active:scale-95';
-            }
-            if (todayBtn) {
-                todayBtn.classList.toggle('hidden', weatherOffsetDays === 0);
+                slots.push({ iso, dayNum, entry: latestEntry });
             }
 
             grid.innerHTML = slots.map(slot => {
-                const isToday = slot.iso === todayIso;
                 if (!slot.entry) {
                     return `
                         <button onclick="openCheckinModal('${slot.iso}')" class="flex flex-col items-center focus:outline-none">
-                            <span class="text-[9px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-400'} mb-0.5">${slot.dayShort}</span>
-                            <span class="text-[10px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-400'} mb-1">${slot.dayNum}</span>
-                            <div class="w-full h-10 rounded-2xl bg-softGray border border-dashed ${isToday ? 'border-emerald-400 text-emerald-600' : 'border-slate-300 text-slate-400'} hover:border-emerald-400 hover:text-emerald-600 flex items-center justify-center font-bold text-xs transition">
+                            <span class="text-[10px] text-slate-400 mb-1">${slot.dayNum}</span>
+                            <div class="w-full h-10 rounded-2xl bg-softGray border border-dashed border-slate-300 text-slate-400 hover:border-emerald-400 hover:text-emerald-600 flex items-center justify-center font-bold text-xs transition">
                                 +
                             </div>
                         </button>
@@ -2600,8 +2338,7 @@
                 const idx = entries.indexOf(e);
                 return `
                     <button onclick="showDayDetail(${idx})" class="flex flex-col items-center focus:outline-none">
-                        <span class="text-[9px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-400'} mb-0.5">${slot.dayShort}</span>
-                        <span class="text-[10px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-500 font-medium'} mb-1">${slot.dayNum}</span>
+                        <span class="text-[10px] text-slate-500 font-medium mb-1">${slot.dayNum}</span>
                         <div class="w-full h-10 rounded-2xl ${style} border flex items-center justify-center font-bold text-xs transition transform active:scale-95">
                             ${e.pain}/10
                         </div>
@@ -2615,41 +2352,26 @@
             if (!e) return;
             const banner = document.getElementById('day-detail-banner');
             banner.classList.remove('hidden');
-            const triggersText = (e.factors && e.factors.length) ? e.factors.join(', ') : '';
-            const protectivesText = (e.protectiveFactors && e.protectiveFactors.length) ? e.protectiveFactors.join(', ') : '';
-            const detailsParts = [];
-            if (triggersText) detailsParts.push(`⚠️ Déclencheurs : ${triggersText}`);
-            if (protectivesText) detailsParts.push(`💚 Guérisseurs : ${protectivesText}`);
-            if (!detailsParts.length) detailsParts.push(e.note || 'Aucun facteur particulier noté');
-
+            const factorsText = e.factors.length ? e.factors.join(', ') : (e.note || 'Aucun facteur noté');
             banner.innerHTML = `
                 <div class="flex justify-between items-center font-bold text-slate-800 mb-1">
                     <span>📅 Bilan du ${e.date} • ${(e.bristol ?? 4) === 0 ? 'Aucune selle' : 'Bristol Type ' + (e.bristol ?? 4)}</span>
                     <button onclick="openCheckinModal('${e.isoDate}')" class="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg font-bold">Modifier</button>
                 </div>
                 <p class="text-[11px] text-slate-700 font-semibold mb-0.5">Douleur ${e.pain}/10 • Ball. ${e.bloating ?? 0}/10 • Gaz ${e.flatulence ?? 0}/10</p>
-                <p class="text-[11px] text-slate-600">${detailsParts.join(' • ')}</p>
+                <p class="text-[11px] text-slate-600">Détails : <span class="font-medium text-slate-800">${factorsText}</span></p>
             `;
         }
 
-        // --- NOTIFICATION RÉELLE SUR TÉLÉPHONE (AVEC LOGO DIGESTIV) ---
+        // --- NOTIFICATION RÉELLE SUR TÉLÉPHONE (RAPPEL BILAN DU SOIR) ---
         let exactReminderTimeoutId = null;
 
-        function getAbsoluteAppIconUrl() {
-            try {
-                return new URL('./icon-512.png', window.location.href).href;
-            } catch (_) {
-                return '/icon-512.png';
-            }
-        }
-
         async function dispatchSystemNotification(title, body) {
-            const iconUrl = getAbsoluteAppIconUrl();
+            const iconPng = './icon-192.png';
             const options = {
                 body,
-                icon: iconUrl,
-                badge: iconUrl,
-                image: iconUrl,
+                icon: iconPng,
+                badge: iconPng,
                 tag: 'digestiv-daily-reminder',
                 renotify: true,
                 vibrate: [200, 100, 200],
@@ -2723,13 +2445,13 @@
             if ('Notification' in window) {
                 if (Notification.permission === 'granted') {
                     await dispatchSystemNotification(title, msg);
-                    showToast('Notification envoyée avec le logo Digestiv 🔔');
+                    showToast('Notification envoyée sur votre téléphone 🔔');
                     return;
                 } else if (Notification.permission !== 'denied') {
                     const perm = await Notification.requestPermission();
                     if (perm === 'granted') {
                         await dispatchSystemNotification(title, msg);
-                        showToast('Notification envoyée avec le logo Digestiv 🔔');
+                        showToast('Notification envoyée sur votre téléphone 🔔');
                     } else {
                         showToast('Notification refusée par le téléphone');
                     }
@@ -3304,7 +3026,7 @@
                 iconEl.innerText = '📡';
                 titleEl.innerText = 'Combos Déclencheurs (Effet cumulatif)';
                 bodyEl.innerHTML = `
-                    <p>Ce radar détecte les <strong>associations de 2 facteurs</strong> que vous avez notés le même jour lors d'une crise (douleur ≥ 4 ou ballonnement ≥ 4).</p>
+                    <p>Ce radar détecte les <strong>associations de 2 facteurs</strong> présents le même jour lors d'une crise (douleur ≥ 4 ou ballonnement ≥ 4).</p>
                     <div class="bg-amber-50/80 border border-amber-200/70 rounded-2xl p-3.5 space-y-1 text-[11px] text-slate-700">
                         <p class="font-bold text-amber-900">Condition d'activation :</p>
                         <p>Les duos s'affichent automatiquement dès que plusieurs associations récurrentes ont été détectées sur au moins <strong>2 jours de crise</strong> dans vos bilans.</p>
@@ -3314,7 +3036,7 @@
                 iconEl.innerText = '💚';
                 titleEl.innerText = 'Combos Guérisseurs (Synergie apaisante)';
                 bodyEl.innerHTML = `
-                    <p>Ce radar repère les <strong>associations de 2 facteurs guérisseurs</strong> (habitudes que vous estimez positives) présents ensemble lors de vos journées calmes (douleur ≤ 3 et ballonnements ≤ 3).</p>
+                    <p>Ce radar repère les <strong>associations de 2 habitudes ou facteurs protecteurs</strong> présents ensemble lors de vos journées calmes (douleur ≤ 3 et ballonnements ≤ 3).</p>
                     <div class="bg-emerald-50/80 border border-emerald-200/70 rounded-2xl p-3.5 space-y-1 text-[11px] text-slate-700">
                         <p class="font-bold text-emerald-900">Condition d'activation :</p>
                         <p>Dès qu'un duo apaisant (ex. Tisane + Marche) est observé sur au moins <strong>2 journées calmes</strong>, il apparaît ici avec son taux de réussite.</p>
@@ -3322,10 +3044,6 @@
                 `;
             }
             document.getElementById('radar-info-modal').classList.remove('hidden');
-        }
-
-        function openFactorsLegendModal() {
-            document.getElementById('factors-legend-modal').classList.remove('hidden');
         }
 
         function renderCombosRadar() {
@@ -3419,35 +3137,7 @@
             `;
         }
 
-        // --- ONGLET ANALYSES PÉDAGOGIQUE & LISIBLE ---
-        function renderSmartInsightSummary() {
-            const box = document.getElementById('stats-smart-insight');
-            if (!box || entries.length < 5) return;
-
-            const peaceData = computePeaceDigestivePct();
-            const avgPain = (entries.reduce((acc, e) => acc + e.pain, 0) / entries.length).toFixed(1);
-            const relevantFactors = computeRealImpactScores();
-            const topTrigger = relevantFactors.find(f => f.realImpact >= 10);
-            const topProtector = [...relevantFactors].reverse().find(f => f.realImpact <= -10);
-
-            let insightLine = `Sur vos <strong>${entries.length} bilans</strong>, vous profitez de <strong>${peaceData ? peaceData.pct : 0}% de jours calmes</strong> (douleur moyenne de <strong>${avgPain}/10</strong>).`;
-            if (topTrigger && topProtector) {
-                insightLine += ` Votre principal suspect est <strong>${topTrigger.name}</strong>, tandis que <strong>${topProtector.name}</strong> semble particulièrement vous apaiser.`;
-            } else if (topTrigger) {
-                insightLine += ` Le facteur le plus souvent associé à vos inconforts est <strong>${topTrigger.name}</strong> (+${topTrigger.realImpact} pts de risque).`;
-            } else if (topProtector) {
-                insightLine += ` L'habitude <strong>${topProtector.name}</strong> est fortement associée à vos journées calmes.`;
-            }
-
-            box.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">✨ Synthèse en un coup d'œil</span>
-                    <span class="text-[10px] font-bold bg-white text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200/70">${entries.length} bilans</span>
-                </div>
-                <p class="text-xs text-slate-700 leading-relaxed">${insightLine}</p>
-            `;
-        }
-
+        // --- ONGLET ANALYSES ADAPTÉ AUX DÉBUTANTS (< 5 BILANS) ---
         function renderStatsViews() {
             const count = entries.length;
             const minRequired = 5;
@@ -3466,7 +3156,6 @@
             } else {
                 onboardingView.classList.add('hidden');
                 fullView.classList.remove('hidden');
-                renderSmartInsightSummary();
                 renderBristolDistribution();
                 calculateCorrelations();
                 renderHistoryHeatmap();
@@ -3507,185 +3196,27 @@
             }).join('');
         }
 
-        // --- AFFICHAGE DES 10 DERNIERS BILANS UNIQUEMENT + CALENDRIER LUDIQUE ---
         function renderHistoryHeatmap() {
             const container = document.getElementById('monthly-heatmap');
-            if (!container) return;
-            const lastTen = entries.slice(-10);
-            container.innerHTML = lastTen.map(entry => {
+            container.innerHTML = entries.map(entry => {
                 const maxSym = Math.max(entry.pain, entry.bloating ?? 0);
-                let cls = 'bg-success/20 border-emerald-300/70 text-emerald-800';
-                let emoji = '😊';
-                if (maxSym >= 4 && maxSym <= 6) {
-                    cls = 'bg-warning/25 border-amber-300/80 text-amber-900';
-                    emoji = '😐';
-                }
-                if (maxSym >= 7) {
-                    cls = 'bg-rose-100 border-rose-300 text-rose-800';
-                    emoji = '😣';
-                }
-                return `<button type="button" onclick="openCheckinModal('${entry.isoDate}')" title="Modifier le bilan du ${entry.date}" class="cursor-pointer py-2 px-1 rounded-2xl border ${cls} flex flex-col items-center justify-center text-[10px] font-bold leading-tight transition active:scale-95">
-                    <span class="text-xs mb-0.5">${emoji}</span>
-                    <span>${entry.date}</span>
+                let cls = 'bg-success/25 text-emerald-700';
+                if (maxSym >= 4 && maxSym <= 6) cls = 'bg-warning/30 text-amber-800';
+                if (maxSym >= 7) cls = 'bg-rose-200 text-rose-700';
+                return `<div onclick="openCheckinModal('${entry.isoDate}')" title="Modifier le bilan du ${entry.date}" class="cursor-pointer h-9 rounded-xl ${cls} flex flex-col items-center justify-center text-[10px] font-bold leading-tight">
+                    <span>${entry.date.split(' ')[0]}</span>
                     <span class="text-[9px] opacity-80">${entry.pain}/10</span>
-                </button>`;
+                </div>`;
             }).join('');
         }
 
-        function openHistoryCalendarModal() {
-            const now = new Date();
-            historyCalYear = now.getFullYear();
-            historyCalMonth = now.getMonth();
-            document.getElementById('cal-selected-day-card')?.classList.add('hidden');
-            renderHistoryCalendarModal();
-            document.getElementById('history-calendar-modal').classList.remove('hidden');
-        }
-
-        function changeHistoryCalendarMonth(delta) {
-            historyCalMonth += delta;
-            if (historyCalMonth < 0) {
-                historyCalMonth = 11;
-                historyCalYear -= 1;
-            } else if (historyCalMonth > 11) {
-                historyCalMonth = 0;
-                historyCalYear += 1;
-            }
-            document.getElementById('cal-selected-day-card')?.classList.add('hidden');
-            renderHistoryCalendarModal();
-        }
-
-        function renderHistoryCalendarModal() {
-            const titleEl = document.getElementById('cal-month-title');
-            const statsEl = document.getElementById('cal-month-stats');
-            const gridEl = document.getElementById('history-calendar-grid');
-            const nextBtn = document.getElementById('cal-next-month-btn');
-            if (!gridEl) return;
-
-            const monthDate = new Date(historyCalYear, historyCalMonth, 1);
-            titleEl.innerText = monthDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-
-            const now = new Date();
-            const isCurrentOrFutureMonth = (historyCalYear > now.getFullYear()) || (historyCalYear === now.getFullYear() && historyCalMonth >= now.getMonth());
-            if (nextBtn) {
-                nextBtn.disabled = isCurrentOrFutureMonth;
-                nextBtn.classList.toggle('opacity-40', isCurrentOrFutureMonth);
-                nextBtn.classList.toggle('cursor-not-allowed', isCurrentOrFutureMonth);
-            }
-
-            const firstWeekday = (monthDate.getDay() + 6) % 7; // Lundi = 0 ... Dimanche = 6
-            const daysInMonth = new Date(historyCalYear, historyCalMonth + 1, 0).getDate();
-            const todayIso = getTodayIso();
-
-            const entryMap = new Map();
-            entries.forEach(e => entryMap.set(e.isoDate, e));
-
-            let monthEntriesCount = 0;
-            let monthCalmCount = 0;
-            const cells = [];
-
-            for (let empty = 0; empty < firstWeekday; empty++) {
-                cells.push(`<div class="h-11 rounded-xl bg-transparent"></div>`);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const iso = `${historyCalYear}-${String(historyCalMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                const isFuture = iso > todayIso;
-                const isToday = iso === todayIso;
-                const entry = entryMap.get(iso);
-
-                if (isFuture) {
-                    cells.push(`
-                        <div class="h-11 rounded-xl bg-slate-50/70 text-slate-300 flex flex-col items-center justify-center text-[10px]">
-                            <span>${day}</span>
-                        </div>
-                    `);
-                } else if (entry) {
-                    monthEntriesCount += 1;
-                    const maxSym = Math.max(entry.pain, entry.bloating ?? 0);
-                    if (maxSym <= 3) monthCalmCount += 1;
-
-                    let style = 'bg-emerald-50 border-emerald-300 text-emerald-800';
-                    let mood = '🟢';
-                    if (maxSym >= 4 && maxSym <= 6) {
-                        style = 'bg-amber-50 border-amber-300 text-amber-900';
-                        mood = '🟠';
-                    } else if (maxSym >= 7) {
-                        style = 'bg-rose-50 border-rose-300 text-rose-800';
-                        mood = '🔴';
-                    }
-
-                    cells.push(`
-                        <button type="button" onclick="selectCalendarDay('${iso}')" class="h-11 rounded-xl border ${style} ${isToday ? 'ring-2 ring-emerald-500' : ''} flex flex-col items-center justify-center leading-tight transition active:scale-95">
-                            <span class="text-[10px] font-bold">${day}</span>
-                            <span class="text-[9px]">${mood} ${entry.pain}</span>
-                        </button>
-                    `);
-                } else {
-                    cells.push(`
-                        <button type="button" onclick="selectCalendarDay('${iso}')" class="h-11 rounded-xl border border-dashed ${isToday ? 'border-emerald-400 bg-emerald-50/40 text-emerald-700' : 'border-slate-200 bg-softGray/60 text-slate-400'} hover:border-emerald-400 flex flex-col items-center justify-center leading-tight transition active:scale-95">
-                            <span class="text-[10px] font-semibold">${day}</span>
-                            <span class="text-[9px] opacity-70">+</span>
-                        </button>
-                    `);
-                }
-            }
-
-            gridEl.innerHTML = cells.join('');
-            statsEl.innerText = monthEntriesCount > 0
-                ? `${monthEntriesCount} bilan${monthEntriesCount > 1 ? 's' : ''} • ${monthCalmCount} calme${monthCalmCount > 1 ? 's' : ''}`
-                : 'Aucun bilan enregistré sur ce mois';
-        }
-
-        function selectCalendarDay(iso) {
-            const card = document.getElementById('cal-selected-day-card');
-            if (!card) return;
-            const entry = entries.find(e => e.isoDate === iso);
-            card.classList.remove('hidden');
-
-            if (!entry) {
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <strong class="text-slate-900 block">📅 ${formatIsoShort(iso)}</strong>
-                            <span class="text-[11px] text-slate-500">Aucun bilan enregistré ce jour-là.</span>
-                        </div>
-                        <button type="button" onclick="document.getElementById('history-calendar-modal').classList.add('hidden'); openCheckinModal('${iso}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-3 py-2 rounded-xl shrink-0">
-                            + Ajouter
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            const triggers = (entry.factors && entry.factors.length) ? entry.factors.join(', ') : 'Aucun';
-            const protectives = (entry.protectiveFactors && entry.protectiveFactors.length) ? entry.protectiveFactors.join(', ') : 'Aucun';
-            card.innerHTML = `
-                <div class="space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <strong class="text-slate-900 text-xs">📅 Bilan du ${entry.date} • ${(entry.bristol ?? 4) === 0 ? 'Aucune selle' : 'Bristol Type ' + (entry.bristol ?? 4)}</strong>
-                        <button type="button" onclick="document.getElementById('history-calendar-modal').classList.add('hidden'); openCheckinModal('${iso}')" class="text-[10px] font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-1 rounded-lg">
-                            Modifier
-                        </button>
-                    </div>
-                    <p class="text-[11px] font-semibold text-slate-700">Douleur : ${entry.pain}/10 • Ballonnements : ${entry.bloating ?? 0}/10 • Gaz : ${entry.flatulence ?? 0}/10</p>
-                    <p class="text-[11px] text-slate-600">⚠️ Déclencheurs : <span class="font-medium text-slate-800">${triggers}</span></p>
-                    <p class="text-[11px] text-slate-600">💚 Guérisseurs : <span class="font-medium text-slate-800">${protectives}</span></p>
-                </div>
-            `;
-        }
-
-        // --- SCORE D'IMPACT RÉEL (UNIQUEMENT FACTEURS PERTINENTS, SANS LES NEUTRES) ---
         function computeRealImpactScores() {
             const factorStats = {};
             const totalEntries = entries.length;
 
             entries.forEach(entry => {
                 const isSymptomatic = entry.pain >= 4 || (entry.bloating ?? 0) >= 4;
-                const combinedFactors = [
-                    ...(entry.factors || []),
-                    ...(entry.protectiveFactors || [])
-                ];
-                const uniqueFactors = [...new Set(combinedFactors.map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()).filter(Boolean))];
+                const uniqueFactors = [...new Set((entry.factors || []).map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()).filter(Boolean))];
                 uniqueFactors.forEach(cleanName => {
                     if (!factorStats[cleanName]) factorStats[cleanName] = { withTotal: 0, withCrisis: 0 };
                     factorStats[cleanName].withTotal += 1;
@@ -3706,23 +3237,18 @@
 
                 let verdict = 'Neutre';
                 let badgeClass = 'bg-slate-100 text-slate-600';
-                let isRelevant = false;
-
                 if (realImpact >= 25) {
                     verdict = 'Fort déclencheur';
                     badgeClass = 'bg-rose-100 text-rose-700';
-                    isRelevant = true;
                 } else if (realImpact >= 10) {
-                    verdict = 'Déclencheur modéré';
+                    verdict = 'Suspect modéré';
                     badgeClass = 'bg-amber-100 text-amber-800';
-                    isRelevant = true;
                 } else if (realImpact <= -10) {
-                    verdict = 'Allié apaisant';
+                    verdict = 'Plutôt bien toléré';
                     badgeClass = 'bg-emerald-100 text-emerald-700';
-                    isRelevant = true;
                 }
 
-                const reliabilityLabel = s.withTotal >= 5 ? 'Fiabilité élevée' : (s.withTotal >= 3 ? 'Tendance solide' : 'À confirmer');
+                const stars = s.withTotal >= 5 ? '⭐️⭐️⭐️⭐️⭐️' : (s.withTotal >= 3 ? '⭐️⭐️⭐️' : '⭐️ (En cours)');
                 return {
                     name,
                     rateWith,
@@ -3730,31 +3256,23 @@
                     realImpact,
                     verdict,
                     badgeClass,
-                    isRelevant,
                     total: s.withTotal,
-                    reliabilityLabel
+                    stars
                 };
-            })
-            .filter(item => item.isRelevant) // Exclut les facteurs neutres (-9 à +9 pts)
-            .sort((a, b) => Math.abs(b.realImpact) - Math.abs(a.realImpact) || b.rateWith - a.rateWith);
+            }).sort((a, b) => b.realImpact - a.realImpact || b.rateWith - a.rateWith);
         }
 
         function calculateCorrelations() {
-            const relevant = computeRealImpactScores();
+            const sorted = computeRealImpactScores();
             const container = document.getElementById('correlations-list');
-            if (relevant.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-500 bg-softGray/80 p-3 rounded-2xl">Aucun facteur marquant (irritant ou apaisant) isolé pour le moment. Les habitudes neutres sont masquées afin d’éviter les fausses alertes.</p>';
+            if (sorted.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400">Continuez à noter vos facteurs pour afficher leur score d’impact réel.</p>';
                 return;
             }
 
-            container.innerHTML = relevant.slice(0, 6).map(item => {
-                const isProtector = item.realImpact <= -10;
-                const barColor = item.realImpact >= 25 ? 'bg-rose-500' : (item.realImpact >= 10 ? 'bg-warning' : 'bg-success');
+            container.innerHTML = sorted.slice(0, 6).map(item => {
+                const barColor = item.realImpact >= 25 ? 'bg-rose-500' : (item.realImpact >= 10 ? 'bg-warning' : (item.realImpact <= -10 ? 'bg-success' : 'bg-emerald-500'));
                 const impactLabel = item.realImpact > 0 ? `+${item.realImpact} pts` : `${item.realImpact} pts`;
-                const explanation = isProtector
-                    ? `Associé à une baisse notable des crises (${item.rateWith}% avec vs ${item.rateWithout}% sans)`
-                    : `Crise dans ${item.rateWith}% des cas avec vs ${item.rateWithout}% sans`;
-
                 return `
                     <div class="p-3 rounded-2xl bg-softGray/80 border border-slate-200/60 space-y-1.5">
                         <div class="flex justify-between items-center gap-2 text-xs font-semibold text-slate-800">
@@ -3765,11 +3283,11 @@
                             </div>
                         </div>
                         <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
-                            <div class="${barColor} h-full rounded-full" style="width: ${isProtector ? Math.max(15, 100 - item.rateWith) : item.rateWith}%"></div>
+                            <div class="${barColor} h-full rounded-full" style="width: ${item.rateWith}%"></div>
                         </div>
-                        <div class="flex justify-between text-[10px] text-slate-500 gap-2">
-                            <span>${explanation}</span>
-                            <span class="shrink-0 font-medium">${item.reliabilityLabel} (${item.total}x)</span>
+                        <div class="flex justify-between text-[10px] text-slate-500">
+                            <span>Avec : <strong>${item.rateWith}%</strong> crise • Sans : <strong>${item.rateWithout}%</strong></span>
+                            <span>${item.stars} (${item.total}x)</span>
                         </div>
                     </div>
                 `;
@@ -3961,7 +3479,7 @@
             }
 
             document.getElementById('factor-creator-modal').classList.add('hidden');
-            showToast(`${role === 'protective' ? 'Guérisseur' : 'Déclencheur'} « ${name} » créé ✨`);
+            showToast(`${role === 'protective' ? 'Protecteur' : 'Facteur'} « ${name} » créé ✨`);
         }
 
         function renderCustomUserFactorCard(f, accentType) {
@@ -4016,7 +3534,7 @@
             if (protectiveCustomContainer) {
                 protectiveCustomContainer.innerHTML = activeProtectives.length === 0 ? '' : `
                     <div class="space-y-1.5">
-                        <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">✨ Vos guérisseurs personnalisés</span>
+                        <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">✨ Vos protecteurs personnalisés</span>
                         <div class="space-y-2">
                             ${activeProtectives.map(f => renderCustomUserFactorCard(f, 'protective')).join('')}
                         </div>
@@ -4182,6 +3700,7 @@
             } else {
                 if (hint) hint.innerText = `Bilan rétroactif du ${formatIsoShort(isoDate)}`;
             }
+            // Pré-remplir si un bilan existe déjà pour cette date
             const existing = entries.find(e => e.isoDate === isoDate);
             if (existing) {
                 document.getElementById('input-pain').value = existing.pain ?? 0;
@@ -4242,7 +3761,7 @@
         function updateCheckinModalUI() {
             [1, 2].forEach(s => document.getElementById('step-' + s).classList.toggle('hidden', s !== checkinStep));
             document.getElementById('checkin-step-badge').innerText = `Étape ${checkinStep} / 2`;
-            const titles = ['Bilan — Symptômes & Bristol', 'Facteurs Déclencheurs & Guérisseurs'];
+            const titles = ['Bilan — Symptômes & Bristol', 'Facteurs Déclencheurs & Protecteurs'];
             document.getElementById('checkin-step-title').innerText = titles[checkinStep - 1];
             document.getElementById('btn-prev-step').classList.toggle('invisible', checkinStep === 1);
             document.getElementById('btn-next-step').innerText = checkinStep === 2 ? 'Valider ce bilan ✨' : 'Suivant →';
@@ -4334,7 +3853,7 @@
             }
         }
 
-        // --- RAPPORT PDF MÉDECIN (DESIGN ÉDITORIAL + LOGO + LIEN DIGESTIV) ---
+        // --- RAPPORT PDF MÉDECIN ---
         function openMedicalReportModal() {
             const patientNameEl = document.getElementById('rep-patient-name');
             if (patientNameEl) {
@@ -4345,16 +3864,11 @@
                     patientNameEl.classList.add('hidden');
                 }
             }
-            const todayFormatted = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            const genDateEl = document.getElementById('rep-generated-date');
-            if (genDateEl) genDateEl.innerText = todayFormatted;
-
             document.getElementById('rep-period-label').innerText = `Suivi depuis le ${formatIsoShort(installDate)} (${entries.length} bilan${entries.length > 1 ? 's' : ''})`;
             const peaceData = computePeaceDigestivePct();
 
             if (entries.length === 0) {
                 document.getElementById('rep-avg-pain').innerText = '—';
-                document.getElementById('rep-avg-bloating').innerText = '—';
                 document.getElementById('rep-avg-flatulence').innerText = '—';
                 document.getElementById('rep-peace-score').innerText = '—';
                 document.getElementById('rep-avg-stress').innerText = '—';
@@ -4362,15 +3876,11 @@
                 document.getElementById('rep-triggers-list').innerHTML = '<li>Enregistrez quelques bilans quotidiens pour générer votre synthèse clinique.</li>';
                 document.getElementById('rep-combos-list').innerHTML = '<li>Aucun combo détecté pour le moment.</li>';
                 document.getElementById('rep-healing-combos-list').innerHTML = '<li>Aucun combo guérisseur détecté pour le moment.</li>';
-                document.getElementById('rep-recent-entries-table').innerHTML = '<p class="text-slate-400">Aucune entrée disponible.</p>';
             } else {
                 const avgPain = (entries.reduce((acc, e) => acc + e.pain, 0) / entries.length).toFixed(1);
-                const avgBloating = (entries.reduce((acc, e) => acc + (e.bloating ?? 0), 0) / entries.length).toFixed(1);
                 const avgFlatulence = (entries.reduce((acc, e) => acc + (e.flatulence ?? 0), 0) / entries.length).toFixed(1);
                 const avgStress = (entries.reduce((acc, e) => acc + e.stress, 0) / entries.length).toFixed(1);
-
                 document.getElementById('rep-avg-pain').innerText = avgPain + ' / 10';
-                document.getElementById('rep-avg-bloating').innerText = avgBloating + ' / 10';
                 document.getElementById('rep-avg-flatulence').innerText = avgFlatulence + ' / 10';
                 document.getElementById('rep-peace-score').innerText = peaceData ? peaceData.pct + '%' : '—';
                 document.getElementById('rep-avg-stress').innerText = avgStress + ' / 5';
@@ -4382,10 +3892,7 @@
                 });
                 const bSummary = Object.entries(bCounts)
                     .sort((a, b) => Number(a[0]) - Number(b[0]))
-                    .map(([t, c]) => {
-                        const pct = Math.round((c / entries.length) * 100);
-                        return Number(t) === 0 ? `Aucune selle : ${c}x (${pct}%)` : `Type ${t} : ${c}x (${pct}%)`;
-                    })
+                    .map(([t, c]) => Number(t) === 0 ? `Aucune selle (${c}x)` : `Type ${t} (${c}x)`)
                     .join(' • ');
                 document.getElementById('rep-bristol-summary').innerText = bSummary || '—';
 
@@ -4393,53 +3900,22 @@
                 const triggersHtml = realScores.length > 0
                     ? realScores.slice(0, 6).map(item => {
                         const sign = item.realImpact > 0 ? `+${item.realImpact}` : `${item.realImpact}`;
-                        return `<li><strong>${item.name}</strong> — <em>${item.verdict}</em> (${sign} pts) : crise dans ${item.rateWith}% des cas avec vs ${item.rateWithout}% sans (${item.total}x noté)</li>`;
+                        return `<li><strong>${item.name}</strong> (${item.verdict}, impact ${sign} pts) : crise dans ${item.rateWith}% des cas avec vs ${item.rateWithout}% sans (${item.total}x noté)</li>`;
                     }).join('')
-                    : '<li>Aucun facteur à impact significatif isolé sur la période (habitudes neutres écartées).</li>';
+                    : '<li>Aucun facteur particulier noté sur la période.</li>';
                 document.getElementById('rep-triggers-list').innerHTML = triggersHtml;
 
                 const combos = computeTriggerCombos();
                 const combosHtml = combos.length > 0
-                    ? combos.slice(0, 4).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> : ${c.count}× lors d'une crise (${c.pctOfCrises}%)</li>`).join('')
+                    ? combos.slice(0, 5).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> : associés ${c.count} fois lors d'un jour de crise (${c.pctOfCrises}%)</li>`).join('')
                     : '<li>Pas encore assez d’occurrences cumulées pour isoler un duo déclencheur.</li>';
                 document.getElementById('rep-combos-list').innerHTML = combosHtml;
 
                 const healingCombos = computeHealingCombos();
                 const healingCombosHtml = healingCombos.length > 0
-                    ? healingCombos.slice(0, 4).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> : ${c.count}× lors d'un jour calme (${c.pctOfCalm}%)</li>`).join('')
+                    ? healingCombos.slice(0, 5).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> : associés ${c.count} fois lors d'une journée calme (${c.pctOfCalm}%)</li>`).join('')
                     : '<li>Pas encore assez d’occurrences cumulées pour isoler un duo apaisant.</li>';
                 document.getElementById('rep-healing-combos-list').innerHTML = healingCombosHtml;
-
-                // Tableau synthétique des 10 derniers bilans pour le médecin
-                const recent10 = entries.slice(-10).reverse();
-                const rowsHtml = recent10.map(e => {
-                    const bristolLbl = (e.bristol ?? 4) === 0 ? 'Aucune' : `T${e.bristol ?? 4}`;
-                    const allNotes = [...(e.factors || []), ...(e.protectiveFactors || []).map(p => '💚 ' + p)].join(', ') || '—';
-                    return `
-                        <tr class="border-t border-slate-100">
-                            <td class="py-1.5 pr-2 font-semibold text-slate-800 whitespace-nowrap">${e.date}</td>
-                            <td class="py-1.5 px-1 text-center font-bold">${e.pain}/10</td>
-                            <td class="py-1.5 px-1 text-center">${e.bloating ?? 0}/10</td>
-                            <td class="py-1.5 px-1 text-center">${bristolLbl}</td>
-                            <td class="py-1.5 pl-2 text-slate-600">${allNotes}</td>
-                        </tr>
-                    `;
-                }).join('');
-
-                document.getElementById('rep-recent-entries-table').innerHTML = `
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="text-[9px] uppercase text-slate-400">
-                                <th class="pb-1 pr-2">Date</th>
-                                <th class="pb-1 px-1 text-center">Douleur</th>
-                                <th class="pb-1 px-1 text-center">Ballon.</th>
-                                <th class="pb-1 px-1 text-center">Transit</th>
-                                <th class="pb-1 pl-2">Facteurs notés</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
-                `;
             }
             document.getElementById('medical-modal').classList.remove('hidden');
         }
@@ -4452,14 +3928,14 @@
             btn.innerHTML = '<span>⏳</span><span>Génération du PDF...</span>';
 
             const safeName = userName
-                ? '_' + userName.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_')
+                ? '_' + userName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_')
                 : '';
             const filename = `Bilan_Digestiv${safeName}_${getTodayIso()}.pdf`;
 
             try {
                 if (typeof html2pdf !== 'undefined') {
                     const opt = {
-                        margin: [10, 10, 10, 10],
+                        margin: [12, 12, 12, 12],
                         filename: filename,
                         image: { type: 'jpeg', quality: 0.98 },
                         html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
