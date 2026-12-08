@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Digestiv - Suivi et Corrélations des Troubles Digestifs",
+  "name": "Digestiv - Suivi et Corrélations SII",
   "short_name": "Digestiv",
-  "description": "Votre compagnon quotidien pour suivre, comprendre et apaiser vos troubles digestifs et intestinaux.",
+  "description": "Votre compagnon quotidien pour apaiser et comprendre le Syndrome de l'Intestin Irritable (SII).",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
