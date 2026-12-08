@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digestiv-v3-green';
+const CACHE_NAME = 'digestiv-v4-green';
 const ASSETS = [
   './',
   './index.html',
@@ -46,4 +46,10 @@ self.addEventListener('notificationclick', (event) => {
       if (clients.openWindow) return clients.openWindow('./');
     })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
