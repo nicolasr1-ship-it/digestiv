@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#10B981">
     <link rel="icon" type="image/png" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-512.png">
-    <title>Digestiv - Suivi et Corrélations SII</title>
+    <title>Digestiv - Suivi et Corrélations Digestives</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -197,17 +197,27 @@
 
                 <!-- Bulle Météo Intestinale & Série Quotidienne -->
                 <div class="app-bubble p-4 space-y-3.5">
-                    <div class="flex items-center justify-between">
-                        <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
                             <h3 class="font-bold text-slate-800 text-sm">🌤️ Météo Intestinale & Série</h3>
-                            <p class="text-[10px] text-slate-400" id="weather-since-label">Depuis votre installation</p>
+                            <p class="text-[10px] text-slate-400 truncate" id="weather-since-label">7 derniers jours</p>
                         </div>
-                        <span class="text-[10px] font-medium bg-softGray text-slate-500 px-2.5 py-1 rounded-full">Touchez un jour</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="weather-prev-btn" onclick="shiftWeatherWeek(-1)" aria-label="Semaine précédente" title="Semaine précédente" class="w-7 h-7 rounded-xl bg-softGray hover:bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center transition active:scale-90">
+                                ‹
+                            </button>
+                            <button type="button" id="weather-today-btn" onclick="resetWeatherWeek()" class="hidden text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-xl transition active:scale-95">
+                                Actuel
+                            </button>
+                            <button type="button" id="weather-next-btn" onclick="shiftWeatherWeek(1)" aria-label="Semaine suivante" title="Semaine suivante" class="w-7 h-7 rounded-xl bg-softGray hover:bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center transition active:scale-90 disabled:opacity-35 disabled:pointer-events-none">
+                                ›
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Météo des 7 derniers jours -->
-                    <div>
-                        <div id="weekly-weather-grid" class="grid grid-cols-7 gap-1.5 text-center"></div>
+                    <!-- Météo des 7 jours (glisser gauche/droite ou flèches) -->
+                    <div id="weekly-weather-swipe-zone" class="touch-pan-y select-none">
+                        <div id="weekly-weather-grid" class="grid grid-cols-7 gap-1.5 text-center transition-all duration-200"></div>
                         <div id="day-detail-banner" class="mt-3 p-3 bg-softGray/90 border border-slate-200/70 rounded-2xl text-xs text-slate-600 hidden"></div>
                     </div>
 
@@ -283,36 +293,55 @@
 
                     <!-- Répartition Échelle de Bristol -->
                     <div class="app-bubble p-4 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-slate-800 text-sm">🚽 Répartition du Transit (Bristol 1-7)</h3>
-                            <span class="text-[10px] text-slate-400" id="bristol-total-label">0 bilan</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="font-bold text-slate-800 text-sm">🚽 Répartition du Transit (Bristol 1-7)</h3>
+                                <button type="button" onclick="openBristolInfoModal()" aria-label="Qu'est-ce que l'échelle de Bristol ?" class="w-5 h-5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 font-bold text-[11px] flex items-center justify-center transition">
+                                    ?
+                                </button>
+                            </div>
+                            <span class="text-[10px] text-slate-400 shrink-0" id="bristol-total-label">0 bilan</span>
                         </div>
                         <div id="bristol-distribution-list" class="space-y-2"></div>
                     </div>
 
                     <!-- Score d'Impact Réel (Différentiel Crise vs Calme) -->
                     <div class="app-bubble p-4 space-y-3.5">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-slate-800 text-sm">🎯 Score d'Impact Réel</h3>
-                            <span class="text-[10px] bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold">Crise vs Calme</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="font-bold text-slate-800 text-sm">🎯 Score d'Impact Réel</h3>
+                                <button type="button" onclick="openImpactInfoModal()" aria-label="Comment est calculé le score d'impact ?" class="w-5 h-5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 font-bold text-[11px] flex items-center justify-center transition">
+                                    ?
+                                </button>
+                            </div>
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold shrink-0">Crise vs Calme</span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Compare le taux de crise <strong>avec</strong> ce facteur par rapport au taux <strong>sans</strong> ce facteur (isole les vrais déclencheurs des habitudes neutres).
+                            Affiche uniquement les facteurs ayant un <strong>impact significatif</strong> (déclencheurs ou protecteurs). Les facteurs neutres et les solutions d'apaisement ne sont jamais pénalisés.
                         </p>
                         <div id="correlations-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Historique Visuel -->
-                    <div class="app-bubble p-4">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-bold text-slate-800 text-sm">🗓️ Historique de vos bilans</h3>
-                            <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
+                    <!-- Historique Visuel (10 derniers bilans + Calendrier complet) -->
+                    <div class="app-bubble p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">🗓️ 10 derniers bilans</h3>
+                                <p class="text-[10px] text-slate-400" id="recent-history-subtitle">Touchez une case pour consulter ou modifier</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-[10px] text-slate-500 shrink-0">
                                 <span class="w-2.5 h-2.5 rounded-sm bg-success/40 inline-block"></span>Calme
                                 <span class="w-2.5 h-2.5 rounded-sm bg-warning/50 inline-block"></span>Modéré
                                 <span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span>Crise
                             </div>
                         </div>
-                        <div id="monthly-heatmap" class="grid grid-cols-7 gap-1.5"></div>
+                        <div id="monthly-heatmap" class="grid grid-cols-5 gap-2"></div>
+                        <div id="recent-history-detail-card" class="hidden bg-softGray/95 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-600"></div>
+                        <div id="history-calendar-btn-wrap" class="pt-1">
+                            <button type="button" onclick="openHistoryCalendarModal()" class="w-full bg-softGray hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200/80 hover:border-emerald-200 font-bold py-2.5 px-3.5 rounded-2xl text-xs transition flex items-center justify-center gap-2">
+                                <span>📆</span><span id="open-calendar-btn-label">Voir tout l'historique (Calendrier)</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -370,7 +399,7 @@
             <!-- =============================================================== -->
             <div id="tab-community" class="space-y-4 hidden">
                 <div>
-                    <h2 class="font-bold text-slate-900 text-lg">📚 Ressources Médicales SII</h2>
+                    <h2 class="font-bold text-slate-900 text-lg">📚 Ressources Médicales & Digestives</h2>
                     <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
                         Référentiels cliniques internationaux, nutrition FODMAP, axe cerveau-intestin, traitements validés et associations de patients.
                     </p>
@@ -408,7 +437,7 @@
                             <h3 class="font-bold text-slate-900 text-base" id="profile-user-title">Mon Espace Digestiv</h3>
                             <button onclick="openUserNameModal()" class="text-[11px] text-emerald-700 font-semibold hover:underline">✏️ Prénom</button>
                         </div>
-                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi personnel SII • 100% Hors-ligne</p>
+                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi digestif personnel • 100% Hors-ligne</p>
                         <span class="inline-block mt-1 text-[10px] bg-success/15 text-success font-semibold px-2 py-0.5 rounded-full" id="total-entries-badge">0 bilan enregistré</span>
                     </div>
                 </div>
@@ -540,7 +569,7 @@
                 <div class="text-center space-y-1.5">
                     <h2 class="font-brand font-bold text-2xl text-slate-900">Bienvenue sur Digestiv</h2>
                     <p class="text-xs text-slate-500 leading-relaxed">
-                        Votre compagnon quotidien pour apaiser et comprendre le Syndrome de l'Intestin Irritable (SII).
+                        Votre compagnon quotidien pour apaiser et comprendre vos troubles digestifs (MICI, SII, sensibilités intestinales).
                     </p>
                 </div>
                 <div class="bg-softGray/90 rounded-2xl p-3.5 space-y-2 text-xs text-slate-700">
@@ -714,6 +743,70 @@
                 </div>
             </div>
             <button onclick="document.getElementById('peace-info-modal').classList.add('hidden')" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-xs">
+                J'ai compris ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- MODALE : EXPLICATION DE L'ÉCHELLE DE BRISTOL (?)                      -->
+    <!-- ===================================================================== -->
+    <div id="bristol-info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🚽</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Qu'est-ce que l'échelle de Bristol ?</h3>
+                </div>
+                <button onclick="document.getElementById('bristol-info-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                <p>
+                    L'<strong>échelle médicale de Bristol</strong> classe l'aspect des selles en 7 types pour évaluer simplement la vitesse du transit intestinal.
+                </p>
+                <div class="bg-softGray border border-slate-200/80 rounded-2xl p-3.5 space-y-1.5 text-slate-700">
+                    <p class="font-bold text-slate-900 text-[11px] uppercase tracking-wider">Repères rapides :</p>
+                    <ul class="list-disc pl-4 space-y-1 text-[11px]">
+                        <li><strong>Types 1 et 2 :</strong> transit ralenti (tendance à la constipation).</li>
+                        <li><strong>Types 3 et 4 :</strong> transit régulier et confortable (idéal).</li>
+                        <li><strong>Types 5 à 7 :</strong> transit accéléré (selles molles à liquides).</li>
+                    </ul>
+                </div>
+            </div>
+            <button onclick="document.getElementById('bristol-info-modal').classList.add('hidden')" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-xs">
+                J'ai compris ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : EXPLICATION DU SCORE D'IMPACT RÉEL (?)                       -->
+    <!-- ===================================================================== -->
+    <div id="impact-info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎯</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Comment est calculé le Score d'Impact ?</h3>
+                </div>
+                <button onclick="document.getElementById('impact-info-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                <p>
+                    Le <strong>Score d'Impact Réel</strong> compare votre fréquence de symptômes <strong>les jours où le facteur est présent</strong> par rapport aux jours <strong>où il est absent</strong>.
+                </p>
+                <div class="bg-softGray border border-slate-200/80 rounded-2xl p-3.5 space-y-1.5 text-slate-700">
+                    <p class="font-bold text-slate-900 text-[11px] uppercase tracking-wider">Règles de lecture :</p>
+                    <ul class="list-disc pl-4 space-y-1 text-[11px]">
+                        <li><strong>Déclencheurs (+10 pts et plus) :</strong> indiquent une hausse réelle du risque de douleur ou ballonnement (≥ 4/10) lorsque ce facteur est présent.</li>
+                        <li><strong>Alliés apaisants (+10 pts calme et plus) :</strong> valorisent les facteurs protecteurs et soins associés à vos journées calmes, sans jamais les pénaliser s'ils sont utilisés pendant une crise.</li>
+                        <li><strong>Facteurs neutres masqués :</strong> les éléments entre -9 et +9 pts sont filtrés pour éviter le bruit statistique.</li>
+                    </ul>
+                </div>
+            </div>
+            <button onclick="document.getElementById('impact-info-modal').classList.add('hidden')" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-xs">
                 J'ai compris ✨
             </button>
         </div>
@@ -1254,7 +1347,7 @@
             <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700" id="medical-report-content">
                 <div class="border-b border-slate-200 pb-3 flex justify-between items-start">
                     <div>
-                        <h4 class="font-bold text-base text-slate-900">Bilan Clinique SII — Digestiv</h4>
+                        <h4 class="font-bold text-base text-slate-900">Bilan Clinique Digestif — Digestiv</h4>
                         <p class="text-xs font-semibold text-emerald-700 mt-0.5 hidden" id="rep-patient-name"></p>
                         <p class="text-slate-500" id="rep-period-label">Suivi personnel du patient</p>
                     </div>
@@ -1524,6 +1617,60 @@
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- MODALE : CALENDRIER LUDIQUE DE L'HISTORIQUE COMPLET DES BILANS        -->
+    <!-- ===================================================================== -->
+    <div id="history-calendar-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden no-print">
+        <div class="bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50/70 to-sky-50/60 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-lg">📆</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">Calendrier Digestif</h3>
+                        <p class="text-[11px] text-slate-500">Explorez l'ensemble de vos bilans par mois</p>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('history-calendar-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:bg-slate-100 flex items-center justify-center text-xs font-bold shadow-2xs">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 hide-scrollbar">
+                <!-- Sélecteur de mois -->
+                <div class="flex items-center justify-between bg-softGray rounded-2xl p-2">
+                    <button type="button" onclick="shiftCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 font-bold text-sm shadow-2xs transition active:scale-95">‹</button>
+                    <div class="text-center">
+                        <span id="calendar-month-title" class="font-bold text-slate-900 text-sm capitalize block">Décembre 2026</span>
+                        <span id="calendar-month-summary" class="text-[10px] text-slate-500">0 bilan ce mois-ci</span>
+                    </div>
+                    <button type="button" id="calendar-next-month-btn" onclick="shiftCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 font-bold text-sm shadow-2xs transition active:scale-95 disabled:opacity-35 disabled:pointer-events-none">›</button>
+                </div>
+
+                <!-- Légende ludique -->
+                <div class="flex items-center justify-center gap-3 text-[10px] font-medium text-slate-600">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>😌 Calme</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>😐 Modéré</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>😣 Crise</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-dashed border-slate-300 inline-block"></span>Vide</span>
+                </div>
+
+                <!-- Jours de la semaine -->
+                <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-slate-400">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+
+                <!-- Grille du mois -->
+                <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+                <!-- Fiche détaillée du jour sélectionné dans le calendrier -->
+                <div id="calendar-selected-day-card" class="bg-softGray/90 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-600">
+                    <p class="text-[11px] text-slate-500 text-center">Touchez une journée du calendrier pour voir ses détails ou ajouter un bilan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteneur caché pour le rendu PDF téléchargeable enrichi -->
+    <div id="pdf-export-wrapper" style="position: fixed; left: -9999px; top: 0; width: 794px; background: #ffffff; z-index: -1;"></div>
+
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-xs text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-medium opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap no-print">
         Action effectuée
@@ -1771,10 +1918,39 @@
         let breathingSecondsLeft = 60;
         let isBreathingActive = false;
 
+        let weatherWeekOffset = 0; // 0 = semaine en cours (7 derniers jours), 1 = semaine précédente, etc.
+        let calendarViewYear = new Date().getFullYear();
+        let calendarViewMonth = new Date().getMonth();
+
+        function initWeatherSwipeGestures() {
+            const zone = document.getElementById('weekly-weather-swipe-zone');
+            if (!zone || zone.dataset.swipeBound) return;
+            zone.dataset.swipeBound = '1';
+            let startX = 0;
+            let startY = 0;
+            zone.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            zone.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                    // Glisser vers la droite -> voir semaine précédente (plus ancienne)
+                    // Glisser vers la gauche -> revenir vers semaine plus récente
+                    if (dx > 0) shiftWeatherWeek(-1);
+                    else shiftWeatherWeek(1);
+                }
+            }, { passive: true });
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const now = new Date();
             const options = { weekday: 'long', day: 'numeric', month: 'short' };
             document.getElementById('header-date').innerText = now.toLocaleDateString('fr-FR', options);
+            initWeatherSwipeGestures();
             evaluateGamificationBadges(true);
             refreshAllViews();
             startEveningReminderWatcher();
@@ -2286,45 +2462,86 @@
             }
 
             document.getElementById('total-entries-badge').innerText = `${entries.length} bilan${entries.length > 1 ? 's' : ''} enregistré${entries.length > 1 ? 's' : ''}`;
-            document.getElementById('profile-first-use-label').innerText = `Actif depuis le ${formatIsoShort(installDate)} • 100% Hors-ligne`;
+            document.getElementById('profile-first-use-label').innerText = `Suivi digestif depuis le ${formatIsoShort(installDate)} • 100% Hors-ligne`;
         }
 
         function openPeaceInfoModal() {
             document.getElementById('peace-info-modal').classList.remove('hidden');
         }
 
-        // --- MÉTÉO INTESTINALE (7 DERNIERS JOURS / CLIQUABLE POUR COMPLÉTER UN JOUR PASSÉ) ---
+        function openBristolInfoModal() {
+            document.getElementById('bristol-info-modal').classList.remove('hidden');
+        }
+
+        function openImpactInfoModal() {
+            document.getElementById('impact-info-modal').classList.remove('hidden');
+        }
+
+        // --- MÉTÉO INTESTINALE (NAVIGATION PAR SEMAINE FLÈCHES + SWIPE DOIGT) ---
+        function shiftWeatherWeek(delta) {
+            // delta = -1 -> semaine plus ancienne (offset + 1)
+            // delta = +1 -> semaine plus récente (offset - 1)
+            const nextOffset = weatherWeekOffset - delta;
+            if (nextOffset < 0) return;
+            weatherWeekOffset = nextOffset;
+            const banner = document.getElementById('day-detail-banner');
+            if (banner) banner.classList.add('hidden');
+            renderIntestinalWeather();
+        }
+
+        function resetWeatherWeek() {
+            weatherWeekOffset = 0;
+            const banner = document.getElementById('day-detail-banner');
+            if (banner) banner.classList.add('hidden');
+            renderIntestinalWeather();
+        }
+
         function renderIntestinalWeather() {
             const grid = document.getElementById('weekly-weather-grid');
             const sinceLabel = document.getElementById('weather-since-label');
-            sinceLabel.innerText = `Suivi depuis le ${formatIsoShort(installDate)}`;
+            const nextBtn = document.getElementById('weather-next-btn');
+            const todayBtn = document.getElementById('weather-today-btn');
 
-            const [fy, fm, fd] = installDate.split('-').map(Number);
-            const startObj = new Date(fy, fm - 1, fd);
             const todayIso = getTodayIso();
             const [ty, tm, td] = todayIso.split('-').map(Number);
             const todayObj = new Date(ty, tm - 1, td);
 
-            const daysSinceStart = Math.max(0, Math.round((todayObj - startObj) / (1000 * 60 * 60 * 24)));
-            const countToShow = Math.min(7, daysSinceStart + 1);
-            const slots = [];
+            const endObj = new Date(todayObj);
+            endObj.setDate(todayObj.getDate() - (weatherWeekOffset * 7));
 
-            for (let i = countToShow - 1; i >= 0; i--) {
-                const d = new Date(todayObj);
-                d.setDate(todayObj.getDate() - i);
+            const startObj = new Date(endObj);
+            startObj.setDate(endObj.getDate() - 6);
+
+            const startIso = `${startObj.getFullYear()}-${String(startObj.getMonth() + 1).padStart(2, '0')}-${String(startObj.getDate()).padStart(2, '0')}`;
+            const endIso = `${endObj.getFullYear()}-${String(endObj.getMonth() + 1).padStart(2, '0')}-${String(endObj.getDate()).padStart(2, '0')}`;
+
+            if (sinceLabel) {
+                sinceLabel.innerText = weatherWeekOffset === 0
+                    ? `7 derniers jours (${formatIsoShort(startIso)} – ${formatIsoShort(endIso)})`
+                    : `Semaine du ${formatIsoShort(startIso)} au ${formatIsoShort(endIso)}`;
+            }
+            if (nextBtn) nextBtn.disabled = (weatherWeekOffset === 0);
+            if (todayBtn) todayBtn.classList.toggle('hidden', weatherWeekOffset === 0);
+
+            const slots = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(endObj);
+                d.setDate(endObj.getDate() - i);
                 const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 const dayNum = d.getDate();
+                const dayShort = d.toLocaleDateString('fr-FR', { weekday: 'narrow' }).toUpperCase();
                 const matchingEntries = entries.filter(e => e.isoDate === iso);
                 const latestEntry = matchingEntries.length > 0 ? matchingEntries[matchingEntries.length - 1] : null;
-                slots.push({ iso, dayNum, entry: latestEntry });
+                slots.push({ iso, dayNum, dayShort, entry: latestEntry });
             }
 
             grid.innerHTML = slots.map(slot => {
+                const isToday = slot.iso === todayIso;
                 if (!slot.entry) {
                     return `
                         <button onclick="openCheckinModal('${slot.iso}')" class="flex flex-col items-center focus:outline-none">
-                            <span class="text-[10px] text-slate-400 mb-1">${slot.dayNum}</span>
-                            <div class="w-full h-10 rounded-2xl bg-softGray border border-dashed border-slate-300 text-slate-400 hover:border-emerald-400 hover:text-emerald-600 flex items-center justify-center font-bold text-xs transition">
+                            <span class="text-[9px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-400'} mb-0.5">${slot.dayShort} ${slot.dayNum}</span>
+                            <div class="w-full h-10 rounded-2xl bg-softGray border border-dashed ${isToday ? 'border-emerald-400 text-emerald-600' : 'border-slate-300 text-slate-400'} hover:border-emerald-400 hover:text-emerald-600 flex items-center justify-center font-bold text-xs transition">
                                 +
                             </div>
                         </button>
@@ -2338,7 +2555,7 @@
                 const idx = entries.indexOf(e);
                 return `
                     <button onclick="showDayDetail(${idx})" class="flex flex-col items-center focus:outline-none">
-                        <span class="text-[10px] text-slate-500 font-medium mb-1">${slot.dayNum}</span>
+                        <span class="text-[9px] ${isToday ? 'text-emerald-700 font-bold' : 'text-slate-500 font-medium'} mb-0.5">${slot.dayShort} ${slot.dayNum}</span>
                         <div class="w-full h-10 rounded-2xl ${style} border flex items-center justify-center font-bold text-xs transition transform active:scale-95">
                             ${e.pain}/10
                         </div>
@@ -2367,11 +2584,17 @@
         let exactReminderTimeoutId = null;
 
         async function dispatchSystemNotification(title, body) {
-            const iconPng = './icon-192.png';
+            let iconUrl = './icon-192.png';
+            let largeLogoUrl = './icon-512.png';
+            try {
+                iconUrl = new URL('./icon-192.png', window.location.href).href;
+                largeLogoUrl = new URL('./icon-512.png', window.location.href).href;
+            } catch (_) {}
             const options = {
                 body,
-                icon: iconPng,
-                badge: iconPng,
+                icon: largeLogoUrl,
+                badge: iconUrl,
+                image: largeLogoUrl,
                 tag: 'digestiv-daily-reminder',
                 renotify: true,
                 vibrate: [200, 100, 200],
@@ -3177,7 +3400,10 @@
                 if (counts[t] !== undefined) counts[t] += 1;
             });
 
-            container.innerHTML = bristolScaleData.map(item => {
+            // Ne montrer que "Aucune selle" (type 0) et les types déjà vécus par l'utilisateur (count > 0)
+            const filteredItems = bristolScaleData.filter(item => item.type === 0 || counts[item.type] > 0);
+
+            container.innerHTML = filteredItems.map(item => {
                 const c = counts[item.type];
                 const pct = entries.length > 0 ? Math.round((c / entries.length) * 100) : 0;
                 const barCls = item.type === 0 ? 'bg-slate-400' : ((item.type === 3 || item.type === 4) ? 'bg-success' : ((item.type === 1 || item.type === 7) ? 'bg-rose-400' : 'bg-warning'));
@@ -3186,7 +3412,7 @@
                     <div class="space-y-1">
                         <div class="flex justify-between text-[11px]">
                             <span class="font-medium text-slate-700">${item.icon} ${labelTxt}</span>
-                            <span class="font-bold text-slate-800">${c}x (${pct}%)</span>
+                            <span class="font-bold text-slate-800">${pct}% <span class="text-slate-400 font-normal">(${c} bilan${c > 1 ? 's' : ''})</span></span>
                         </div>
                         <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                             <div class="${barCls} h-full rounded-full" style="width: ${pct}%"></div>
@@ -3196,18 +3422,269 @@
             }).join('');
         }
 
+        let selectedRecentHistoryIso = null;
+
         function renderHistoryHeatmap() {
             const container = document.getElementById('monthly-heatmap');
-            container.innerHTML = entries.map(entry => {
+            const btnLabel = document.getElementById('open-calendar-btn-label');
+            const recentTen = entries.slice(-10).reverse();
+
+            container.innerHTML = recentTen.map(entry => {
                 const maxSym = Math.max(entry.pain, entry.bloating ?? 0);
-                let cls = 'bg-success/25 text-emerald-700';
-                if (maxSym >= 4 && maxSym <= 6) cls = 'bg-warning/30 text-amber-800';
-                if (maxSym >= 7) cls = 'bg-rose-200 text-rose-700';
-                return `<div onclick="openCheckinModal('${entry.isoDate}')" title="Modifier le bilan du ${entry.date}" class="cursor-pointer h-9 rounded-xl ${cls} flex flex-col items-center justify-center text-[10px] font-bold leading-tight">
-                    <span>${entry.date.split(' ')[0]}</span>
-                    <span class="text-[9px] opacity-80">${entry.pain}/10</span>
-                </div>`;
+                let cls = 'bg-success/20 text-emerald-800 border-emerald-200/80';
+                let emoji = '😌';
+                if (maxSym >= 4 && maxSym <= 6) {
+                    cls = 'bg-warning/25 text-amber-900 border-amber-200/80';
+                    emoji = '😐';
+                }
+                if (maxSym >= 7) {
+                    cls = 'bg-rose-100 text-rose-800 border-rose-200';
+                    emoji = '😣';
+                }
+                const isSelected = selectedRecentHistoryIso === entry.isoDate;
+                return `<button type="button" onclick="showRecentHistoryDetail('${entry.isoDate}')" title="Voir le bilan du ${entry.date}" class="cursor-pointer py-2 px-1 rounded-2xl border ${cls} ${isSelected ? 'ring-2 ring-emerald-600 shadow-xs' : ''} flex flex-col items-center justify-center text-[10px] font-bold leading-tight transition active:scale-95">
+                    <span class="text-xs mb-0.5">${emoji}</span>
+                    <span>${entry.date}</span>
+                    <span class="text-[9px] opacity-80 font-semibold">${entry.pain}/10</span>
+                </button>`;
             }).join('');
+
+            if (selectedRecentHistoryIso && entries.some(e => e.isoDate === selectedRecentHistoryIso)) {
+                showRecentHistoryDetail(selectedRecentHistoryIso, false);
+            }
+
+            if (btnLabel) {
+                btnLabel.innerText = entries.length > 10
+                    ? `Voir les ${entries.length} bilans (Calendrier ludique)`
+                    : `Ouvrir le calendrier ludique (${entries.length} bilan${entries.length > 1 ? 's' : ''})`;
+            }
+        }
+
+        function showRecentHistoryDetail(iso, reRenderTiles = true) {
+            selectedRecentHistoryIso = iso;
+            if (reRenderTiles) renderHistoryHeatmap();
+            const card = document.getElementById('recent-history-detail-card');
+            if (!card) return;
+            const entry = entries.find(e => e.isoDate === iso);
+            if (!entry) {
+                card.classList.add('hidden');
+                return;
+            }
+
+            const bristolObj = bristolScaleData.find(b => b.type === Number(entry.bristol ?? 4));
+            const bristolTxt = (entry.bristol ?? 4) === 0
+                ? 'Aucune selle'
+                : `Bristol Type ${entry.bristol ?? 4}${bristolObj ? ' (' + bristolObj.badge + ')' : ''}`;
+            const triggersTxt = (entry.factors || []).length ? entry.factors.join(', ') : 'Aucun facteur noté';
+            const protTxt = (entry.protectiveFactors || []).length ? entry.protectiveFactors.join(', ') : 'Aucun';
+
+            card.classList.remove('hidden');
+            card.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-1.5">
+                        <div>
+                            <strong class="text-slate-900 text-xs block">📅 Bilan du ${entry.date}</strong>
+                            <span class="text-[10px] text-slate-500">🚽 ${bristolTxt}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openCheckinModal('${entry.isoDate}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-3 py-1.5 rounded-xl shadow-2xs transition active:scale-95">
+                                Modifier ✏️
+                            </button>
+                            <button type="button" onclick="selectedRecentHistoryIso=null; document.getElementById('recent-history-detail-card').classList.add('hidden'); renderHistoryHeatmap();" aria-label="Fermer" class="w-6 h-6 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold flex items-center justify-center">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 text-center bg-white rounded-xl p-2 border border-slate-200/60">
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">Douleur</span>
+                            <strong class="text-xs text-slate-900">${entry.pain}/10</strong>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">Ballonn.</span>
+                            <strong class="text-xs text-amber-700">${entry.bloating ?? 0}/10</strong>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">Gaz</span>
+                            <strong class="text-xs text-indigo-600">${entry.flatulence ?? 0}/10</strong>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">Stress</span>
+                            <strong class="text-xs text-slate-800">${entry.stress ?? 2}/5</strong>
+                        </div>
+                    </div>
+                    <div class="space-y-1 text-[11px]">
+                        <p class="text-slate-700">⚠️ <strong>Facteurs :</strong> ${triggersTxt}</p>
+                        <p class="text-emerald-700">💚 <strong>Protecteurs / Guérisseurs :</strong> ${protTxt}</p>
+                        ${entry.note ? `<p class="text-slate-500 italic">📝 ${entry.note}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openHistoryCalendarModal() {
+            const latestIso = entries.length > 0 ? entries[entries.length - 1].isoDate : getTodayIso();
+            const [y, m] = latestIso.split('-').map(Number);
+            calendarViewYear = y;
+            calendarViewMonth = m - 1;
+            renderHistoryCalendarGrid();
+            document.getElementById('history-calendar-modal').classList.remove('hidden');
+        }
+
+        function shiftCalendarMonth(delta) {
+            calendarViewMonth += delta;
+            if (calendarViewMonth < 0) {
+                calendarViewMonth = 11;
+                calendarViewYear -= 1;
+            } else if (calendarViewMonth > 11) {
+                calendarViewMonth = 0;
+                calendarViewYear += 1;
+            }
+            renderHistoryCalendarGrid();
+        }
+
+        function renderHistoryCalendarGrid() {
+            const titleEl = document.getElementById('calendar-month-title');
+            const summaryEl = document.getElementById('calendar-month-summary');
+            const gridEl = document.getElementById('calendar-days-grid');
+            const nextBtn = document.getElementById('calendar-next-month-btn');
+            const detailCard = document.getElementById('calendar-selected-day-card');
+
+            const now = new Date();
+            const isCurrentOrFutureMonth = (calendarViewYear > now.getFullYear()) ||
+                (calendarViewYear === now.getFullYear() && calendarViewMonth >= now.getMonth());
+            if (nextBtn) nextBtn.disabled = isCurrentOrFutureMonth;
+
+            const monthDate = new Date(calendarViewYear, calendarViewMonth, 1);
+            if (titleEl) {
+                titleEl.innerText = monthDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+            }
+
+            const firstWeekday = (monthDate.getDay() + 6) % 7; // 0 = Lundi
+            const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+            const todayIso = getTodayIso();
+
+            const entriesByIso = {};
+            entries.forEach(e => { entriesByIso[e.isoDate] = e; });
+
+            let monthEntriesCount = 0;
+            let monthCalmCount = 0;
+            const cells = [];
+
+            for (let empty = 0; empty < firstWeekday; empty++) {
+                cells.push(`<div class="h-11"></div>`);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const entry = entriesByIso[iso];
+                const isFuture = iso > todayIso;
+                const isToday = iso === todayIso;
+
+                if (isFuture) {
+                    cells.push(`
+                        <div class="h-11 rounded-2xl bg-slate-50 text-slate-300 flex flex-col items-center justify-center text-[11px] font-medium">
+                            <span>${day}</span>
+                        </div>
+                    `);
+                    continue;
+                }
+
+                if (!entry) {
+                    cells.push(`
+                        <button type="button" onclick="selectCalendarDay('${iso}')" class="h-11 rounded-2xl border border-dashed ${isToday ? 'border-emerald-400 bg-emerald-50/40 text-emerald-700' : 'border-slate-200 bg-softGray/60 text-slate-400'} hover:border-emerald-400 flex flex-col items-center justify-center text-[11px] font-semibold transition active:scale-95">
+                            <span>${day}</span>
+                            <span class="text-[9px] opacity-60">+</span>
+                        </button>
+                    `);
+                } else {
+                    monthEntriesCount += 1;
+                    const maxSym = Math.max(entry.pain, entry.bloating ?? 0);
+                    let cls = 'bg-emerald-100/80 border-emerald-300 text-emerald-900';
+                    let mood = '😌';
+                    if (maxSym <= 3) monthCalmCount += 1;
+                    if (maxSym >= 4 && maxSym <= 6) {
+                        cls = 'bg-amber-100/90 border-amber-300 text-amber-900';
+                        mood = '😐';
+                    }
+                    if (maxSym >= 7) {
+                        cls = 'bg-rose-100 border-rose-300 text-rose-900';
+                        mood = '😣';
+                    }
+                    cells.push(`
+                        <button type="button" onclick="selectCalendarDay('${iso}')" class="h-11 rounded-2xl border ${cls} ${isToday ? 'ring-2 ring-emerald-500/50' : ''} flex flex-col items-center justify-center leading-none transition active:scale-95">
+                            <span class="text-[10px] font-bold">${day}</span>
+                            <span class="text-xs mt-0.5">${mood}</span>
+                        </button>
+                    `);
+                }
+            }
+
+            gridEl.innerHTML = cells.join('');
+            if (summaryEl) {
+                summaryEl.innerText = monthEntriesCount > 0
+                    ? `${monthEntriesCount} bilan${monthEntriesCount > 1 ? 's' : ''} • ${monthCalmCount} jour${monthCalmCount > 1 ? 's' : ''} calme${monthCalmCount > 1 ? 's' : ''}`
+                    : 'Aucun bilan enregistré sur ce mois';
+            }
+            if (detailCard) {
+                detailCard.innerHTML = `<p class="text-[11px] text-slate-500 text-center">Touchez une journée du calendrier pour voir ses détails ou ajouter un bilan.</p>`;
+            }
+        }
+
+        function selectCalendarDay(iso) {
+            const detailCard = document.getElementById('calendar-selected-day-card');
+            if (!detailCard) return;
+            const entry = entries.find(e => e.isoDate === iso);
+            const label = formatIsoShort(iso);
+
+            if (!entry) {
+                detailCard.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <strong class="text-slate-800 text-xs block">📅 ${label}</strong>
+                            <span class="text-[11px] text-slate-500">Aucun bilan saisi pour cette journée.</span>
+                        </div>
+                        <button type="button" onclick="document.getElementById('history-calendar-modal').classList.add('hidden'); openCheckinModal('${iso}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-3 py-2 rounded-xl shrink-0 transition">
+                            + Ajouter
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const bristolTxt = (entry.bristol ?? 4) === 0 ? 'Aucune selle' : `Bristol Type ${entry.bristol ?? 4}`;
+            const triggersTxt = (entry.factors || []).length ? entry.factors.join(', ') : 'Aucun';
+            const protTxt = (entry.protectiveFactors || []).length ? entry.protectiveFactors.join(', ') : 'Aucun';
+
+            detailCard.innerHTML = `
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <strong class="text-slate-900 text-xs">📅 Bilan du ${label} • ${bristolTxt}</strong>
+                        <button type="button" onclick="document.getElementById('history-calendar-modal').classList.add('hidden'); openCheckinModal('${iso}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[10px] px-2.5 py-1 rounded-lg transition">
+                            Modifier ✏️
+                        </button>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-700">
+                        Douleur ${entry.pain}/10 • Ballonnements ${entry.bloating ?? 0}/10 • Gaz ${entry.flatulence ?? 0}/10 • Stress ${entry.stress ?? 2}/5
+                    </p>
+                    <p class="text-[11px] text-slate-600">⚠️ Facteurs : <span class="font-medium text-slate-800">${triggersTxt}</span></p>
+                    <p class="text-[11px] text-emerald-700">💚 Protecteurs / Guérisseurs : <span class="font-medium">${protTxt}</span></p>
+                </div>
+            `;
+        }
+
+        function isHealingOrProtectiveFactor(cleanName) {
+            const lower = cleanName.toLowerCase();
+            // Vérifier si déclaré comme protecteur par l'utilisateur
+            const userDef = userCreatedFactors.find(f => f.name.toLowerCase() === lower);
+            if (userDef && userDef.role === 'protective') return true;
+            // Vérifier si présent dans les protectiveFactors d'au moins un bilan
+            const inProtectiveLogs = entries.some(e =>
+                (e.protectiveFactors || []).some(pf => pf.replace(/\s*\(\d+\/5\)$/, '').trim().toLowerCase() === lower)
+            );
+            if (inProtectiveLogs) return true;
+            // Mots-clés des solutions d'apaisement / guérisseurs (utilisés pour soulager une crise sans en être la cause)
+            return /guérisseur|guerisseur|bouillotte|tisane|marche digestive|respiration|cohérence cardiaque|ostéopath|acupunct|magnétis|massage|probiotique|psyllium|menthe|camomille|fenouil|yoga|méditation|repos|spasfon|antispasmodique/.test(lower);
         }
 
         function computeRealImpactScores() {
@@ -3216,15 +3693,33 @@
 
             entries.forEach(entry => {
                 const isSymptomatic = entry.pain >= 4 || (entry.bloating ?? 0) >= 4;
-                const uniqueFactors = [...new Set((entry.factors || []).map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()).filter(Boolean))];
+                const combinedList = [
+                    ...(entry.factors || []),
+                    ...(entry.protectiveFactors || [])
+                ];
+                const uniqueFactors = [...new Set(
+                    combinedList
+                        .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
+                        .filter(f => f && !f.includes('Crise aiguë'))
+                )];
+
                 uniqueFactors.forEach(cleanName => {
-                    if (!factorStats[cleanName]) factorStats[cleanName] = { withTotal: 0, withCrisis: 0 };
+                    if (!factorStats[cleanName]) {
+                        factorStats[cleanName] = {
+                            withTotal: 0,
+                            withCrisis: 0,
+                            withCalm: 0,
+                            isProtective: isHealingOrProtectiveFactor(cleanName)
+                        };
+                    }
                     factorStats[cleanName].withTotal += 1;
                     if (isSymptomatic) factorStats[cleanName].withCrisis += 1;
+                    else factorStats[cleanName].withCalm += 1;
                 });
             });
 
             const totalCrises = entries.filter(e => e.pain >= 4 || (e.bloating ?? 0) >= 4).length;
+            const totalCalm = totalEntries - totalCrises;
 
             return Object.keys(factorStats).map(name => {
                 const s = factorStats[name];
@@ -3233,16 +3728,47 @@
 
                 const rateWith = s.withTotal > 0 ? Math.round((s.withCrisis / s.withTotal) * 100) : 0;
                 const rateWithout = withoutTotal > 0 ? Math.round((withoutCrisis / withoutTotal) * 100) : 0;
-                const realImpact = rateWith - rateWithout;
+                let realImpact = rateWith - rateWithout;
 
-                let verdict = 'Neutre';
-                let badgeClass = 'bg-slate-100 text-slate-600';
+                // Règle clinique : un guérisseur / facteur protecteur est souvent utilisé pendant une crise pour soulager.
+                // Il ne doit JAMAIS être affiché négativement comme déclencheur de crise.
+                if (s.isProtective) {
+                    const calmRateWith = s.withTotal > 0 ? Math.round((s.withCalm / s.withTotal) * 100) : 0;
+                    const withoutCalm = totalCalm - s.withCalm;
+                    const calmRateWithout = withoutTotal > 0 ? Math.round((withoutCalm / withoutTotal) * 100) : 0;
+                    const calmGain = calmRateWith - calmRateWithout;
+
+                    // On ne garde le guérisseur que s'il montre un effet apaisant pertinent (>= +10 pts de calme ou >= 60% de jours calmes sur >= 2 prises)
+                    const isRelevantHealer = (s.withTotal >= 2 && (calmGain >= 10 || calmRateWith >= 60));
+                    if (!isRelevantHealer) {
+                        return null; // Évite de le pénaliser s'il a servi uniquement en urgence pendant une crise
+                    }
+
+                    const stars = s.withTotal >= 5 ? '⭐️⭐️⭐️⭐️⭐️' : (s.withTotal >= 3 ? '⭐️⭐️⭐️' : '⭐️ (En cours)');
+                    return {
+                        name,
+                        rateWith: calmRateWith,
+                        rateWithout: calmRateWithout,
+                        realImpact: -Math.max(10, calmGain), // Score protecteur positif
+                        displayScore: `+${Math.max(10, calmGain)} pts calme`,
+                        verdict: 'Allié apaisant',
+                        badgeClass: 'bg-emerald-100 text-emerald-700',
+                        isProtective: true,
+                        total: s.withTotal,
+                        stars
+                    };
+                }
+
+                // Ignorer les facteurs neutres (impact entre -9 et +9 pts)
+                if (realImpact > -10 && realImpact < 10) {
+                    return null;
+                }
+
+                let verdict = 'Suspect modéré';
+                let badgeClass = 'bg-amber-100 text-amber-800';
                 if (realImpact >= 25) {
                     verdict = 'Fort déclencheur';
                     badgeClass = 'bg-rose-100 text-rose-700';
-                } else if (realImpact >= 10) {
-                    verdict = 'Suspect modéré';
-                    badgeClass = 'bg-amber-100 text-amber-800';
                 } else if (realImpact <= -10) {
                     verdict = 'Plutôt bien toléré';
                     badgeClass = 'bg-emerald-100 text-emerald-700';
@@ -3254,39 +3780,47 @@
                     rateWith,
                     rateWithout,
                     realImpact,
+                    displayScore: realImpact > 0 ? `+${realImpact} pts` : `${realImpact} pts`,
                     verdict,
                     badgeClass,
+                    isProtective: false,
                     total: s.withTotal,
                     stars
                 };
-            }).sort((a, b) => b.realImpact - a.realImpact || b.rateWith - a.rateWith);
+            })
+            .filter(Boolean)
+            .sort((a, b) => Math.abs(b.realImpact) - Math.abs(a.realImpact) || b.total - a.total);
         }
 
         function calculateCorrelations() {
             const sorted = computeRealImpactScores();
             const container = document.getElementById('correlations-list');
             if (sorted.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-400">Continuez à noter vos facteurs pour afficher leur score d’impact réel.</p>';
+                container.innerHTML = '<p class="text-xs text-slate-400">Aucun facteur nettement déclencheur ou apaisant isolé pour le moment (les facteurs neutres sont masqués).</p>';
                 return;
             }
 
             container.innerHTML = sorted.slice(0, 6).map(item => {
-                const barColor = item.realImpact >= 25 ? 'bg-rose-500' : (item.realImpact >= 10 ? 'bg-warning' : (item.realImpact <= -10 ? 'bg-success' : 'bg-emerald-500'));
-                const impactLabel = item.realImpact > 0 ? `+${item.realImpact} pts` : `${item.realImpact} pts`;
+                const barColor = item.isProtective || item.realImpact <= -10
+                    ? 'bg-success'
+                    : (item.realImpact >= 25 ? 'bg-rose-500' : 'bg-warning');
+                const detailLine = item.isProtective
+                    ? `Calme avec : <strong>${item.rateWith}%</strong> • Sans : <strong>${item.rateWithout}%</strong>`
+                    : `Crise avec : <strong>${item.rateWith}%</strong> • Sans : <strong>${item.rateWithout}%</strong>`;
                 return `
                     <div class="p-3 rounded-2xl bg-softGray/80 border border-slate-200/60 space-y-1.5">
                         <div class="flex justify-between items-center gap-2 text-xs font-semibold text-slate-800">
                             <span class="truncate">${item.name}</span>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.verdict}</span>
-                                <span class="font-bold text-slate-900">${impactLabel}</span>
+                                <span class="font-bold text-slate-900">${item.displayScore}</span>
                             </div>
                         </div>
                         <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
                             <div class="${barColor} h-full rounded-full" style="width: ${item.rateWith}%"></div>
                         </div>
                         <div class="flex justify-between text-[10px] text-slate-500">
-                            <span>Avec : <strong>${item.rateWith}%</strong> crise • Sans : <strong>${item.rateWithout}%</strong></span>
+                            <span>${detailLine}</span>
                             <span>${item.stars} (${item.total}x)</span>
                         </div>
                     </div>
@@ -3920,8 +4454,189 @@
             document.getElementById('medical-modal').classList.remove('hidden');
         }
 
+        const EMBEDDED_DIGESTIV_LOGO_PNG = "data:image/png;base64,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";
+
+        async function getLogoDataUrlForPdf() {
+            return EMBEDDED_DIGESTIV_LOGO_PNG;
+        }
+
+        function buildEnhancedPdfHtml(logoSrc) {
+            const appUrl = 'https://digestiv.nicolas-richetin1.workers.dev';
+            const todayFormatted = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            const peaceData = computePeaceDigestivePct();
+            const totalCount = entries.length;
+
+            const avgPain = totalCount > 0 ? (entries.reduce((acc, e) => acc + e.pain, 0) / totalCount).toFixed(1) : '—';
+            const avgBloating = totalCount > 0 ? (entries.reduce((acc, e) => acc + (e.bloating ?? 0), 0) / totalCount).toFixed(1) : '—';
+            const avgFlatulence = totalCount > 0 ? (entries.reduce((acc, e) => acc + (e.flatulence ?? 0), 0) / totalCount).toFixed(1) : '—';
+            const avgStress = totalCount > 0 ? (entries.reduce((acc, e) => acc + (e.stress ?? 2), 0) / totalCount).toFixed(1) : '—';
+            const peacePct = peaceData ? peaceData.pct + '%' : '—';
+            const calmDays = peaceData ? peaceData.calmDays : 0;
+
+            const bCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+            entries.forEach(e => {
+                const t = e.bristol !== undefined && e.bristol !== null ? Number(e.bristol) : 4;
+                if (bCounts[t] !== undefined) bCounts[t] += 1;
+            });
+            const bristolRows = bristolScaleData
+                .filter(item => item.type === 0 || bCounts[item.type] > 0)
+                .map(item => {
+                    const c = bCounts[item.type];
+                    const pct = totalCount > 0 ? Math.round((c / totalCount) * 100) : 0;
+                    const barColor = item.type === 0 ? '#94A3B8' : ((item.type === 3 || item.type === 4) ? '#10B981' : ((item.type === 1 || item.type === 7) ? '#F43F5E' : '#F59E0B'));
+                    const label = item.type === 0 ? 'Aucune selle' : `Type ${item.type} — ${item.badge}`;
+                    return `
+                        <div style="margin-bottom: 7px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 10.5px; margin-bottom: 2.5px; color: #334155;">
+                                <span style="font-weight: 600;">${label}</span>
+                                <span style="font-weight: 700; color: #0F172A;">${pct}% (${c} bilan${c > 1 ? 's' : ''})</span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden;">
+                                <div style="width: ${pct}%; height: 100%; background: ${barColor}; border-radius: 99px;"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            const scores = computeRealImpactScores();
+            const triggersHtml = scores.length > 0
+                ? scores.slice(0, 6).map(item => {
+                    const isGood = item.isProtective || item.realImpact <= -10;
+                    const pillBg = isGood ? '#DCFCE7' : (item.realImpact >= 25 ? '#FFE4E6' : '#FEF3C7');
+                    const pillText = isGood ? '#166534' : (item.realImpact >= 25 ? '#9F1239' : '#92400E');
+                    const compText = isGood
+                        ? `Jours calmes avec : ${item.rateWith}% vs sans : ${item.rateWithout}%`
+                        : `Crises avec : ${item.rateWith}% vs sans : ${item.rateWithout}%`;
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6.5px 9px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px; margin-bottom: 5px;">
+                            <div>
+                                <div style="font-size: 11px; font-weight: 700; color: #0F172A;">${item.name}</div>
+                                <div style="font-size: 9.5px; color: #64748B;">${compText} • Observé ${item.total} fois</div>
+                            </div>
+                            <span style="background: ${pillBg}; color: ${pillText}; font-size: 9.5px; font-weight: 700; padding: 2.5px 7.5px; border-radius: 99px; white-space: nowrap;">
+                                ${item.verdict} (${item.displayScore})
+                            </span>
+                        </div>
+                    `;
+                }).join('')
+                : '<p style="font-size: 10.5px; color: #64748B; margin: 0;">Aucun facteur déclencheur ou protecteur marqué n’a encore été isolé sur cette période.</p>';
+
+            const tCombos = computeTriggerCombos();
+            const hCombos = computeHealingCombos();
+            const combosSummaryHtml = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 10px 12px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #92400E; margin-bottom: 5px;">⚡ Duos associés aux symptômes</div>
+                        ${tCombos.length > 0
+                            ? `<ul style="margin: 0; padding-left: 15px; font-size: 10px; color: #78350F; line-height: 1.45;">${tCombos.slice(0, 4).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> (${c.count}× • ${c.pctOfCrises}%)</li>`).join('')}</ul>`
+                            : '<p style="font-size: 10px; color: #92400E; margin: 0;">Aucun duo récurrent identifié.</p>'
+                        }
+                    </div>
+                    <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 10px 12px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #065F46; margin-bottom: 5px;">💚 Duos associés à l'accalmie</div>
+                        ${hCombos.length > 0
+                            ? `<ul style="margin: 0; padding-left: 15px; font-size: 10px; color: #064E3B; line-height: 1.45;">${hCombos.slice(0, 4).map(c => `<li><strong>${c.factorA} + ${c.factorB}</strong> (${c.count}× • ${c.pctOfCalm}%)</li>`).join('')}</ul>`
+                            : '<p style="font-size: 10px; color: #065F46; margin: 0;">Aucun duo apaisant récurrent identifié.</p>'
+                        }
+                    </div>
+                </div>
+            `;
+
+            return `
+                <div style="font-family: 'Inter', Helvetica, Arial, sans-serif; color: #1E293B; padding: 18px 22px; background: #FFFFFF; line-height: 1.4; box-sizing: border-box;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%); border: 1px solid #A7F3D0; border-radius: 14px; padding: 13px 18px; margin-bottom: 14px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 48px; height: 48px; border-radius: 12px; background: #FFFFFF; border: 1px solid #D1FAE5; padding: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <img src="${logoSrc}" alt="Logo Digestiv" style="width: 100%; height: 100%; object-fit: contain;" />
+                            </div>
+                            <div>
+                                <div style="font-size: 18px; font-weight: 800; color: #064E3B; letter-spacing: 0.2px;">Digestiv — Rapport de Suivi Digestif</div>
+                                <div style="font-size: 11px; color: #334155; margin-top: 2px;">
+                                    ${userName ? `<strong>Patient :</strong> ${userName} &nbsp;•&nbsp; ` : ''}Période : du ${formatIsoShort(installDate)} au ${todayFormatted} (${totalCount} bilan${totalCount > 1 ? 's' : ''})
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: right; flex-shrink: 0;">
+                            <span style="display: inline-block; background: #10B981; color: #FFFFFF; font-size: 9.5px; font-weight: 700; padding: 3.5px 9px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.4px;">Synthèse Médicale</span>
+                            <div style="font-size: 9.5px; color: #64748B; margin-top: 3px;">Édité le ${todayFormatted}</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px;">
+                        <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 11px; padding: 9px 6px; text-align: center;">
+                            <div style="font-size: 9px; font-weight: 700; color: #047857; text-transform: uppercase;">Paix Digestive</div>
+                            <div style="font-size: 17px; font-weight: 800; color: #065F46; margin: 2px 0;">${peacePct}</div>
+                            <div style="font-size: 8.5px; color: #059669;">${calmDays}/${totalCount} j calmes</div>
+                        </div>
+                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 9px 6px; text-align: center;">
+                            <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">Douleur Moy.</div>
+                            <div style="font-size: 17px; font-weight: 800; color: #0F172A; margin: 2px 0;">${avgPain}<span style="font-size: 10.5px; font-weight: 600;">/10</span></div>
+                            <div style="font-size: 8.5px; color: #64748B;">Échelle EVA</div>
+                        </div>
+                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 9px 6px; text-align: center;">
+                            <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">Ballonnements</div>
+                            <div style="font-size: 17px; font-weight: 800; color: #D97706; margin: 2px 0;">${avgBloating}<span style="font-size: 10.5px; font-weight: 600;">/10</span></div>
+                            <div style="font-size: 8.5px; color: #64748B;">Distension</div>
+                        </div>
+                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 9px 6px; text-align: center;">
+                            <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">Flatulences</div>
+                            <div style="font-size: 17px; font-weight: 800; color: #4F46E5; margin: 2px 0;">${avgFlatulence}<span style="font-size: 10.5px; font-weight: 600;">/10</span></div>
+                            <div style="font-size: 8.5px; color: #64748B;">Gaz digestifs</div>
+                        </div>
+                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 9px 6px; text-align: center;">
+                            <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase;">Stress Moy.</div>
+                            <div style="font-size: 17px; font-weight: 800; color: #0F172A; margin: 2px 0;">${avgStress}<span style="font-size: 10.5px; font-weight: 600;">/5</span></div>
+                            <div style="font-size: 8.5px; color: #64748B;">Charge mentale</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; margin-bottom: 14px;">
+                        <div style="border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 13px;">
+                            <div style="font-size: 11.5px; font-weight: 800; color: #0F172A; margin-bottom: 8px; border-bottom: 1px solid #F1F5F9; padding-bottom: 5px;">
+                                🚽 Profil de Transit (Échelle de Bristol)
+                            </div>
+                            ${bristolRows || '<p style="font-size: 10.5px; color: #64748B;">Aucune donnée de transit.</p>'}
+                        </div>
+                        <div style="border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 13px;">
+                            <div style="font-size: 11.5px; font-weight: 800; color: #0F172A; margin-bottom: 8px; border-bottom: 1px solid #F1F5F9; padding-bottom: 5px;">
+                                🎯 Facteurs Significatifs Observés
+                            </div>
+                            ${triggersHtml}
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <div style="font-size: 11.5px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+                            🔬 Corrélations Combinées (Effets cumulés & synergies apaisantes)
+                        </div>
+                        ${combosSummaryHtml}
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #064E3B 0%, #0F172A 100%); color: #F8FAFC; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid #10B981;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #FFFFFF; padding: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <img src="${logoSrc}" alt="Logo Digestiv" style="width: 100%; height: 100%; object-fit: contain;" />
+                            </div>
+                            <div>
+                                <div style="font-size: 11.5px; font-weight: 800; color: #FFFFFF;">Découvrez Digestiv — Votre compagnon de suivi digestif</div>
+                                <div style="font-size: 9.5px; color: #6EE7B7; font-weight: 700; margin-top: 2px;">🔗 Source & téléchargement : <a href="${appUrl}" style="color: #6EE7B7; text-decoration: underline;">${appUrl}</a></div>
+                            </div>
+                        </div>
+                        <div style="text-align: right; flex-shrink: 0;">
+                            <a href="${appUrl}" style="display: inline-block; background: #10B981; color: #FFFFFF; text-decoration: none; font-size: 10px; font-weight: 800; padding: 7px 12px; border-radius: 9px;">
+                                📲 Télécharger Digestiv
+                            </a>
+                        </div>
+                    </div>
+                    <p style="font-size: 8.5px; color: #64748B; text-align: center; margin-top: 6px; margin-bottom: 0;">
+                        Document d'aide à la consultation médicale établi à partir de l'auto-évaluation quotidienne du patient. Ne constitue pas un diagnostic médical.
+                    </p>
+                </div>
+            `;
+        }
+
         async function downloadMedicalPdf() {
-            const element = document.getElementById('medical-report-content');
+            const wrapper = document.getElementById('pdf-export-wrapper');
             const btn = document.getElementById('btn-download-pdf');
             const originalHtml = btn.innerHTML;
             btn.disabled = true;
@@ -3933,15 +4648,20 @@
             const filename = `Bilan_Digestiv${safeName}_${getTodayIso()}.pdf`;
 
             try {
+                const logoSrc = await getLogoDataUrlForPdf();
+                wrapper.innerHTML = buildEnhancedPdfHtml(logoSrc);
+                await new Promise(r => setTimeout(r, 120));
+
                 if (typeof html2pdf !== 'undefined') {
                     const opt = {
-                        margin: [12, 12, 12, 12],
+                        margin: [5, 5, 5, 5],
                         filename: filename,
                         image: { type: 'jpeg', quality: 0.98 },
                         html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                        pagebreak: { mode: ['avoid-all'] }
                     };
-                    await html2pdf().set(opt).from(element).save();
+                    await html2pdf().set(opt).from(wrapper.firstElementChild).save();
                     showToast('Rapport PDF téléchargé 📄');
                 } else {
                     window.print();
@@ -3950,6 +4670,7 @@
                 console.error('Erreur génération PDF :', err);
                 window.print();
             } finally {
+                wrapper.innerHTML = '';
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
             }
