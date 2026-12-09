@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digestiv-v3-green';
+const CACHE_NAME = 'digestiv-v4-green';
 const ASSETS = [
   './',
   './index.html',
@@ -47,38 +47,3 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
-{
-  "id": "/",
-  "name": "Digestiv - Suivi et Corrélations SII",
-  "short_name": "Digestiv",
-  "description": "Votre compagnon quotidien pour apaiser et comprendre le Syndrome de l'Intestin Irritable (SII).",
-  "start_url": "/",
-  "scope": "/",
-  "display": "fullscreen",
-  "orientation": "portrait",
-  "background_color": "#F8FAFC",
-  "theme_color": "#10B981",
-  "categories": [
-    "health",
-    "medical",
-    "lifestyle"
-  ],
-  "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ]
-}
