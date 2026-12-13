@@ -248,13 +248,13 @@
             </div>
 
             <!-- =============================================================== -->
-            <!-- ONGLET 2 : ANALYSES & CORRÉLATIONS                              -->
+            <!-- ONGLET 2 : ANALYSES                                             -->
             <!-- =============================================================== -->
             <div id="tab-stats" class="space-y-4 hidden">
                 <div>
-                    <h2 class="font-bold text-slate-900 text-lg">Analyses & Corrélations</h2>
+                    <h2 class="font-bold text-slate-900 text-lg">Analyses</h2>
                     <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-                        Visualisez l'évolution de vos symptômes, votre transit (Bristol) et les facteurs ou duos associés à vos crises et accalmies.
+                        Visualisez l'évolution de vos symptômes, votre transit et les facteurs ou duos associés à vos crises et accalmies.
                     </p>
                 </div>
 
@@ -280,11 +280,31 @@
 
                 <!-- ÉTAT COMPLET (>= 5 bilans enregistrés) -->
                 <div id="stats-full-view" class="space-y-4 hidden">
+                    <!-- Synthèse du Ressenti Global de la Journée -->
+                    <div class="app-bubble p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">🌈 Ressenti Global de la Journée</h3>
+                                <p class="text-[10px] text-slate-500">Répartition de votre humeur globale sur vos bilans</p>
+                            </div>
+                            <span id="mood-avg-badge" class="text-[10px] font-bold bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full shrink-0">— / 5</span>
+                        </div>
+                        <div id="global-mood-breakdown"></div>
+                        <div id="global-mood-detail-banner" class="hidden bg-softGray/90 border border-slate-200/70 rounded-2xl px-3 py-2 text-[11px] text-slate-600"></div>
+                    </div>
+
                     <!-- Graphique Courbe -->
                     <div class="app-bubble p-4">
-                        <div class="flex items-center justify-between mb-2">
-                            <h3 class="font-bold text-slate-800 text-sm">📈 Douleur, Ballonnements & Gaz</h3>
-                            <span class="text-[10px] text-slate-400">Échelle 0-10</span>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">📈 Douleur, Ballonnements & Gaz</h3>
+                                <p class="text-[10px] text-slate-400">Glissez au doigt pour revenir en arrière • Pincez ou touchez +/- pour zoomer</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="adjustTrendZoom(1)" aria-label="Dézoomer (voir plus de jours)" title="Dézoomer" class="w-6 h-6 rounded-lg bg-softGray hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                                <button type="button" onclick="adjustTrendZoom(-1)" aria-label="Zoomer (focus sur les jours récents)" title="Zoomer" class="w-6 h-6 rounded-lg bg-softGray hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+                                <button type="button" id="trend-reset-btn" onclick="resetTrendPanZoom()" class="hidden text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-lg">Réinit.</button>
+                            </div>
                         </div>
                         <div class="chart-container">
                             <canvas id="trendChart"></canvas>
@@ -407,7 +427,7 @@
 
                 <!-- Filtres par thématique médicale -->
                 <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1">
-                    <button onclick="filterResources('all')" class="res-filter bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0">Toutes (14)</button>
+                    <button onclick="filterResources('all')" class="res-filter bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0">Toutes (30)</button>
                     <button onclick="filterResources('Recommandations')" class="res-filter bg-white border border-slate-200 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-xl shrink-0">🩺 Recommandations</button>
                     <button onclick="filterResources('Nutrition')" class="res-filter bg-white border border-slate-200 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-xl shrink-0">🥗 Nutrition & FODMAP</button>
                     <button onclick="filterResources('Neuro-gastro')" class="res-filter bg-white border border-slate-200 text-slate-600 text-xs font-medium px-3 py-1.5 rounded-xl shrink-0">🧠 Cerveau-Intestin</button>
@@ -939,8 +959,38 @@
 
             <div class="p-5 overflow-y-auto space-y-5 flex-1 hide-scrollbar">
                 
-                <!-- ÉTAPE 1 : DATE DU BILAN + SYMPTÔMES + BRISTOL + STRESS -->
+                <!-- ÉTAPE 1 : DATE DU BILAN + RESSENTI GLOBAL + SYMPTÔMES + BRISTOL + STRESS + SOMMEIL -->
                 <div id="step-1" class="space-y-5">
+                    <!-- Ressenti global de la journée (5 smileys) -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-bold text-slate-800">🌈 Ressenti global de la journée</label>
+                            <span id="global-mood-badge" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">😊 Plutôt bien</span>
+                        </div>
+                        <div id="global-mood-selector" class="grid grid-cols-5 gap-1.5">
+                            <button type="button" data-mood="5" onclick="selectGlobalMood(5)" class="mood-btn py-2.5 px-1 rounded-2xl border border-emerald-300 bg-emerald-50/80 text-slate-800 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">😁</span>
+                                <span class="text-[9px] font-bold mt-1">Au top</span>
+                            </button>
+                            <button type="button" data-mood="4" onclick="selectGlobalMood(4)" class="mood-btn py-2.5 px-1 rounded-2xl border border-emerald-200 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">😊</span>
+                                <span class="text-[9px] font-bold mt-1">Bien</span>
+                            </button>
+                            <button type="button" data-mood="3" onclick="selectGlobalMood(3)" class="mood-btn py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">😐</span>
+                                <span class="text-[9px] font-bold mt-1">Mitigé</span>
+                            </button>
+                            <button type="button" data-mood="2" onclick="selectGlobalMood(2)" class="mood-btn py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">😟</span>
+                                <span class="text-[9px] font-bold mt-1">Difficile</span>
+                            </button>
+                            <button type="button" data-mood="1" onclick="selectGlobalMood(1)" class="mood-btn py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">😢</span>
+                                <span class="text-[9px] font-bold mt-1">Très dur</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Sélecteur de date (Aujourd'hui ou date antérieure) -->
                     <div class="bg-softGray/90 border border-slate-200/80 rounded-2xl p-3 flex items-center justify-between gap-3">
                         <div>
@@ -1012,6 +1062,20 @@
                             <span>1 (Très calme)</span>
                             <span>3 (Modéré)</span>
                             <span>5 (Très élevé)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sommeil de la veille (0 à 5) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="text-xs font-bold text-slate-700">🌙 Sommeil de la veille</label>
+                            <span id="sleep-display" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg">3 / 5</span>
+                        </div>
+                        <input type="range" id="input-sleep" min="0" max="5" value="3" oninput="document.getElementById('sleep-display').innerText = this.value + ' / 5'" class="w-full accent-sky-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>0 (Nuit blanche)</span>
+                            <span>2.5 (Moyen)</span>
+                            <span>5 (Réparateur)</span>
                         </div>
                     </div>
                 </div>
@@ -1837,6 +1901,150 @@
                 title: "SII vs MICI (Crohn, Rectocolite) : comprendre les différences et examens clés",
                 summary: "Explication claire sur le rôle de la calprotectine fécale et du bilan biologique pour écarter une inflammation intestinale chronique.",
                 url: "https://www.afa.asso.fr/"
+            },
+            {
+                category: "Recommandations",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                source: "AGA — American Gastroenterological Association",
+                year: "Clinical Practice Guideline",
+                title: "Prise en charge pharmacologique et diététique du Syndrome de l'Intestin Irritable",
+                summary: "Recommandations cliniques américaines évaluant l'efficacité des fibres solubles, antispasmodiques, neuromodulateurs et régimes adaptés.",
+                url: "https://gastro.org/clinical-guidelines/"
+            },
+            {
+                category: "Recommandations",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                source: "HAS — Haute Autorité de Santé",
+                year: "Parcours de Soins",
+                title: "Troubles fonctionnels intestinaux et maladies digestives : repères de suivi médical",
+                summary: "Repères de bonne pratique pour structurer le suivi clinique, éviter l'errance diagnostique et coordonner soins primaires et spécialisés.",
+                url: "https://www.has-sante.fr/"
+            },
+            {
+                category: "Recommandations",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                source: "ECCO — European Crohn's and Colitis Organisation",
+                year: "Consensus Européen",
+                title: "Prise en charge des MICI et chevauchement avec les symptômes fonctionnels",
+                summary: "Référentiel européen sur le suivi de l'inflammation intestinale et l'évaluation des douleurs ou troubles du transit persistants en rémission.",
+                url: "https://www.ecco-ibd.eu/publications/guidelines.html"
+            },
+            {
+                category: "Nutrition",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                source: "ANSES — Agence nationale de sécurité sanitaire de l'alimentation",
+                year: "Avis & Repères Nutritionnels",
+                title: "Fibres alimentaires, fermentations coliques et tolérance digestive",
+                summary: "Données nutritionnelles de référence sur les fibres, les aliments fermentescibles et l'adaptation progressive des apports selon la tolérance.",
+                url: "https://www.anses.fr/"
+            },
+            {
+                category: "Nutrition",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                source: "British Journal of Nutrition / Revue Clinique",
+                year: "Essais Cliniques Nutrition",
+                title: "Régime pauvre en FODMAP vs conseils alimentaires traditionnels : ce que disent les études",
+                summary: "Comparaison des approches diététiques de première et deuxième intention pour réduire ballonnements, douleurs et urgences défécatoires.",
+                url: "https://www.cambridge.org/core/journals/british-journal-of-nutrition"
+            },
+            {
+                category: "Nutrition",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                source: "Fondation Recherche Médicale (FRM)",
+                year: "Dossier Santé",
+                title: "Alimentation, intolérances et sensibilités digestives : faire le tri entre mythes et preuves",
+                summary: "Éclairage scientifique sur le lactose, le gluten hors maladie cœliaque et les mécanismes d'irritation digestive.",
+                url: "https://www.frm.org/"
+            },
+            {
+                category: "Neuro-gastro",
+                badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+                source: "The Lancet Gastroenterology & Hepatology",
+                year: "Revue Scientifique",
+                title: "Axe intestin-cerveau et hypersensibilité viscérale dans les troubles digestifs",
+                summary: "Synthèse des mécanismes neuro-immuns reliant le système nerveux entérique, le stress perçu et la modulation de la douleur.",
+                url: "https://www.thelancet.com/journals/langas/home"
+            },
+            {
+                category: "Neuro-gastro",
+                badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+                source: "NIH — National Institutes of Health (NIDDK)",
+                year: "Fiche Médicale",
+                title: "Sommeil, stress et motricité intestinale : l'impact du rythme biologique",
+                summary: "Explication accessible sur l'influence du sommeil perturbé et du stress chronique sur les spasmes et la régularité du transit.",
+                url: "https://www.niddk.nih.gov/health-information/digestive-diseases"
+            },
+            {
+                category: "Neuro-gastro",
+                badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+                source: "Université de Göteborg / Neurogastroenterology",
+                year: "Recherche Clinique",
+                title: "Thérapies cognitivo-comportementales et hypnothérapie ciblée sur l'intestin",
+                summary: "Résultats cliniques montrant l'intérêt des approches psychocorporelles pour apaiser la réactivité digestive sur le long terme.",
+                url: "https://onlinelibrary.wiley.com/journal/13652982"
+            },
+            {
+                category: "Traitements",
+                badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+                source: "VIDAL — Base de Données Médicamenteuses",
+                year: "Info Thérapeutique",
+                title: "Antispasmodiques, laxatifs et antidiarrhéiques : bon usage et précautions",
+                summary: "Informations pratiques sur les classes thérapeutiques symptomatiques et l'importance d'un suivi médical régulier.",
+                url: "https://www.vidal.fr/"
+            },
+            {
+                category: "Traitements",
+                badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+                source: "Gut Microbes / Microbiote Recherche",
+                year: "Revue Scientifique",
+                title: "Rôle du microbiote intestinal et des acides gras à chaîne courte dans le confort digestif",
+                summary: "Aperçu des interactions entre bactéries commensales, barrière épithéliale et production de gaz ou de métabolites apaisants.",
+                url: "https://www.tandfonline.com/journals/kgmi20"
+            },
+            {
+                category: "Traitements",
+                badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+                source: "Cochrane — Revue sur la Nutrition & Compléments",
+                year: "Preuves Cliniques",
+                title: "Psyllium et fibres solubles : efficacité sur la consistance des selles et l'inconfort",
+                summary: "Évaluation rigoureuse de l'utilisation des fibres solubles pour réguler un transit irrégulier sans majorer les ballonnements.",
+                url: "https://www.cochranelibrary.com/cdsr/reviews"
+            },
+            {
+                category: "Patients",
+                badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
+                source: "France Assos Santé",
+                year: "Droits & Parcours",
+                title: "Préparer sa consultation médicale et faire valoir ses droits en santé",
+                summary: "Conseils pratiques pour organiser ses questions, partager un historique de symptômes structuré et sécuriser son parcours de soins.",
+                url: "https://www.france-assos-sante.org/"
+            },
+            {
+                category: "Patients",
+                badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
+                source: "Société Française de Nutrition (SFN)",
+                year: "Prévention & Santé",
+                title: "Activité physique régulière et santé digestive : bénéfices anti-inflammatoires et transit",
+                summary: "Synthèse des effets d'une activité physique adaptée sur la motricité intestinale, le bien-être psychologique et la qualité de vie.",
+                url: "https://sf-nutrition.com/"
+            },
+            {
+                category: "Recommandations",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                source: "Mayo Clinic — Digestive Health",
+                year: "Guide Clinique",
+                title: "Reconnaître les symptômes digestifs récurrents et planifier un bilan adapté",
+                summary: "Repères clairs sur les symptômes digestifs fréquents, la tenue d'un journal et les examens complémentaires pertinents.",
+                url: "https://www.mayoclinic.org/diseases-conditions/irritable-bowel-syndrome/symptoms-causes/syc-20360016"
+            },
+            {
+                category: "Nutrition",
+                badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                source: "INRAE — Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+                year: "Dossier Recherche",
+                title: "Écosystème intestinal, alimentation et régulation de l'inflammation digestive",
+                summary: "Travaux de recherche sur le dialogue entre composants alimentaires, mucus intestinal et équilibre digestif.",
+                url: "https://www.inrae.fr/"
             }
         ];
 
@@ -1908,6 +2116,9 @@
         
         let checkinStep = 1;
         let selectedBristolType = 4;
+        let selectedGlobalMood = 4; // 1 (😢) à 5 (😁)
+        let trendWindowSize = 7; // Nombre de points visibles (zoom)
+        let trendWindowEndOffset = 0; // 0 = plus récents, >0 = retour en arrière dans l'historique
         let selectedLibraryFactors = new Set();
         let currentUserFactorValues = {};
         let trendChartInstance = null;
@@ -3040,19 +3251,28 @@
                         <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
                             <div class="bg-success h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                         </div>
-                        <div class="flex items-center justify-between gap-1.5 pt-0.5">
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="validateChallengeDay('${ch.id}')" ${isDoneToday ? 'disabled' : ''} class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition ${isDoneToday ? 'bg-success/15 text-success cursor-default' : 'bg-success hover:bg-emerald-600 text-white shadow-2xs active:scale-95'}">
-                                    ${isDoneToday ? '✓ Validé' : '✓ Réussi aujourd’hui'}
-                                </button>
-                                <button onclick="missChallengeDay('${ch.id}')" ${isMissedToday ? 'disabled' : ''} class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition ${isMissedToday ? 'bg-rose-100 text-rose-500 cursor-default' : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200'}">
-                                    ${isMissedToday ? '⚠️ Manqué' : '✕ Écart'}
+                        ${isDoneToday ? `
+                            <div class="flex items-center justify-between gap-2 bg-emerald-50/90 border border-emerald-200/80 rounded-xl px-3 py-2 text-[11px] text-emerald-800">
+                                <span class="font-semibold">✓ Défi du jour validé • Prochain jour demain</span>
+                                <button onclick="stopChallengeById('${ch.id}')" title="Arrêter ce défi" class="text-[10px] font-semibold text-slate-400 hover:text-rose-500 transition shrink-0">
+                                    Arrêter
                                 </button>
                             </div>
-                            <button onclick="stopChallengeById('${ch.id}')" title="Arrêter ce défi" class="text-[10px] font-semibold text-slate-400 hover:text-rose-500 px-1.5 py-1 transition">
-                                Arrêter
-                            </button>
-                        </div>
+                        ` : `
+                            <div class="flex items-center justify-between gap-1.5 pt-0.5">
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="validateChallengeDay('${ch.id}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition bg-success hover:bg-emerald-600 text-white shadow-2xs active:scale-95">
+                                        ✓ Réussi aujourd’hui
+                                    </button>
+                                    <button onclick="missChallengeDay('${ch.id}')" ${isMissedToday ? 'disabled' : ''} class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition ${isMissedToday ? 'bg-rose-100 text-rose-500 cursor-default' : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200'}">
+                                        ${isMissedToday ? '⚠️ Manqué' : '✕ Écart'}
+                                    </button>
+                                </div>
+                                <button onclick="stopChallengeById('${ch.id}')" title="Arrêter ce défi" class="text-[10px] font-semibold text-slate-400 hover:text-rose-500 px-1.5 py-1 transition">
+                                    Arrêter
+                                </button>
+                            </div>
+                        `}
                     </div>
                 `;
             };
@@ -3209,7 +3429,18 @@
             showToast('Défi retiré');
         }
 
-        // --- RADAR DES COMBOS DÉCLENCHEURS ---
+        function isExplicitIrritantFactor(cleanName) {
+            const lower = cleanName.toLowerCase();
+            if (isHealingOrProtectiveFactor(cleanName)) return false;
+            const userDef = userCreatedFactors.find(f => f.name.toLowerCase() === lower);
+            if (userDef && userDef.role === 'trigger') return true;
+            // Tout facteur présent dans `factors` (déclencheurs) et non déclaré comme protecteur/guérisseur est un irritant potentiel
+            return entries.some(e =>
+                (e.factors || []).some(f => f.replace(/\s*\(\d+\/5\)$/, '').trim().toLowerCase() === lower)
+            );
+        }
+
+        // --- RADAR DES COMBOS DÉCLENCHEURS (EXCLUT LES GUÉRISSEURS) ---
         function computeTriggerCombos() {
             const crisisEntries = entries.filter(e => e.pain >= 4 || (e.bloating ?? 0) >= 4);
             if (crisisEntries.length < 2) return [];
@@ -3217,7 +3448,9 @@
             const pairCounts = {};
             crisisEntries.forEach(entry => {
                 const normalized = [...new Set(
-                    (entry.factors || []).map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()).filter(Boolean)
+                    (entry.factors || [])
+                        .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
+                        .filter(f => f && !f.includes('Crise aiguë') && !isHealingOrProtectiveFactor(f))
                 )].sort();
 
                 if (normalized.length < 2) return;
@@ -3298,19 +3531,21 @@
             `;
         }
 
-        // --- RADAR DES COMBOS GUÉRISSEURS ---
+        // --- RADAR DES COMBOS GUÉRISSEURS (AUCUN FACTEUR IRRITANT NE PEUT RESSORTIR ICI) ---
         function computeHealingCombos() {
             const calmEntries = entries.filter(e => e.pain <= 3 && (e.bloating ?? 0) <= 3);
             if (calmEntries.length < 2) return [];
 
             const pairCounts = {};
             calmEntries.forEach(entry => {
-                const protective = (entry.protectiveFactors || []).map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()).filter(Boolean);
-                const otherFactors = (entry.factors || [])
+                const protective = (entry.protectiveFactors || [])
                     .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
-                    .filter(f => f && !f.includes('Crise aiguë'));
+                    .filter(f => f && !isExplicitIrritantFactor(f));
+                const safeNonIrritants = (entry.factors || [])
+                    .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
+                    .filter(f => f && !f.includes('Crise aiguë') && isHealingOrProtectiveFactor(f));
 
-                const combined = [...new Set([...protective, ...otherFactors])].sort();
+                const combined = [...new Set([...protective, ...safeNonIrritants])].sort();
                 if (combined.length < 2) return;
 
                 for (let i = 0; i < combined.length; i++) {
@@ -3379,6 +3614,7 @@
             } else {
                 onboardingView.classList.add('hidden');
                 fullView.classList.remove('hidden');
+                renderGlobalMoodAnalysis();
                 renderBristolDistribution();
                 calculateCorrelations();
                 renderHistoryHeatmap();
@@ -3511,6 +3747,10 @@
                         <div>
                             <span class="text-[9px] text-slate-400 block">Stress</span>
                             <strong class="text-xs text-slate-800">${entry.stress ?? 2}/5</strong>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">Sommeil</span>
+                            <strong class="text-xs text-sky-700">${entry.sleep ?? 3}/5</strong>
                         </div>
                     </div>
                     <div class="space-y-1 text-[11px]">
@@ -3759,6 +3999,12 @@
                     };
                 }
 
+                // Un facteur irritant ne peut jamais ressortir positivement ("Plutôt bien toléré")
+                const isIrritant = isExplicitIrritantFactor(name);
+                if (isIrritant && realImpact <= -10) {
+                    return null;
+                }
+
                 // Ignorer les facteurs neutres (impact entre -9 et +9 pts)
                 if (realImpact > -10 && realImpact < 10) {
                     return null;
@@ -3769,7 +4015,7 @@
                 if (realImpact >= 25) {
                     verdict = 'Fort déclencheur';
                     badgeClass = 'bg-rose-100 text-rose-700';
-                } else if (realImpact <= -10) {
+                } else if (realImpact <= -10 && !isIrritant) {
                     verdict = 'Plutôt bien toléré';
                     badgeClass = 'bg-emerald-100 text-emerald-700';
                 }
@@ -3828,19 +4074,104 @@
             }).join('');
         }
 
+        function adjustTrendZoom(deltaPoints) {
+            const maxPts = Math.max(5, entries.length);
+            trendWindowSize = Math.max(4, Math.min(maxPts, trendWindowSize + deltaPoints));
+            const maxOffset = Math.max(0, entries.length - trendWindowSize);
+            trendWindowEndOffset = Math.min(maxOffset, trendWindowEndOffset);
+            renderTrendChart();
+        }
+
+        function resetTrendPanZoom() {
+            trendWindowSize = 7;
+            trendWindowEndOffset = 0;
+            renderTrendChart();
+        }
+
+        function bindTrendChartTouchGestures(canvas) {
+            if (!canvas || canvas.dataset.panZoomBound) return;
+            canvas.dataset.panZoomBound = '1';
+
+            let touchStartX = 0;
+            let initialPinchDist = null;
+            let initialWindowSize = trendWindowSize;
+            let initialOffset = trendWindowEndOffset;
+
+            const getPinchDistance = (touches) => {
+                const dx = touches[0].clientX - touches[1].clientX;
+                const dy = touches[0].clientY - touches[1].clientY;
+                return Math.hypot(dx, dy);
+            };
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    initialPinchDist = getPinchDistance(e.touches);
+                    initialWindowSize = trendWindowSize;
+                } else if (e.touches.length === 1) {
+                    touchStartX = e.touches[0].clientX;
+                    initialOffset = trendWindowEndOffset;
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2 && initialPinchDist) {
+                    const dist = getPinchDistance(e.touches);
+                    if (dist > 10) {
+                        const scale = initialPinchDist / dist; // >1 = dézoom (plus de jours), <1 = zoom (moins de jours)
+                        const maxPts = Math.max(5, entries.length);
+                        const nextSize = Math.round(initialWindowSize * scale);
+                        const clampedSize = Math.max(4, Math.min(maxPts, nextSize));
+                        if (clampedSize !== trendWindowSize) {
+                            trendWindowSize = clampedSize;
+                            const maxOff = Math.max(0, entries.length - trendWindowSize);
+                            trendWindowEndOffset = Math.min(maxOff, trendWindowEndOffset);
+                            renderTrendChart();
+                        }
+                    }
+                } else if (e.touches.length === 1 && !initialPinchDist) {
+                    const dx = e.touches[0].clientX - touchStartX;
+                    const pointsShift = Math.round(dx / 38); // Glisser à droite = revenir en arrière dans l'historique
+                    const maxOff = Math.max(0, entries.length - trendWindowSize);
+                    const nextOff = Math.max(0, Math.min(maxOff, initialOffset + pointsShift));
+                    if (nextOff !== trendWindowEndOffset) {
+                        trendWindowEndOffset = nextOff;
+                        renderTrendChart();
+                    }
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                initialPinchDist = null;
+            }, { passive: true });
+        }
+
         function renderTrendChart() {
             const ctx = document.getElementById('trendChart');
             if (!ctx || entries.length < 5) return;
+            bindTrendChartTouchGestures(ctx);
+
             if (trendChartInstance) trendChartInstance.destroy();
-            const recent = entries.slice(-7);
+            const winSize = Math.max(4, Math.min(trendWindowSize, entries.length));
+            const maxOffset = Math.max(0, entries.length - winSize);
+            trendWindowEndOffset = Math.max(0, Math.min(maxOffset, trendWindowEndOffset));
+
+            const endIdx = entries.length - trendWindowEndOffset;
+            const startIdx = Math.max(0, endIdx - winSize);
+            const sliceData = entries.slice(startIdx, endIdx);
+
+            const resetBtn = document.getElementById('trend-reset-btn');
+            if (resetBtn) {
+                resetBtn.classList.toggle('hidden', trendWindowEndOffset === 0 && winSize === 7);
+            }
+
             trendChartInstance = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: recent.map(e => e.date),
+                    labels: sliceData.map(e => e.date),
                     datasets: [
                         {
                             label: 'Douleur',
-                            data: recent.map(e => e.pain),
+                            data: sliceData.map(e => e.pain),
                             borderColor: '#10B981',
                             backgroundColor: 'rgba(16, 185, 129, 0.12)',
                             tension: 0.35,
@@ -3848,7 +4179,7 @@
                         },
                         {
                             label: 'Ballonnements',
-                            data: recent.map(e => e.bloating ?? 0),
+                            data: sliceData.map(e => e.bloating ?? 0),
                             borderColor: '#F59E0B',
                             backgroundColor: 'transparent',
                             borderDash: [4, 4],
@@ -3856,7 +4187,7 @@
                         },
                         {
                             label: 'Flatulences',
-                            data: recent.map(e => e.flatulence ?? 0),
+                            data: sliceData.map(e => e.flatulence ?? 0),
                             borderColor: '#6366F1',
                             backgroundColor: 'transparent',
                             borderDash: [2, 3],
@@ -3867,6 +4198,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    animation: false,
                     plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
                     scales: { y: { min: 0, max: 10, ticks: { stepSize: 2 } } }
                 }
@@ -4237,6 +4569,8 @@
             // Pré-remplir si un bilan existe déjà pour cette date
             const existing = entries.find(e => e.isoDate === isoDate);
             if (existing) {
+                selectedGlobalMood = existing.globalMood !== undefined ? Number(existing.globalMood) : (existing.pain <= 3 ? 4 : 2);
+                selectGlobalMood(selectedGlobalMood);
                 document.getElementById('input-pain').value = existing.pain ?? 0;
                 document.getElementById('pain-display').innerText = (existing.pain ?? 0) + ' / 10';
                 document.getElementById('input-bloating').value = existing.bloating ?? 0;
@@ -4245,6 +4579,11 @@
                 document.getElementById('flatulence-display').innerText = (existing.flatulence ?? 0) + ' / 10';
                 document.getElementById('input-stress').value = existing.stress ?? 2;
                 document.getElementById('stress-display').innerText = (existing.stress ?? 2) + ' / 5';
+                const sleepVal = existing.sleep !== undefined ? Number(existing.sleep) : 3;
+                if (document.getElementById('input-sleep')) {
+                    document.getElementById('input-sleep').value = sleepVal;
+                    document.getElementById('sleep-display').innerText = sleepVal + ' / 5';
+                }
                 selectedBristolType = existing.bristol !== undefined ? Number(existing.bristol) : 4;
                 renderBristolSelector();
 
@@ -4254,6 +4593,125 @@
                 document.querySelectorAll('.protective-factor').forEach(cb => {
                     cb.checked = (existing.protectiveFactors || []).includes(cb.value);
                 });
+            }
+        }
+
+        const GLOBAL_MOOD_META = {
+            5: { emoji: '😁', label: 'Au top', badge: '😁 Au top' },
+            4: { emoji: '😊', label: 'Plutôt bien', badge: '😊 Plutôt bien' },
+            3: { emoji: '😐', label: 'Mitigé', badge: '😐 Mitigé' },
+            2: { emoji: '😟', label: 'Difficile', badge: '😟 Difficile' },
+            1: { emoji: '😢', label: 'Très dur', badge: '😢 Très dur' }
+        };
+
+        function selectGlobalMood(moodVal) {
+            selectedGlobalMood = Number(moodVal) || 4;
+            const badge = document.getElementById('global-mood-badge');
+            const meta = GLOBAL_MOOD_META[selectedGlobalMood] || GLOBAL_MOOD_META[4];
+            if (badge) badge.innerText = meta.badge;
+
+            document.querySelectorAll('#global-mood-selector .mood-btn').forEach(btn => {
+                const val = Number(btn.getAttribute('data-mood'));
+                const active = val === selectedGlobalMood;
+                if (active) {
+                    const activeStyle = val >= 4
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/30'
+                        : (val === 3
+                            ? 'border-amber-400 bg-amber-50 text-amber-950 ring-2 ring-amber-400/30'
+                            : 'border-rose-400 bg-rose-50 text-rose-950 ring-2 ring-rose-400/30');
+                    btn.className = `mood-btn py-2.5 px-1 rounded-2xl border ${activeStyle} flex flex-col items-center justify-center transition active:scale-95`;
+                } else {
+                    btn.className = 'mood-btn py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 hover:bg-softGray flex flex-col items-center justify-center transition active:scale-95';
+                }
+            });
+        }
+
+        let selectedMoodStatLevel = null;
+
+        function inspectMoodLevel(moodVal) {
+            selectedMoodStatLevel = (selectedMoodStatLevel === moodVal) ? null : moodVal;
+            renderGlobalMoodAnalysis();
+        }
+
+        function renderGlobalMoodAnalysis() {
+            const container = document.getElementById('global-mood-breakdown');
+            const avgBadge = document.getElementById('mood-avg-badge');
+            const detailBanner = document.getElementById('global-mood-detail-banner');
+            if (!container) return;
+
+            const withMood = entries.filter(e => e.globalMood !== undefined && e.globalMood !== null);
+            const orderedMoods = [5, 4, 3, 2, 1];
+
+            if (withMood.length === 0) {
+                if (avgBadge) avgBadge.innerText = '— / 5';
+                if (detailBanner) detailBanner.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="grid grid-cols-5 gap-1.5 text-center">
+                        ${orderedMoods.map(m => {
+                            const meta = GLOBAL_MOOD_META[m];
+                            return `
+                                <div class="py-2.5 px-1 rounded-2xl border border-slate-200/80 bg-softGray/60 flex flex-col items-center justify-center">
+                                    <span class="text-xl leading-none">${meta.emoji}</span>
+                                    <span class="text-[11px] font-extrabold text-slate-400 mt-1.5">—%</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            const avgMood = (withMood.reduce((acc, e) => acc + Number(e.globalMood), 0) / withMood.length).toFixed(1);
+            const avgMeta = GLOBAL_MOOD_META[Math.round(Number(avgMood))] || GLOBAL_MOOD_META[3];
+            if (avgBadge) avgBadge.innerText = `${avgMeta.emoji} ${avgMood} / 5`;
+
+            const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            const painSums = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            withMood.forEach(e => {
+                const m = Number(e.globalMood);
+                if (counts[m] !== undefined) {
+                    counts[m] += 1;
+                    painSums[m] += Number(e.pain ?? 0);
+                }
+            });
+
+            container.innerHTML = `
+                <div class="grid grid-cols-5 gap-1.5 text-center">
+                    ${orderedMoods.map(m => {
+                        const meta = GLOBAL_MOOD_META[m];
+                        const c = counts[m];
+                        const pct = Math.round((c / withMood.length) * 100);
+                        const isSelected = selectedMoodStatLevel === m;
+                        const activeRing = isSelected ? 'ring-2 ring-emerald-500/50 border-emerald-500 bg-emerald-50/60' : 'border-slate-200/80 bg-white hover:bg-softGray/70';
+                        const pctColor = pct > 0 ? (m >= 4 ? 'text-emerald-700' : (m === 3 ? 'text-amber-700' : 'text-rose-700')) : 'text-slate-400';
+                        return `
+                            <button type="button" onclick="inspectMoodLevel(${m})" class="py-2.5 px-1 rounded-2xl border ${activeRing} flex flex-col items-center justify-center transition active:scale-95">
+                                <span class="text-xl leading-none">${meta.emoji}</span>
+                                <span class="text-xs font-extrabold ${pctColor} mt-1.5">${pct}%</span>
+                                <span class="text-[9px] text-slate-400 font-medium mt-0.5 truncate max-w-full">${meta.label}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            if (detailBanner) {
+                if (selectedMoodStatLevel !== null) {
+                    const m = selectedMoodStatLevel;
+                    const meta = GLOBAL_MOOD_META[m];
+                    const c = counts[m];
+                    const pct = Math.round((c / withMood.length) * 100);
+                    const avgP = c > 0 ? (painSums[m] / c).toFixed(1) : '—';
+                    detailBanner.classList.remove('hidden');
+                    detailBanner.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span><strong>${meta.emoji} ${meta.label}</strong> : <strong>${pct}%</strong> des bilans (${c}j) • Douleur moy. : <strong>${avgP}/10</strong></span>
+                            <button type="button" onclick="inspectMoodLevel(${m})" class="text-[10px] font-bold text-slate-400 hover:text-slate-700">✕</button>
+                        </div>
+                    `;
+                } else {
+                    detailBanner.classList.add('hidden');
+                }
             }
         }
 
@@ -4277,8 +4735,14 @@
             document.getElementById('bloating-display').innerText = '0 / 10';
             document.getElementById('input-flatulence').value = 0;
             document.getElementById('flatulence-display').innerText = '0 / 10';
+            selectedGlobalMood = 4;
+            selectGlobalMood(selectedGlobalMood);
             document.getElementById('input-stress').value = 2;
             document.getElementById('stress-display').innerText = '2 / 5';
+            if (document.getElementById('input-sleep')) {
+                document.getElementById('input-sleep').value = 3;
+                document.getElementById('sleep-display').innerText = '3 / 5';
+            }
 
             document.querySelectorAll('.std-factor, .protective-factor').forEach(cb => cb.checked = false);
             renderBristolSelector();
@@ -4322,6 +4786,7 @@
             const bloating = parseInt(document.getElementById('input-bloating').value, 10);
             const flatulence = parseInt(document.getElementById('input-flatulence').value, 10);
             const stress = parseInt(document.getElementById('input-stress').value, 10);
+            const sleep = parseInt(document.getElementById('input-sleep')?.value ?? 3, 10);
             const stdFactors = Array.from(document.querySelectorAll('.std-factor:checked')).map(cb => cb.value);
             const stdProtectiveFactors = Array.from(document.querySelectorAll('.protective-factor:checked')).map(cb => cb.value);
 
@@ -4355,10 +4820,12 @@
             const newEntry = {
                 isoDate: chosenIso,
                 date: chosenLabel,
+                globalMood: selectedGlobalMood,
                 pain,
                 bloating,
                 flatulence,
                 stress,
+                sleep,
                 bristol: selectedBristolType,
                 factors: allTriggerFactors,
                 protectiveFactors: allProtectiveFactors
