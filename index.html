@@ -62,6 +62,71 @@
         .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 220px; max-height: 260px; }
 
         /* Design amélioré des bulles / cartes */
+        /* Style uniforme pour toutes les barres de progression (remplissage progressif couleur du point, fond clair) */
+        input[type="range"].digestiv-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #E2E8F0;
+            outline: none;
+        }
+        input[type="range"].digestiv-slider::-webkit-slider-runnable-track {
+            height: 0.5rem;
+            border-radius: 9999px;
+        }
+        input[type="range"].digestiv-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 9999px;
+            background: var(--slider-color, #10B981);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+            margin-top: -0.325rem;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"].digestiv-slider:active::-webkit-slider-thumb {
+            transform: scale(1.12);
+        }
+        input[type="range"].digestiv-slider::-moz-range-track {
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #E2E8F0;
+        }
+        input[type="range"].digestiv-slider::-moz-range-progress {
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: var(--slider-color, #10B981);
+        }
+        input[type="range"].digestiv-slider::-moz-range-thumb {
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 9999px;
+            background: var(--slider-color, #10B981);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+            cursor: pointer;
+        }
+
+        .factor-item-card {
+            touch-action: pan-y;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+        .factor-item-card.dragging {
+            opacity: 0.72;
+            transform: scale(1.03);
+            box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.18);
+            z-index: 40;
+            position: relative;
+        }
+        .factor-item-card.drag-over {
+            outline: 2px dashed #10B981;
+            outline-offset: 2px;
+        }
+
         .app-bubble {
             background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
             border-radius: 1.65rem;
@@ -521,12 +586,20 @@
                     </button>
                 </div>
 
-                <!-- Lien Règles de confidentialité & Contact -->
-                <div class="text-center pt-1 pb-2 space-y-1">
-                    <a href="./privacy.html" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-emerald-700 underline block">
-                        Règles de confidentialité & Mentions légales
-                    </a>
-                    <span class="text-[10px] text-slate-400 block">Contact : nicolasdigestiv@gmail.com</span>
+                <!-- Lien Règles de confidentialité, Contact & Créateur -->
+                <div class="text-center pt-1 pb-3 space-y-2.5">
+                    <div class="space-y-1">
+                        <a href="./privacy.html" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-emerald-700 underline block">
+                            Règles de confidentialité & Mentions légales
+                        </a>
+                        <span class="text-[10px] text-slate-400 block">Contact : nicolasdigestiv@gmail.com</span>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="openCreatorModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-emerald-50/70 text-slate-600 hover:text-emerald-800 border border-slate-200/90 shadow-2xs text-[11px] font-semibold transition active:scale-95">
+                            <span>🌿</span>
+                            <span>L'histoire derrière Digestiv</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1006,7 +1079,7 @@
                             <label class="text-xs font-bold text-slate-700">Douleur abdominale</label>
                             <span id="pain-display" class="text-xs font-bold text-emerald-700 bg-emerald-500/10 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-pain" min="0" max="10" value="0" oninput="document.getElementById('pain-display').innerText = this.value + ' / 10'" class="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <input type="range" id="input-pain" min="0" max="10" value="0" style="--slider-color: #059669;" oninput="document.getElementById('pain-display').innerText = this.value + ' / 10'; updateSliderFill(this)" class="digestiv-slider w-full cursor-pointer">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Aucune)</span>
                             <span>5 (Modérée)</span>
@@ -1018,9 +1091,9 @@
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-xs font-bold text-slate-700">Ballonnements / Distension</label>
-                            <span id="bloating-display" class="text-xs font-bold text-warning bg-warning/10 px-2.5 py-0.5 rounded-lg">0 / 10</span>
+                            <span id="bloating-display" class="text-xs font-bold text-amber-600 bg-amber-500/10 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-bloating" min="0" max="10" value="0" oninput="document.getElementById('bloating-display').innerText = this.value + ' / 10'" class="w-full accent-warning cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <input type="range" id="input-bloating" min="0" max="10" value="0" style="--slider-color: #F59E0B;" oninput="document.getElementById('bloating-display').innerText = this.value + ' / 10'; updateSliderFill(this)" class="digestiv-slider w-full cursor-pointer">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Ventre plat)</span>
                             <span>5 (Gêne)</span>
@@ -1034,7 +1107,7 @@
                             <label class="text-xs font-bold text-slate-700">💨 Flatulences / Gaz</label>
                             <span id="flatulence-display" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-flatulence" min="0" max="10" value="0" oninput="document.getElementById('flatulence-display').innerText = this.value + ' / 10'" class="w-full accent-indigo-500 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <input type="range" id="input-flatulence" min="0" max="10" value="0" style="--slider-color: #6366F1;" oninput="document.getElementById('flatulence-display').innerText = this.value + ' / 10'; updateSliderFill(this)" class="digestiv-slider w-full cursor-pointer">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Aucun)</span>
                             <span>5 (Modérés)</span>
@@ -1057,7 +1130,7 @@
                             <label class="text-xs font-bold text-slate-700">Niveau de stress / Charge mentale</label>
                             <span id="stress-display" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-lg">2 / 5</span>
                         </div>
-                        <input type="range" id="input-stress" min="1" max="5" value="2" oninput="document.getElementById('stress-display').innerText = this.value + ' / 5'" class="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <input type="range" id="input-stress" min="1" max="5" value="2" style="--slider-color: #059669;" oninput="document.getElementById('stress-display').innerText = this.value + ' / 5'; updateSliderFill(this)" class="digestiv-slider w-full cursor-pointer">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>1 (Très calme)</span>
                             <span>3 (Modéré)</span>
@@ -1071,7 +1144,7 @@
                             <label class="text-xs font-bold text-slate-700">🌙 Sommeil de la veille</label>
                             <span id="sleep-display" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg">3 / 5</span>
                         </div>
-                        <input type="range" id="input-sleep" min="0" max="5" value="3" oninput="document.getElementById('sleep-display').innerText = this.value + ' / 5'" class="w-full accent-sky-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <input type="range" id="input-sleep" min="0" max="5" value="3" style="--slider-color: #0284C7;" oninput="document.getElementById('sleep-display').innerText = this.value + ' / 5'; updateSliderFill(this)" class="digestiv-slider w-full cursor-pointer">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Nuit blanche)</span>
                             <span>2.5 (Moyen)</span>
@@ -1082,64 +1155,34 @@
 
                 <!-- ÉTAPE 2 : FACTEURS DÉCLENCHEURS & PROTECTEURS -->
                 <div id="step-2" class="space-y-5 hidden">
-                    <div class="space-y-3">
+                    <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <label class="block text-xs font-bold text-slate-800">⚠️ Facteurs déclencheurs / irritants</label>
-                                <p class="text-[10px] text-slate-500">Sélectionnez parmi quelques pistes ou ajoutez les vôtres.</p>
+                                <p class="text-[10px] text-slate-500 leading-snug">Les facteurs que vous estimez irritants pour votre système digestif, selon votre propre appréciation.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('trigger')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
-                                + Ajouter un facteur
+                                + Ajouter
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
-                                <input type="checkbox" class="std-factor accent-warning" value="Caféine"> ☕ Caféine
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
-                                <input type="checkbox" class="std-factor accent-warning" value="Repas riche / gras"> 🍔 Repas riche/gras
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
-                                <input type="checkbox" class="std-factor accent-warning" value="FODMAPs élevés"> 🧅 FODMAPs élevés
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
-                                <input type="checkbox" class="std-factor accent-warning" value="Charge mentale"> 🤯 Charge mentale
-                            </label>
-                        </div>
-
-                        <div id="survey-user-trigger-factors" class="space-y-2"></div>
+                        <div id="unified-trigger-factors-grid" class="grid grid-cols-2 gap-2"></div>
                     </div>
 
                     <hr class="border-slate-100">
 
-                    <div class="space-y-3">
+                    <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <label class="block text-xs font-bold text-slate-800">💚 Facteurs protecteurs (« Ce qui m'a fait du bien »)</label>
-                                <p class="text-[10px] text-slate-500">Quelques alliés courants ou vos propres habitudes apaisantes.</p>
+                                <p class="text-[10px] text-slate-500 leading-snug">À l'inverse, les facteurs qui apaisent votre système digestif et vous font du bien, selon votre propre appréciation.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('protective')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
-                                + Ajouter un facteur
+                                + Ajouter
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
-                                <input type="checkbox" class="protective-factor accent-success" value="Bouillotte"> 🔥 Bouillotte
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
-                                <input type="checkbox" class="protective-factor accent-success" value="Tisane"> 🍵 Tisane apaisante
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
-                                <input type="checkbox" class="protective-factor accent-success" value="Marche digestive"> 🚶 Marche
-                            </label>
-                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
-                                <input type="checkbox" class="protective-factor accent-success" value="Respiration"> 🫁 Respiration
-                            </label>
-                        </div>
-
-                        <div id="survey-user-protective-factors" class="space-y-2"></div>
+                        <div id="unified-protective-factors-grid" class="grid grid-cols-2 gap-2"></div>
                     </div>
                 </div>
 
@@ -1183,6 +1226,9 @@
                         </div>
                     </label>
                 </div>
+                <div id="fc-role-explanation" class="mt-2 bg-softGray/90 border border-slate-200/70 rounded-2xl p-2.5 text-[11px] text-slate-600 leading-relaxed">
+                    <p><strong class="text-amber-800">⚠️ Qu'est-ce qu'un déclencheur ?</strong> Un aliment, une boisson, une émotion ou une situation que vous soupçonnez d'irriter votre ventre ou de favoriser une poussée. <em>Ce classement reste entièrement libre, selon votre propre ressenti et votre vécu.</em></p>
+                </div>
             </div>
 
             <div>
@@ -1223,17 +1269,20 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Type de mesure souhaité</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Type de mesure souhaité</label>
+                    <span class="text-[10px] text-slate-400">Touchez à nouveau pour décocher</span>
+                </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/5">
-                        <input type="radio" name="fc-type" value="binary" class="accent-emerald-600" checked>
+                    <label onclick="toggleFcTypeRadio(event, 'binary')" class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/5 transition">
+                        <input type="radio" id="fc-type-binary" name="fc-type" value="binary" class="accent-emerald-600 pointer-events-none" checked>
                         <div>
                             <span class="text-xs font-bold text-slate-800 block">Oui / Non</span>
-                            <span class="text-[10px] text-slate-400">Bouton rapide</span>
+                            <span class="text-[10px] text-slate-400">Case à cocher / décocher</span>
                         </div>
                     </label>
-                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/5">
-                        <input type="radio" name="fc-type" value="scale" class="accent-emerald-600">
+                    <label onclick="toggleFcTypeRadio(event, 'scale')" class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/5 transition">
+                        <input type="radio" id="fc-type-scale" name="fc-type" value="scale" class="accent-emerald-600 pointer-events-none">
                         <div>
                             <span class="text-xs font-bold text-slate-800 block">Échelle 0 à 5</span>
                             <span class="text-[10px] text-slate-400">Intensité / Dose</span>
@@ -1461,6 +1510,67 @@
                 </button>
                 <button onclick="window.print()" aria-label="Imprimer" title="Imprimer" class="px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-2xl text-xs transition">
                     🖨️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : L'HISTOIRE DERRIÈRE DIGESTIV (CRÉATEUR)                      -->
+    <!-- ===================================================================== -->
+    <div id="creator-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-base">🌿</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">L'histoire derrière Digestiv</h3>
+                        <p class="text-[10px] text-slate-400">Une app pensée par un patient, pour les patients</p>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('creator-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                <p>
+                    Salut, moi c'est <strong class="text-slate-900">Nicolas</strong>. J'ai 25 ans et je vis avec la <strong class="text-slate-800">maladie de Crohn</strong> depuis 4 ans.
+                </p>
+                <p>
+                    Avec le temps, j'ai réalisé à quel point notre hygiène de vie au quotidien — alimentation, stress, sommeil, petites habitudes — joue un rôle majeur sur notre confort et notre qualité de vie.
+                </p>
+                <div class="bg-softGray/90 border border-slate-200/70 rounded-2xl p-3.5 text-[11px] text-slate-700 leading-relaxed">
+                    À la base, j'ai codé <strong>Digestiv</strong> uniquement pour mon propre suivi, afin d'y voir plus clair entre mes poussées et mes périodes calmes. Ce sont mes proches qui m'ont encouragé à la partager, en me disant qu'elle pourrait sûrement aider d'autres personnes qui traversent la même chose.
+                </div>
+                <p class="text-[11px] text-slate-500">
+                    Si l'application t'aide ne serait-ce qu'un peu à mieux comprendre ton ventre, alors le pari est réussi. Prends soin de toi ✨
+                </p>
+            </div>
+            <button type="button" onclick="document.getElementById('creator-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-2xl text-xs transition">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : DOUBLE CONFIRMATION SUPPRESSION D'UN DÉFI EN COURS           -->
+    <!-- ===================================================================== -->
+    <div id="stop-challenge-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl" id="stop-challenge-icon">
+                ⚠️
+            </div>
+            <div class="space-y-1.5">
+                <span id="stop-challenge-step-badge" class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Confirmation 1 / 2</span>
+                <h3 class="font-bold text-slate-900 text-sm pt-1" id="stop-challenge-title">Arrêter ce défi en cours ?</h3>
+                <p class="text-xs text-slate-600 leading-relaxed" id="stop-challenge-desc">
+                    Voulez-vous vraiment arrêter ce défi ?
+                </p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeStopChallengeModal()" class="flex-1 py-2.5 rounded-2xl bg-softGray hover:bg-slate-200/70 text-slate-700 text-xs font-semibold transition">
+                    Garder le défi
+                </button>
+                <button type="button" id="stop-challenge-confirm-btn" onclick="advanceStopChallengeConfirmation()" class="flex-1 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">
+                    Oui, continuer →
                 </button>
             </div>
         </div>
@@ -1743,6 +1853,7 @@
     <script>
         const STORAGE_KEY = 'digestiv_user_entries_v4';
         const USER_FACTORS_KEY = 'digestiv_user_created_factors_v4';
+        const FACTOR_CATALOG_KEY = 'digestiv_factor_catalog_v6';
         const INSTALL_DATE_KEY = 'digestiv_install_date';
         const CHALLENGE_KEY = 'digestiv_active_challenge_v4';
         const CHALLENGES_LIST_KEY = 'digestiv_challenges_v5';
@@ -2080,6 +2191,35 @@
 
         let entries = deduplicateEntriesByDay(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
         let userCreatedFactors = JSON.parse(localStorage.getItem(USER_FACTORS_KEY)) || [];
+
+        const DEFAULT_NATIVE_FACTORS = [
+            { id: 'nat_trig_cafeine', name: 'Caféine', label: 'Caféine', icon: '☕', role: 'trigger', type: 'binary', isNative: true },
+            { id: 'nat_trig_gras', name: 'Repas riche / gras', label: 'Repas riche/gras', icon: '🍔', role: 'trigger', type: 'binary', isNative: true },
+            { id: 'nat_trig_fodmap', name: 'FODMAPs élevés', label: 'FODMAPs élevés', icon: '🧅', role: 'trigger', type: 'binary', isNative: true },
+            { id: 'nat_trig_mental', name: 'Charge mentale', label: 'Charge mentale', icon: '🤯', role: 'trigger', type: 'binary', isNative: true },
+            { id: 'nat_prot_bouillotte', name: 'Bouillotte', label: 'Bouillotte', icon: '🔥', role: 'protective', type: 'binary', isNative: true },
+            { id: 'nat_prot_tisane', name: 'Tisane', label: 'Tisane apaisante', icon: '🍵', role: 'protective', type: 'binary', isNative: true },
+            { id: 'nat_prot_marche', name: 'Marche digestive', label: 'Marche', icon: '🚶', role: 'protective', type: 'binary', isNative: true },
+            { id: 'nat_prot_respiration', name: 'Respiration', label: 'Respiration', icon: '🫁', role: 'protective', type: 'binary', isNative: true }
+        ];
+
+        let factorCatalog = JSON.parse(localStorage.getItem(FACTOR_CATALOG_KEY));
+        if (!Array.isArray(factorCatalog)) {
+            const migratedCustom = (Array.isArray(userCreatedFactors) ? userCreatedFactors : [])
+                .filter(f => !f.archived)
+                .map(f => ({
+                    id: f.id || ('uf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+                    name: f.name,
+                    label: f.name,
+                    icon: f.icon || (f.role === 'protective' ? '🌿' : '🍫'),
+                    role: f.role === 'protective' ? 'protective' : 'trigger',
+                    type: f.type || 'binary',
+                    category: f.category || '',
+                    isNative: false
+                }));
+            factorCatalog = [...DEFAULT_NATIVE_FACTORS, ...migratedCustom];
+            localStorage.setItem(FACTOR_CATALOG_KEY, JSON.stringify(factorCatalog));
+        }
         let challenges = JSON.parse(localStorage.getItem(CHALLENGES_LIST_KEY));
         if (!Array.isArray(challenges)) {
             const legacyChallenge = JSON.parse(localStorage.getItem(CHALLENGE_KEY));
@@ -2466,6 +2606,7 @@
             entries = deduplicateEntriesByDay(entries);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
             localStorage.setItem(USER_FACTORS_KEY, JSON.stringify(userCreatedFactors));
+            localStorage.setItem(FACTOR_CATALOG_KEY, JSON.stringify(factorCatalog));
             localStorage.setItem(CHALLENGES_LIST_KEY, JSON.stringify(challenges));
             localStorage.setItem(GAMIFICATION_KEY, JSON.stringify(gamification));
             localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderSettings));
@@ -3422,16 +3563,114 @@
             showToast(`Défi « ${title} » ajouté (${newCount}/${MAX_ACTIVE_CHALLENGES}) 🚀`);
         }
 
-        function stopChallengeById(challengeId) {
-            challenges = challenges.filter(c => c.id !== challengeId);
-            saveState();
-            renderChallengesUI();
-            showToast('Défi retiré');
+        let pendingStopChallengeId = null;
+        let pendingStopChallengeStage = 1;
+
+        function openCreatorModal() {
+            document.getElementById('creator-modal').classList.remove('hidden');
         }
 
+        function stopChallengeById(challengeId) {
+            const ch = challenges.find(c => c.id === challengeId);
+            if (!ch) return;
+            pendingStopChallengeId = challengeId;
+            pendingStopChallengeStage = 1;
+
+            const validatedCount = (ch.checkedDates || []).length;
+            document.getElementById('stop-challenge-icon').innerText = '⚠️';
+            document.getElementById('stop-challenge-step-badge').innerText = 'Confirmation 1 / 2';
+            document.getElementById('stop-challenge-step-badge').className = 'text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full';
+            document.getElementById('stop-challenge-title').innerText = `Arrêter « ${ch.title} » ?`;
+            document.getElementById('stop-challenge-desc').innerText = `Ce défi est actuellement à ${validatedCount} / ${ch.duration} jour(s). Souhaitez-vous vraiment l'interrompre ?`;
+            const btn = document.getElementById('stop-challenge-confirm-btn');
+            btn.innerText = 'Oui, continuer →';
+            btn.className = 'flex-1 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition';
+
+            document.getElementById('stop-challenge-modal').classList.remove('hidden');
+        }
+
+        function advanceStopChallengeConfirmation() {
+            const ch = challenges.find(c => c.id === pendingStopChallengeId);
+            if (!ch) {
+                closeStopChallengeModal();
+                return;
+            }
+            if (pendingStopChallengeStage === 1) {
+                pendingStopChallengeStage = 2;
+                document.getElementById('stop-challenge-icon').innerText = '🗑️';
+                document.getElementById('stop-challenge-step-badge').innerText = 'Confirmation finale 2 / 2';
+                document.getElementById('stop-challenge-step-badge').className = 'text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full';
+                document.getElementById('stop-challenge-title').innerText = 'Suppression définitive du défi';
+                document.getElementById('stop-challenge-desc').innerText = `Dernière vérification : toute la progression de « ${ch.title} » sera perdue.`;
+                const btn = document.getElementById('stop-challenge-confirm-btn');
+                btn.innerText = 'Supprimer définitivement';
+                btn.className = 'flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition';
+            } else {
+                const deletedTitle = ch.title;
+                challenges = challenges.filter(c => c.id !== pendingStopChallengeId);
+                closeStopChallengeModal();
+                saveState();
+                renderChallengesUI();
+                showToast(`Défi « ${deletedTitle} » supprimé`);
+            }
+        }
+
+        function closeStopChallengeModal() {
+            pendingStopChallengeId = null;
+            pendingStopChallengeStage = 1;
+            document.getElementById('stop-challenge-modal').classList.add('hidden');
+        }
+
+        // Extraction des signaux physiologiques (Stress, Sommeil, Selles/Bristol) significativement positifs ou négatifs
+        function getEntryPhysioSignals(entry) {
+            const triggers = [];
+            const healers = [];
+
+            // 1. Stress (échelle 1 à 5)
+            const stress = entry.stress !== undefined && entry.stress !== null ? Number(entry.stress) : null;
+            if (stress !== null) {
+                if (stress >= 4) triggers.push('Stress élevé (≥4/5)');
+                else if (stress === 1) healers.push('Stress très faible (1/5)');
+            }
+
+            // 2. Sommeil (échelle 0 à 5)
+            const sleep = entry.sleep !== undefined && entry.sleep !== null ? Number(entry.sleep) : null;
+            if (sleep !== null) {
+                if (sleep <= 1) triggers.push('Mauvais sommeil (≤1/5)');
+                else if (sleep >= 4) healers.push('Sommeil réparateur (≥4/5)');
+            }
+
+            // 3. Selles / Transit (Échelle de Bristol 0 à 7)
+            const bristol = entry.bristol !== undefined && entry.bristol !== null ? Number(entry.bristol) : null;
+            if (bristol !== null) {
+                if (bristol === 1 || bristol === 2) triggers.push('Selles dures / constipation (Bristol 1-2)');
+                else if (bristol === 6 || bristol === 7) triggers.push('Selles liquides / diarrhée (Bristol 6-7)');
+                else if (bristol === 3 || bristol === 4) healers.push('Transit idéal (Bristol 3-4)');
+            }
+
+            return { triggers, healers };
+        }
+
+        const PHYSIO_TRIGGER_LABELS = new Set([
+            'Stress élevé (≥4/5)',
+            'Mauvais sommeil (≤1/5)',
+            'Selles dures / constipation (Bristol 1-2)',
+            'Selles liquides / diarrhée (Bristol 6-7)'
+        ]);
+
+        const PHYSIO_HEALER_LABELS = new Set([
+            'Stress très faible (1/5)',
+            'Sommeil réparateur (≥4/5)',
+            'Transit idéal (Bristol 3-4)'
+        ]);
+
         function isExplicitIrritantFactor(cleanName) {
+            if (PHYSIO_TRIGGER_LABELS.has(cleanName)) return true;
+            if (PHYSIO_HEALER_LABELS.has(cleanName)) return false;
             const lower = cleanName.toLowerCase();
             if (isHealingOrProtectiveFactor(cleanName)) return false;
+            const catDef = factorCatalog.find(f => f.name.toLowerCase() === lower);
+            if (catDef && catDef.role === 'trigger') return true;
             const userDef = userCreatedFactors.find(f => f.name.toLowerCase() === lower);
             if (userDef && userDef.role === 'trigger') return true;
             // Tout facteur présent dans `factors` (déclencheurs) et non déclaré comme protecteur/guérisseur est un irritant potentiel
@@ -3440,18 +3679,19 @@
             );
         }
 
-        // --- RADAR DES COMBOS DÉCLENCHEURS (EXCLUT LES GUÉRISSEURS) ---
+        // --- RADAR DES COMBOS DÉCLENCHEURS (INCLUT STRESS ÉLEVÉ, MAUVAIS SOMMEIL & SELLES PERTURBÉES) ---
         function computeTriggerCombos() {
-            const crisisEntries = entries.filter(e => e.pain >= 4 || (e.bloating ?? 0) >= 4);
+            const crisisEntries = entries.filter(e => e.pain >= 4 || (e.bloating ?? 0) >= 4 || (e.globalMood !== undefined && Number(e.globalMood) <= 2));
             if (crisisEntries.length < 2) return [];
 
             const pairCounts = {};
             crisisEntries.forEach(entry => {
-                const normalized = [...new Set(
-                    (entry.factors || [])
-                        .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
-                        .filter(f => f && !f.includes('Crise aiguë') && !isHealingOrProtectiveFactor(f))
-                )].sort();
+                const physio = getEntryPhysioSignals(entry);
+                const manualAndNative = (entry.factors || [])
+                    .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
+                    .filter(f => f && !f.includes('Crise aiguë') && !isHealingOrProtectiveFactor(f));
+
+                const normalized = [...new Set([...manualAndNative, ...physio.triggers])].sort();
 
                 if (normalized.length < 2) return;
 
@@ -3531,13 +3771,14 @@
             `;
         }
 
-        // --- RADAR DES COMBOS GUÉRISSEURS (AUCUN FACTEUR IRRITANT NE PEUT RESSORTIR ICI) ---
+        // --- RADAR DES COMBOS GUÉRISSEURS (INCLUT SOMMEIL RÉPARATEUR, STRESS FAIBLE & TRANSIT IDÉAL) ---
         function computeHealingCombos() {
-            const calmEntries = entries.filter(e => e.pain <= 3 && (e.bloating ?? 0) <= 3);
+            const calmEntries = entries.filter(e => e.pain <= 3 && (e.bloating ?? 0) <= 3 && (e.globalMood === undefined || Number(e.globalMood) >= 4));
             if (calmEntries.length < 2) return [];
 
             const pairCounts = {};
             calmEntries.forEach(entry => {
+                const physio = getEntryPhysioSignals(entry);
                 const protective = (entry.protectiveFactors || [])
                     .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
                     .filter(f => f && !isExplicitIrritantFactor(f));
@@ -3545,7 +3786,7 @@
                     .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
                     .filter(f => f && !f.includes('Crise aiguë') && isHealingOrProtectiveFactor(f));
 
-                const combined = [...new Set([...protective, ...safeNonIrritants])].sort();
+                const combined = [...new Set([...protective, ...safeNonIrritants, ...physio.healers])].sort();
                 if (combined.length < 2) return;
 
                 for (let i = 0; i < combined.length; i++) {
@@ -3914,7 +4155,11 @@
         }
 
         function isHealingOrProtectiveFactor(cleanName) {
+            if (PHYSIO_HEALER_LABELS.has(cleanName)) return true;
+            if (PHYSIO_TRIGGER_LABELS.has(cleanName)) return false;
             const lower = cleanName.toLowerCase();
+            const catDef = factorCatalog.find(f => f.name.toLowerCase() === lower);
+            if (catDef && catDef.role === 'protective') return true;
             // Vérifier si déclaré comme protecteur par l'utilisateur
             const userDef = userCreatedFactors.find(f => f.name.toLowerCase() === lower);
             if (userDef && userDef.role === 'protective') return true;
@@ -3932,10 +4177,13 @@
             const totalEntries = entries.length;
 
             entries.forEach(entry => {
-                const isSymptomatic = entry.pain >= 4 || (entry.bloating ?? 0) >= 4;
+                const isSymptomatic = entry.pain >= 4 || (entry.bloating ?? 0) >= 4 || (entry.globalMood !== undefined && Number(entry.globalMood) <= 2);
+                const physio = getEntryPhysioSignals(entry);
                 const combinedList = [
                     ...(entry.factors || []),
-                    ...(entry.protectiveFactors || [])
+                    ...(entry.protectiveFactors || []),
+                    ...physio.triggers,
+                    ...physio.healers
                 ];
                 const uniqueFactors = [...new Set(
                     combinedList
@@ -4257,6 +4505,10 @@
         function openFactorCreatorModal(defaultRole = 'trigger') {
             document.getElementById('fc-name').value = '';
             document.getElementById('fc-auto-hint').classList.add('hidden');
+            const binRadio = document.getElementById('fc-type-binary');
+            const sclRadio = document.getElementById('fc-type-scale');
+            if (binRadio) binRadio.checked = true;
+            if (sclRadio) sclRadio.checked = false;
             const roleRadio = document.querySelector(`input[name="fc-role"][value="${defaultRole}"]`);
             if (roleRadio) {
                 roleRadio.checked = true;
@@ -4268,12 +4520,33 @@
         function onFactorRoleChange(role) {
             const catSelect = document.getElementById('fc-category');
             const iconSelect = document.getElementById('fc-icon');
+            const expBox = document.getElementById('fc-role-explanation');
             if (role === 'protective') {
                 catSelect.value = 'Soin & Bien-être';
                 iconSelect.value = '🌿';
+                if (expBox) {
+                    expBox.innerHTML = `<p><strong class="text-emerald-800">💚 Qu'est-ce qu'un facteur protecteur ?</strong> Une habitude, un aliment doux, un soin ou un moment qui vous apaise et améliore votre confort digestif. <em>C'est vous qui définissez ce qui vous fait du bien, selon votre propre ressenti.</em></p>`;
+                }
             } else {
                 catSelect.value = 'Alimentation & Écarts';
                 iconSelect.value = '🍫';
+                if (expBox) {
+                    expBox.innerHTML = `<p><strong class="text-amber-800">⚠️ Qu'est-ce qu'un déclencheur ?</strong> Un aliment, une boisson, une émotion ou une situation que vous soupçonnez d'irriter votre ventre ou de favoriser une poussée. <em>Ce classement reste entièrement libre, selon votre propre ressenti et votre vécu.</em></p>`;
+                }
+            }
+        }
+
+        function toggleFcTypeRadio(event, targetVal) {
+            event.preventDefault();
+            const binaryRadio = document.getElementById('fc-type-binary');
+            const scaleRadio = document.getElementById('fc-type-scale');
+            if (!binaryRadio || !scaleRadio) return;
+            if (targetVal === 'binary') {
+                binaryRadio.checked = !binaryRadio.checked;
+                if (binaryRadio.checked) scaleRadio.checked = false;
+            } else {
+                scaleRadio.checked = !scaleRadio.checked;
+                if (scaleRadio.checked) binaryRadio.checked = false;
             }
         }
 
@@ -4324,19 +4597,22 @@
             const role = document.querySelector('input[name="fc-role"]:checked')?.value || 'trigger';
             const category = document.getElementById('fc-category').value;
             const icon = document.getElementById('fc-icon').value;
-            const type = document.querySelector('input[name="fc-type"]:checked').value;
+            const type = document.querySelector('input[name="fc-type"]:checked')?.value || 'binary';
 
             const newFactor = {
                 id: 'uf_' + Date.now(),
                 name,
+                label: name,
                 role,
                 category,
                 icon,
                 type,
+                isNative: false,
                 archived: false
             };
 
             userCreatedFactors.unshift(newFactor);
+            factorCatalog.push(newFactor);
             saveState();
 
             if (!document.getElementById('checkin-modal').classList.contains('hidden')) {
@@ -4348,68 +4624,196 @@
             showToast(`${role === 'protective' ? 'Protecteur' : 'Facteur'} « ${name} » créé ✨`);
         }
 
-        function renderCustomUserFactorCard(f, accentType) {
-            const val = currentUserFactorValues[f.id];
-            const isProt = accentType === 'protective';
-            const activeBorder = isProt ? 'border-success bg-success/10' : 'border-warning bg-warning/10';
-            const activePill = isProt ? 'bg-success text-white' : 'bg-warning text-white';
-
-            if (f.type === 'binary') {
-                const isChecked = !!val;
-                return `
-                    <button type="button" onclick="toggleBinaryUserFactor('${f.id}')" class="w-full flex items-center justify-between p-2.5 rounded-2xl border text-left transition ${isChecked ? activeBorder + ' text-slate-900' : 'border-slate-200 bg-white text-slate-700'}">
-                        <span class="text-xs font-medium flex items-center gap-2"><span>${f.icon}</span><span>${f.name}</span></span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${isChecked ? activePill : 'bg-slate-100 text-slate-400'}">${isChecked ? 'Oui ✓' : 'Non'}</span>
-                    </button>
-                `;
-            } else {
-                const numVal = typeof val === 'number' ? val : 0;
-                const scaleBorder = numVal > 0 ? (isProt ? 'border-success bg-success/5' : 'border-warning bg-warning/5') : 'border-slate-200 bg-white';
-                const scaleText = numVal > 0 ? (isProt ? 'text-success' : 'text-warning') : 'text-slate-400';
-                const scaleAccent = isProt ? 'accent-success' : 'accent-warning';
-                return `
-                    <div class="p-3 rounded-2xl border ${scaleBorder} space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-800 flex items-center gap-2"><span>${f.icon}</span><span>${f.name}</span></span>
-                            <span class="text-[11px] font-bold ${scaleText}">${numVal} / 5</span>
-                        </div>
-                        <input type="range" min="0" max="5" value="${numVal}" oninput="setScaleUserFactor('${f.id}', this.value)" class="w-full ${scaleAccent} h-1.5 bg-slate-200 rounded-lg cursor-pointer">
-                    </div>
-                `;
+        function deleteFactorFromCatalog(factorId, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const removed = factorCatalog.find(f => f.id === factorId);
+            factorCatalog = factorCatalog.filter(f => f.id !== factorId);
+            userCreatedFactors = userCreatedFactors.filter(f => f.id !== factorId);
+            delete currentUserFactorValues[factorId];
+            saveState();
+            renderStep2Factors();
+            if (removed) {
+                showToast(`« ${removed.label || removed.name} » supprimé`);
             }
         }
 
-        function renderStep2Factors() {
-            const triggerCustomContainer = document.getElementById('survey-user-trigger-factors');
-            const protectiveCustomContainer = document.getElementById('survey-user-protective-factors');
+        function renderUnifiedFactorChip(f) {
+            const isProt = f.role === 'protective';
+            const val = currentUserFactorValues[f.id];
+            const displayLabel = f.label || f.name;
 
-            const activeTriggers = userCreatedFactors.filter(f => !f.archived && f.role !== 'protective');
-            const activeProtectives = userCreatedFactors.filter(f => !f.archived && f.role === 'protective');
+            if (f.type === 'scale') {
+                const numVal = typeof val === 'number' ? val : 0;
+                const scaleBorder = numVal > 0
+                    ? (isProt ? 'border-success bg-success/10' : 'border-warning bg-warning/10')
+                    : 'border-slate-200 bg-white';
+                const scaleText = numVal > 0 ? (isProt ? 'text-success' : 'text-warning') : 'text-slate-400';
+                const scaleAccent = isProt ? 'accent-success' : 'accent-warning';
 
-            if (triggerCustomContainer) {
-                triggerCustomContainer.innerHTML = activeTriggers.length === 0 ? '' : `
-                    <div class="space-y-1.5">
-                        <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">✨ Vos déclencheurs personnalisés</span>
-                        <div class="space-y-2">
-                            ${activeTriggers.map(f => renderCustomUserFactorCard(f, 'trigger')).join('')}
+                return `
+                    <div data-factor-id="${f.id}" data-factor-role="${f.role}" class="factor-item-card col-span-2 relative p-2.5 pr-7 rounded-2xl border ${scaleBorder} space-y-1.5 select-none">
+                        <button type="button" onclick="deleteFactorFromCatalog('${f.id}', event)" aria-label="Supprimer ${displayLabel}" title="Supprimer" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-medium text-slate-800 flex items-center gap-1.5 truncate"><span>${f.icon}</span><span class="truncate">${displayLabel}</span></span>
+                            <span class="text-[11px] font-bold ${scaleText} shrink-0">${numVal} / 5</span>
                         </div>
+                        <input type="range" min="0" max="5" value="${numVal}" style="--slider-color: ${isProt ? '#10B981' : '#F59E0B'}; background: linear-gradient(to right, ${isProt ? '#10B981' : '#F59E0B'} 0%, ${isProt ? '#10B981' : '#F59E0B'} ${(numVal / 5) * 100}%, #E2E8F0 ${(numVal / 5) * 100}%, #E2E8F0 100%);" oninput="updateSliderFill(this); setScaleUserFactor('${f.id}', this.value)" class="digestiv-slider w-full cursor-pointer">
                     </div>
                 `;
             }
 
-            if (protectiveCustomContainer) {
-                protectiveCustomContainer.innerHTML = activeProtectives.length === 0 ? '' : `
-                    <div class="space-y-1.5">
-                        <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">✨ Vos protecteurs personnalisés</span>
-                        <div class="space-y-2">
-                            ${activeProtectives.map(f => renderCustomUserFactorCard(f, 'protective')).join('')}
-                        </div>
-                    </div>
-                `;
+            const isChecked = !!val;
+            const activeClass = isChecked
+                ? (isProt ? 'border-success bg-success/10 text-slate-900' : 'border-warning bg-warning/10 text-slate-900')
+                : 'border-slate-200 bg-white text-slate-700';
+            const checkBadge = isChecked
+                ? (isProt ? 'bg-success text-white border-success' : 'bg-warning text-white border-warning')
+                : 'border-slate-300 bg-white text-transparent';
+
+            return `
+                <div data-factor-id="${f.id}" data-factor-role="${f.role}" onclick="toggleBinaryUserFactor('${f.id}')" class="factor-item-card cursor-pointer relative flex items-center gap-2 p-2.5 pr-7 rounded-2xl border text-xs font-medium transition select-none ${activeClass}">
+                    <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] font-bold shrink-0 ${checkBadge}">✓</span>
+                    <span class="truncate flex items-center gap-1.5"><span>${f.icon}</span><span class="truncate">${displayLabel}</span></span>
+                    <button type="button" onclick="deleteFactorFromCatalog('${f.id}', event)" aria-label="Supprimer ${displayLabel}" title="Supprimer" class="absolute top-1/2 -translate-y-1/2 right-1.5 w-5 h-5 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                </div>
+            `;
+        }
+
+        let activeFactorDrag = null;
+        let suppressFactorClickUntil = 0;
+
+        function attachLongPressReorderHandlers(gridEl, role) {
+            if (!gridEl) return;
+            const cards = Array.from(gridEl.querySelectorAll('.factor-item-card'));
+            cards.forEach(card => {
+                card.setAttribute('draggable', 'false');
+                card.addEventListener('dragstart', (e) => e.preventDefault());
+
+                let pressTimer = null;
+                const draggedId = card.dataset.factorId;
+                let startX = 0;
+                let startY = 0;
+
+                const cancelTimer = () => {
+                    if (pressTimer) {
+                        clearTimeout(pressTimer);
+                        pressTimer = null;
+                    }
+                };
+
+                const onDocPointerMove = (e) => {
+                    if (!activeFactorDrag || activeFactorDrag.draggedId !== draggedId) return;
+                    e.preventDefault();
+                    card.style.pointerEvents = 'none';
+                    const elemBelow = document.elementFromPoint(e.clientX, e.clientY);
+                    card.style.pointerEvents = '';
+                    const targetCard = elemBelow ? elemBelow.closest(`.factor-item-card[data-factor-role="${role}"]`) : null;
+                    gridEl.querySelectorAll('.factor-item-card').forEach(c => c.classList.remove('drag-over'));
+                    if (targetCard && targetCard.dataset.factorId !== draggedId) {
+                        targetCard.classList.add('drag-over');
+                        activeFactorDrag.lastTargetId = targetCard.dataset.factorId;
+                    } else {
+                        activeFactorDrag.lastTargetId = null;
+                    }
+                };
+
+                const onDocPointerUp = () => {
+                    cancelTimer();
+                    document.removeEventListener('pointermove', onDocPointerMove);
+                    document.removeEventListener('pointerup', onDocPointerUp);
+                    document.removeEventListener('pointercancel', onDocPointerUp);
+
+                    if (!activeFactorDrag || activeFactorDrag.draggedId !== draggedId) return;
+                    const targetId = activeFactorDrag.lastTargetId;
+                    activeFactorDrag = null;
+                    suppressFactorClickUntil = Date.now() + 250;
+
+                    card.classList.remove('dragging');
+                    gridEl.querySelectorAll('.factor-item-card').forEach(c => c.classList.remove('drag-over'));
+
+                    if (targetId && targetId !== draggedId) {
+                        const fromIdx = factorCatalog.findIndex(f => f.id === draggedId);
+                        const toIdx = factorCatalog.findIndex(f => f.id === targetId);
+                        if (fromIdx !== -1 && toIdx !== -1) {
+                            const [moved] = factorCatalog.splice(fromIdx, 1);
+                            factorCatalog.splice(toIdx, 0, moved);
+                            saveState();
+                        }
+                    }
+                    renderStep2Factors();
+                };
+
+                card.addEventListener('pointerdown', (e) => {
+                    if (e.button !== undefined && e.button !== 0) return;
+                    if (e.target.closest('button') || e.target.tagName === 'INPUT') return;
+                    if (activeFactorDrag) return;
+                    cancelTimer();
+                    startX = e.clientX;
+                    startY = e.clientY;
+
+                    const onPreMove = (moveEvt) => {
+                        if (Math.abs(moveEvt.clientX - startX) > 8 || Math.abs(moveEvt.clientY - startY) > 8) {
+                            cancelTimer();
+                            document.removeEventListener('pointermove', onPreMove);
+                        }
+                    };
+                    const onPreUp = () => {
+                        cancelTimer();
+                        document.removeEventListener('pointermove', onPreMove);
+                        document.removeEventListener('pointerup', onPreUp);
+                        document.removeEventListener('pointercancel', onPreUp);
+                    };
+
+                    document.addEventListener('pointermove', onPreMove, { passive: true });
+                    document.addEventListener('pointerup', onPreUp, { passive: true });
+                    document.addEventListener('pointercancel', onPreUp, { passive: true });
+
+                    pressTimer = setTimeout(() => {
+                        pressTimer = null;
+                        document.removeEventListener('pointermove', onPreMove);
+                        document.removeEventListener('pointerup', onPreUp);
+                        document.removeEventListener('pointercancel', onPreUp);
+
+                        activeFactorDrag = { draggedId, role, lastTargetId: null };
+                        card.classList.add('dragging');
+                        if (navigator.vibrate) {
+                            try { navigator.vibrate(25); } catch (_) {}
+                        }
+                        document.addEventListener('pointermove', onDocPointerMove, { passive: false });
+                        document.addEventListener('pointerup', onDocPointerUp);
+                        document.addEventListener('pointercancel', onDocPointerUp);
+                    }, 300);
+                });
+            });
+        }
+
+        function renderStep2Factors() {
+            const triggerGrid = document.getElementById('unified-trigger-factors-grid');
+            const protectiveGrid = document.getElementById('unified-protective-factors-grid');
+
+            const triggers = factorCatalog.filter(f => f.role !== 'protective');
+            const protectives = factorCatalog.filter(f => f.role === 'protective');
+
+            if (triggerGrid) {
+                triggerGrid.innerHTML = triggers.length === 0
+                    ? `<p class="col-span-2 text-[11px] text-slate-400 bg-softGray/70 rounded-2xl p-3 text-center">Aucun facteur déclencheur. Appuyez sur « + Ajouter ».</p>`
+                    : triggers.map(f => renderUnifiedFactorChip(f)).join('');
+                attachLongPressReorderHandlers(triggerGrid, 'trigger');
+            }
+
+            if (protectiveGrid) {
+                protectiveGrid.innerHTML = protectives.length === 0
+                    ? `<p class="col-span-2 text-[11px] text-slate-400 bg-softGray/70 rounded-2xl p-3 text-center">Aucun facteur protecteur. Appuyez sur « + Ajouter ».</p>`
+                    : protectives.map(f => renderUnifiedFactorChip(f)).join('');
+                attachLongPressReorderHandlers(protectiveGrid, 'protective');
             }
         }
 
         function toggleBinaryUserFactor(id) {
+            if (Date.now() < suppressFactorClickUntil) return;
             if (currentUserFactorValues[id]) delete currentUserFactorValues[id];
             else currentUserFactorValues[id] = true;
             renderStep2Factors();
@@ -4558,6 +4962,23 @@
         }
 
         // --- NAVIGATION DANS LE BILAN (AUJOURD'HUI OU DATE ANTÉRIEURE) ---
+        function updateSliderFill(el) {
+            if (!el) return;
+            const min = parseFloat(el.min || 0);
+            const max = parseFloat(el.max || 10);
+            const val = parseFloat(el.value || 0);
+            const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+            const color = el.style.getPropertyValue('--slider-color') || '#10B981';
+            el.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${pct}%, #E2E8F0 ${pct}%, #E2E8F0 100%)`;
+        }
+
+        function syncAllCheckinSliders() {
+            ['input-pain', 'input-bloating', 'input-flatulence', 'input-stress', 'input-sleep'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) updateSliderFill(el);
+            });
+        }
+
         function onCheckinDateChange(isoDate) {
             const hint = document.getElementById('checkin-date-hint');
             const todayIso = getTodayIso();
@@ -4584,15 +5005,24 @@
                     document.getElementById('input-sleep').value = sleepVal;
                     document.getElementById('sleep-display').innerText = sleepVal + ' / 5';
                 }
+                syncAllCheckinSliders();
                 selectedBristolType = existing.bristol !== undefined ? Number(existing.bristol) : 4;
                 renderBristolSelector();
 
-                document.querySelectorAll('.std-factor').forEach(cb => {
-                    cb.checked = (existing.factors || []).includes(cb.value);
+                currentUserFactorValues = {};
+                factorCatalog.forEach(def => {
+                    const list = def.role === 'protective' ? (existing.protectiveFactors || []) : (existing.factors || []);
+                    if (def.type === 'binary') {
+                        if (list.includes(def.name)) currentUserFactorValues[def.id] = true;
+                    } else {
+                        const match = list.find(item => item.startsWith(def.name + ' ('));
+                        if (match) {
+                            const m = match.match(/\((\d+)\/5\)/);
+                            if (m) currentUserFactorValues[def.id] = parseInt(m[1], 10);
+                        }
+                    }
                 });
-                document.querySelectorAll('.protective-factor').forEach(cb => {
-                    cb.checked = (existing.protectiveFactors || []).includes(cb.value);
-                });
+                renderStep2Factors();
             }
         }
 
@@ -4744,7 +5174,8 @@
                 document.getElementById('sleep-display').innerText = '3 / 5';
             }
 
-            document.querySelectorAll('.std-factor, .protective-factor').forEach(cb => cb.checked = false);
+
+            syncAllCheckinSliders();
             renderBristolSelector();
             renderStep2Factors();
             onCheckinDateChange(chosenDate);
@@ -4787,14 +5218,11 @@
             const flatulence = parseInt(document.getElementById('input-flatulence').value, 10);
             const stress = parseInt(document.getElementById('input-stress').value, 10);
             const sleep = parseInt(document.getElementById('input-sleep')?.value ?? 3, 10);
-            const stdFactors = Array.from(document.querySelectorAll('.std-factor:checked')).map(cb => cb.value);
-            const stdProtectiveFactors = Array.from(document.querySelectorAll('.protective-factor:checked')).map(cb => cb.value);
-
-            const customTriggersCollected = [];
-            const customProtectiveCollected = [];
+            const triggersCollected = [];
+            const protectiveCollected = [];
 
             Object.entries(currentUserFactorValues).forEach(([id, val]) => {
-                const def = userCreatedFactors.find(f => f.id === id);
+                const def = factorCatalog.find(f => f.id === id) || userCreatedFactors.find(f => f.id === id);
                 if (!def) return;
                 let formatted = null;
                 if (def.type === 'binary' && val === true) {
@@ -4803,13 +5231,13 @@
                     formatted = `${def.name} (${val}/5)`;
                 }
                 if (formatted) {
-                    if (def.role === 'protective') customProtectiveCollected.push(formatted);
-                    else customTriggersCollected.push(formatted);
+                    if (def.role === 'protective') protectiveCollected.push(formatted);
+                    else triggersCollected.push(formatted);
                 }
             });
 
-            const allTriggerFactors = [...new Set([...stdFactors, ...Array.from(selectedLibraryFactors), ...customTriggersCollected])];
-            const allProtectiveFactors = [...new Set([...stdProtectiveFactors, ...customProtectiveCollected])];
+            const allTriggerFactors = [...new Set([...Array.from(selectedLibraryFactors), ...triggersCollected])];
+            const allProtectiveFactors = [...new Set([...protectiveCollected])];
             const chosenLabel = formatIsoShort(chosenIso);
 
             if (chosenIso < installDate) {
@@ -5162,6 +5590,7 @@
         function confirmFullReset() {
             entries = [];
             userCreatedFactors = [];
+            factorCatalog = JSON.parse(JSON.stringify(DEFAULT_NATIVE_FACTORS));
             challenges = [];
             gamification = { points: 0, completedChallenges: 0, missedDaysCount: 0, unlockedBadges: [], activeGages: [], rewardedEntryDates: [], rewardedStreakMilestones: [], streakShields: 0, shieldUsedDates: [], bestStreak: 0 };
             reminderSettings = { enabled: false, time: '20:30', lastNotifiedDate: '' };
