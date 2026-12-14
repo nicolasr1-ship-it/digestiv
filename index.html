@@ -59,47 +59,6 @@
         .font-brand { font-family: 'Poiret One', cursive; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .symptom-range-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 8px;
-            border-radius: 9999px;
-            outline: none;
-            cursor: pointer;
-            transition: background 0.12s ease;
-        }
-        .symptom-range-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 9999px;
-            background: var(--thumb-color, #10B981);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-        .symptom-range-slider::-webkit-slider-thumb:active {
-            transform: scale(1.12);
-        }
-        .symptom-range-slider::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 9999px;
-            background: var(--thumb-color, #10B981);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-        .symptom-range-slider::-moz-range-track {
-            height: 8px;
-            border-radius: 9999px;
-            background: transparent;
-        }
-
         .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 220px; max-height: 260px; }
 
         /* Design amélioré des bulles / cartes */
@@ -563,16 +522,11 @@
                 </div>
 
                 <!-- Lien Règles de confidentialité & Contact -->
-                <div class="text-center pt-1 pb-2 space-y-2">
+                <div class="text-center pt-1 pb-2 space-y-1">
                     <a href="./privacy.html" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-emerald-700 underline block">
                         Règles de confidentialité & Mentions légales
                     </a>
                     <span class="text-[10px] text-slate-400 block">Contact : nicolasdigestiv@gmail.com</span>
-                    <div class="pt-0.5">
-                        <button type="button" onclick="openCreatorModal()" class="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50/70 text-slate-600 hover:text-emerald-800 border border-slate-200/90 hover:border-emerald-200 px-3.5 py-1.5 rounded-full text-[11px] font-medium shadow-2xs transition active:scale-95">
-                            <span>🌱</span><span>À propos de Nicolas (créateur)</span>
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -1052,7 +1006,7 @@
                             <label class="text-xs font-bold text-slate-700">Douleur abdominale</label>
                             <span id="pain-display" class="text-xs font-bold text-emerald-700 bg-emerald-500/10 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-pain" min="0" max="10" value="0" oninput="document.getElementById('pain-display').innerText = this.value + ' / 10'; updateSymptomRangeFill(this, '#059669')" class="symptom-range-slider" style="--thumb-color: #059669; background: linear-gradient(to right, #059669 0%, #E2E8F0 0%);">
+                        <input type="range" id="input-pain" min="0" max="10" value="0" oninput="document.getElementById('pain-display').innerText = this.value + ' / 10'" class="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Aucune)</span>
                             <span>5 (Modérée)</span>
@@ -1066,7 +1020,7 @@
                             <label class="text-xs font-bold text-slate-700">Ballonnements / Distension</label>
                             <span id="bloating-display" class="text-xs font-bold text-warning bg-warning/10 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-bloating" min="0" max="10" value="0" oninput="document.getElementById('bloating-display').innerText = this.value + ' / 10'; updateSymptomRangeFill(this, '#EAB308')" class="symptom-range-slider" style="--thumb-color: #EAB308; background: linear-gradient(to right, #EAB308 0%, #E2E8F0 0%);">
+                        <input type="range" id="input-bloating" min="0" max="10" value="0" oninput="document.getElementById('bloating-display').innerText = this.value + ' / 10'" class="w-full accent-warning cursor-pointer h-2 bg-slate-200 rounded-lg">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Ventre plat)</span>
                             <span>5 (Gêne)</span>
@@ -1080,7 +1034,7 @@
                             <label class="text-xs font-bold text-slate-700">💨 Flatulences / Gaz</label>
                             <span id="flatulence-display" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg">0 / 10</span>
                         </div>
-                        <input type="range" id="input-flatulence" min="0" max="10" value="0" oninput="document.getElementById('flatulence-display').innerText = this.value + ' / 10'; updateSymptomRangeFill(this, '#6366F1')" class="symptom-range-slider" style="--thumb-color: #6366F1; background: linear-gradient(to right, #6366F1 0%, #E2E8F0 0%);">
+                        <input type="range" id="input-flatulence" min="0" max="10" value="0" oninput="document.getElementById('flatulence-display').innerText = this.value + ' / 10'" class="w-full accent-indigo-500 cursor-pointer h-2 bg-slate-200 rounded-lg">
                         <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                             <span>0 (Aucun)</span>
                             <span>5 (Modérés)</span>
@@ -1132,14 +1086,29 @@
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <label class="block text-xs font-bold text-slate-800">⚠️ Facteurs déclencheurs / irritants</label>
-                                <p class="text-[10px] text-slate-500">Facteurs potentiellement irritants pour votre système digestif, selon votre propre appréciation.</p>
+                                <p class="text-[10px] text-slate-500">Sélectionnez parmi quelques pistes ou ajoutez les vôtres.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('trigger')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
                                 + Ajouter un facteur
                             </button>
                         </div>
 
-                        <div id="survey-trigger-factors-grid" class="grid grid-cols-2 gap-2"></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
+                                <input type="checkbox" class="std-factor accent-warning" value="Caféine"> ☕ Caféine
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
+                                <input type="checkbox" class="std-factor accent-warning" value="Repas riche / gras"> 🍔 Repas riche/gras
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
+                                <input type="checkbox" class="std-factor accent-warning" value="FODMAPs élevés"> 🧅 FODMAPs élevés
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-warning has-[:checked]:bg-warning/10">
+                                <input type="checkbox" class="std-factor accent-warning" value="Charge mentale"> 🤯 Charge mentale
+                            </label>
+                        </div>
+
+                        <div id="survey-user-trigger-factors" class="space-y-2"></div>
                     </div>
 
                     <hr class="border-slate-100">
@@ -1148,14 +1117,29 @@
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <label class="block text-xs font-bold text-slate-800">💚 Facteurs protecteurs (« Ce qui m'a fait du bien »)</label>
-                                <p class="text-[10px] text-slate-500">Facteurs plutôt apaisants ou protecteurs pour votre système digestif, selon votre propre appréciation.</p>
+                                <p class="text-[10px] text-slate-500">Quelques alliés courants ou vos propres habitudes apaisantes.</p>
                             </div>
                             <button type="button" onclick="openFactorCreatorModal('protective')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
                                 + Ajouter un facteur
                             </button>
                         </div>
 
-                        <div id="survey-protective-factors-grid" class="grid grid-cols-2 gap-2"></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
+                                <input type="checkbox" class="protective-factor accent-success" value="Bouillotte"> 🔥 Bouillotte
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
+                                <input type="checkbox" class="protective-factor accent-success" value="Tisane"> 🍵 Tisane apaisante
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
+                                <input type="checkbox" class="protective-factor accent-success" value="Marche digestive"> 🚶 Marche
+                            </label>
+                            <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200 text-xs font-medium has-[:checked]:border-success has-[:checked]:bg-success/10">
+                                <input type="checkbox" class="protective-factor accent-success" value="Respiration"> 🫁 Respiration
+                            </label>
+                        </div>
+
+                        <div id="survey-user-protective-factors" class="space-y-2"></div>
                     </div>
                 </div>
 
@@ -1181,45 +1165,23 @@
                 <button onclick="document.getElementById('factor-creator-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
             </div>
 
-            <div class="space-y-2">
-                <label class="block text-xs font-bold text-slate-700">Nature du facteur</label>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nature du facteur</label>
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-start gap-2 has-[:checked]:border-warning has-[:checked]:bg-warning/10">
-                        <input type="radio" name="fc-role" value="trigger" class="accent-warning mt-0.5 shrink-0" checked onchange="onFactorRoleChange(this.value)">
+                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-warning has-[:checked]:bg-warning/10">
+                        <input type="radio" name="fc-role" value="trigger" class="accent-warning" checked onchange="onFactorRoleChange(this.value)">
                         <div>
                             <span class="text-xs font-bold text-slate-800 block">⚠️ Déclencheur</span>
-                            <span class="text-[10px] text-slate-500 leading-snug block mt-0.5">Ce qui semble gêner ou déclencher des symptômes.</span>
+                            <span class="text-[10px] text-slate-500">Suspect / Irritant</span>
                         </div>
                     </label>
-                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-start gap-2 has-[:checked]:border-success has-[:checked]:bg-success/10">
-                        <input type="radio" name="fc-role" value="protective" class="accent-success mt-0.5 shrink-0" onchange="onFactorRoleChange(this.value)">
+                    <label class="cursor-pointer border border-slate-200 rounded-2xl p-2.5 flex items-center gap-2 has-[:checked]:border-success has-[:checked]:bg-success/10">
+                        <input type="radio" name="fc-role" value="protective" class="accent-success" onchange="onFactorRoleChange(this.value)">
                         <div>
                             <span class="text-xs font-bold text-slate-800 block">💚 Protecteur</span>
-                            <span class="text-[10px] text-slate-500 leading-snug block mt-0.5">Ce qui aide à apaiser ou apporte du confort.</span>
+                            <span class="text-[10px] text-slate-500">Apaise / Fait du bien</span>
                         </div>
                     </label>
-                </div>
-                <p class="text-[10px] text-slate-500 bg-softGray/80 border border-slate-200/60 rounded-xl px-3 py-2 leading-relaxed">
-                    💡 Chacun réagit différemment : vous classez ce facteur librement selon <strong>votre propre appréciation et votre ressenti</strong>.
-                </p>
-            </div>
-
-            <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                    <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">💡 Idées rapides</label>
-                    <span class="text-[10px] text-slate-400">Touchez pour pré-remplir</span>
-                </div>
-                <div id="fc-trigger-proposals" class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="selectFactorProposal('Produits laitiers', 'trigger', 'Alimentation & Écarts', '🥛')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-2.5 py-1 rounded-xl font-medium transition">🥛 Produits laitiers</button>
-                    <button type="button" onclick="selectFactorProposal('Épices / Piment', 'trigger', 'Alimentation & Écarts', '🌶️')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-2.5 py-1 rounded-xl font-medium transition">🌶️ Épices / Piment</button>
-                    <button type="button" onclick="selectFactorProposal('Alcool', 'trigger', 'Alimentation & Écarts', '🍷')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-2.5 py-1 rounded-xl font-medium transition">🍷 Alcool</button>
-                    <button type="button" onclick="selectFactorProposal('Manque de sommeil', 'trigger', 'Corps & Mode de vie', '😴')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 px-2.5 py-1 rounded-xl font-medium transition">😴 Manque de sommeil</button>
-                </div>
-                <div id="fc-protective-proposals" class="flex flex-wrap gap-1.5 hidden">
-                    <button type="button" onclick="selectFactorProposal('Probiotiques', 'protective', 'Soin & Bien-être', '💊')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/80 px-2.5 py-1 rounded-xl font-medium transition">💊 Probiotiques</button>
-                    <button type="button" onclick="selectFactorProposal('Eau plate (1,5 L)', 'protective', 'Corps & Mode de vie', '💧')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/80 px-2.5 py-1 rounded-xl font-medium transition">💧 Eau plate (1,5 L)</button>
-                    <button type="button" onclick="selectFactorProposal('Auto-massage ventre', 'protective', 'Soin & Bien-être', '🌿')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/80 px-2.5 py-1 rounded-xl font-medium transition">🌿 Auto-massage</button>
-                    <button type="button" onclick="selectFactorProposal('Repas léger / doux', 'protective', 'Alimentation & Écarts', '🥗')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/80 px-2.5 py-1 rounded-xl font-medium transition">🥗 Repas léger</button>
                 </div>
             </div>
 
@@ -1505,38 +1467,6 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ===================================================================== -->
-    <!-- MODALE : À PROPOS DU CRÉATEUR (NICOLAS)                               -->
-    <!-- ===================================================================== -->
-    <div id="creator-about-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-base">🌱</span>
-                    <div>
-                        <h3 class="font-bold text-slate-900 text-sm">À propos de Nicolas</h3>
-                        <p class="text-[10px] text-slate-500">Pourquoi ce projet a vu le jour</p>
-                    </div>
-                </div>
-                <button onclick="document.getElementById('creator-about-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
-            </div>
-            <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
-                <p>
-                    Salut, je m'appelle <strong>Nicolas</strong>, j'ai 25 ans et je vis avec la <strong>maladie de Crohn</strong> depuis 4 ans.
-                </p>
-                <p>
-                    Avec le temps, j'ai réalisé à quel point mon hygiène de vie au quotidien — alimentation, stress, sommeil, rythme — pèse directement sur mon confort et ma qualité de vie.
-                </p>
-                <p class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 text-[11px] text-slate-700">
-                    J'ai conçu cet outil au départ pour organiser mon propre suivi. Sur les conseils de proches, j'ai choisi de le mettre à disposition librement, en toute simplicité, si cela peut aider d'autres personnes concernées par des troubles digestifs.
-                </p>
-            </div>
-            <button onclick="document.getElementById('creator-about-modal').classList.add('hidden')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-2xl text-xs transition">
-                Fermer
-            </button>
-        </div>
-    </div>
-
     <!-- MODALE : CONFIRMATION DE RÉINITIALISATION                             -->
     <!-- ===================================================================== -->
     <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
@@ -1813,8 +1743,6 @@
     <script>
         const STORAGE_KEY = 'digestiv_user_entries_v4';
         const USER_FACTORS_KEY = 'digestiv_user_created_factors_v4';
-        const DELETED_DEFAULT_FACTORS_KEY = 'digestiv_deleted_default_factors_v1';
-        const FACTOR_ORDER_KEY = 'digestiv_factor_order_v1';
         const INSTALL_DATE_KEY = 'digestiv_install_date';
         const CHALLENGE_KEY = 'digestiv_active_challenge_v4';
         const CHALLENGES_LIST_KEY = 'digestiv_challenges_v5';
@@ -2151,27 +2079,6 @@
         }
 
         let entries = deduplicateEntriesByDay(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
-        const DEFAULT_TRIGGER_FACTORS = [
-            { id: 'def_trig_cafeine', name: 'Caféine', icon: '☕', role: 'trigger', isDefault: true },
-            { id: 'def_trig_gras', name: 'Repas riche / gras', icon: '🍔', role: 'trigger', isDefault: true },
-            { id: 'def_trig_fodmap', name: 'FODMAPs élevés', icon: '🧅', role: 'trigger', isDefault: true },
-            { id: 'def_trig_charge', name: 'Charge mentale', icon: '🤯', role: 'trigger', isDefault: true }
-        ];
-
-        const DEFAULT_PROTECTIVE_FACTORS = [
-            { id: 'def_prot_bouillotte', name: 'Bouillotte', icon: '🔥', role: 'protective', isDefault: true },
-            { id: 'def_prot_tisane', name: 'Tisane', icon: '🍵', role: 'protective', isDefault: true },
-            { id: 'def_prot_marche', name: 'Marche digestive', icon: '🚶', role: 'protective', isDefault: true },
-            { id: 'def_prot_respi', name: 'Respiration', icon: '🫁', role: 'protective', isDefault: true }
-        ];
-
-        const RESTORE_DEFAULTS_MIGRATION_KEY = 'digestiv_restore_4_defaults_v2';
-        if (!localStorage.getItem(RESTORE_DEFAULTS_MIGRATION_KEY)) {
-            localStorage.removeItem(DELETED_DEFAULT_FACTORS_KEY);
-            localStorage.setItem(RESTORE_DEFAULTS_MIGRATION_KEY, '1');
-        }
-        let deletedDefaultFactorNames = JSON.parse(localStorage.getItem(DELETED_DEFAULT_FACTORS_KEY)) || [];
-        let savedFactorOrder = JSON.parse(localStorage.getItem(FACTOR_ORDER_KEY)) || { trigger: [], protective: [] };
         let userCreatedFactors = JSON.parse(localStorage.getItem(USER_FACTORS_KEY)) || [];
         let challenges = JSON.parse(localStorage.getItem(CHALLENGES_LIST_KEY));
         if (!Array.isArray(challenges)) {
@@ -2255,7 +2162,6 @@
             const options = { weekday: 'long', day: 'numeric', month: 'short' };
             document.getElementById('header-date').innerText = now.toLocaleDateString('fr-FR', options);
             initWeatherSwipeGestures();
-            syncAllSymptomRangeFills();
             evaluateGamificationBadges(true);
             refreshAllViews();
             startEveningReminderWatcher();
@@ -3541,13 +3447,10 @@
 
             const pairCounts = {};
             crisisEntries.forEach(entry => {
-                const sig = extractSignificantLifestyleSignals(entry);
-                const normalized = [...new Set([
-                    ...(entry.factors || []),
-                    ...sig.triggers
-                ]
-                    .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
-                    .filter(f => f && !f.includes('Crise aiguë') && !isHealingOrProtectiveFactor(f))
+                const normalized = [...new Set(
+                    (entry.factors || [])
+                        .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
+                        .filter(f => f && !f.includes('Crise aiguë') && !isHealingOrProtectiveFactor(f))
                 )].sort();
 
                 if (normalized.length < 2) return;
@@ -3635,8 +3538,7 @@
 
             const pairCounts = {};
             calmEntries.forEach(entry => {
-                const sig = extractSignificantLifestyleSignals(entry);
-                const protective = [...(entry.protectiveFactors || []), ...sig.healers]
+                const protective = (entry.protectiveFactors || [])
                     .map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim())
                     .filter(f => f && !isExplicitIrritantFactor(f));
                 const safeNonIrritants = (entry.factors || [])
@@ -4022,36 +3924,7 @@
             );
             if (inProtectiveLogs) return true;
             // Mots-clés des solutions d'apaisement / guérisseurs (utilisés pour soulager une crise sans en être la cause)
-            if (/faible stress|sommeil réparateur|transit bristol/.test(lower)) return true;
             return /guérisseur|guerisseur|bouillotte|tisane|marche digestive|respiration|cohérence cardiaque|ostéopath|acupunct|magnétis|massage|probiotique|psyllium|menthe|camomille|fenouil|yoga|méditation|repos|spasfon|antispasmodique/.test(lower);
-        }
-
-        function extractSignificantLifestyleSignals(entry) {
-            const triggers = [];
-            const healers = [];
-
-            const stressVal = entry.stress !== undefined && entry.stress !== null ? Number(entry.stress) : null;
-            if (stressVal !== null) {
-                if (stressVal >= 4) triggers.push('Stress élevé (≥4/5)');
-                else if (stressVal <= 2) healers.push('Faible stress (≤2/5)');
-            }
-
-            const sleepVal = entry.sleep !== undefined && entry.sleep !== null ? Number(entry.sleep) : null;
-            if (sleepVal !== null) {
-                if (sleepVal <= 2) triggers.push('Sommeil dégradé (≤2/5)');
-                else if (sleepVal >= 4) healers.push('Sommeil réparateur (≥4/5)');
-            }
-
-            const bristolVal = entry.bristol !== undefined && entry.bristol !== null ? Number(entry.bristol) : null;
-            if (bristolVal !== null) {
-                if (bristolVal === 0 || bristolVal === 1 || bristolVal >= 6) {
-                    triggers.push(bristolVal === 0 ? 'Absence de selle' : `Selles Bristol T${bristolVal}`);
-                } else if (bristolVal === 3 || bristolVal === 4) {
-                    healers.push(`Transit Bristol T${bristolVal}`);
-                }
-            }
-
-            return { triggers, healers };
         }
 
         function computeRealImpactScores() {
@@ -4060,12 +3933,9 @@
 
             entries.forEach(entry => {
                 const isSymptomatic = entry.pain >= 4 || (entry.bloating ?? 0) >= 4;
-                const sig = extractSignificantLifestyleSignals(entry);
                 const combinedList = [
                     ...(entry.factors || []),
-                    ...(entry.protectiveFactors || []),
-                    ...sig.triggers,
-                    ...sig.healers
+                    ...(entry.protectiveFactors || [])
                 ];
                 const uniqueFactors = [...new Set(
                     combinedList
@@ -4398,40 +4268,12 @@
         function onFactorRoleChange(role) {
             const catSelect = document.getElementById('fc-category');
             const iconSelect = document.getElementById('fc-icon');
-            const trigProps = document.getElementById('fc-trigger-proposals');
-            const protProps = document.getElementById('fc-protective-proposals');
             if (role === 'protective') {
                 catSelect.value = 'Soin & Bien-être';
                 iconSelect.value = '🌿';
-                if (trigProps) trigProps.classList.add('hidden');
-                if (protProps) protProps.classList.remove('hidden');
             } else {
                 catSelect.value = 'Alimentation & Écarts';
                 iconSelect.value = '🍫';
-                if (trigProps) trigProps.classList.remove('hidden');
-                if (protProps) protProps.classList.add('hidden');
-            }
-        }
-
-        function selectFactorProposal(name, role, category, icon) {
-            const roleRadio = document.querySelector(`input[name="fc-role"][value="${role}"]`);
-            if (roleRadio) {
-                roleRadio.checked = true;
-                onFactorRoleChange(role);
-            }
-            const nameInput = document.getElementById('fc-name');
-            const catSelect = document.getElementById('fc-category');
-            const iconSelect = document.getElementById('fc-icon');
-            if (nameInput) nameInput.value = name;
-            if (catSelect) catSelect.value = category;
-            if (iconSelect) {
-                if (!Array.from(iconSelect.options).some(o => o.value === icon)) {
-                    const opt = document.createElement('option');
-                    opt.value = icon;
-                    opt.textContent = icon;
-                    iconSelect.appendChild(opt);
-                }
-                iconSelect.value = icon;
             }
         }
 
@@ -4473,24 +4315,6 @@
             hint.classList.toggle('hidden', !detected);
         }
 
-        let longPressTimer = null;
-        let activeDragFactorKey = null;
-        let activeDragRole = null;
-        let lastSwappedTargetKey = null;
-        let suppressNextFactorClick = false;
-        let activeDragCleanupFn = null;
-
-        function cleanupFactorDragListeners() {
-            if (longPressTimer) {
-                clearTimeout(longPressTimer);
-                longPressTimer = null;
-            }
-            if (typeof activeDragCleanupFn === 'function') {
-                activeDragCleanupFn();
-                activeDragCleanupFn = null;
-            }
-        }
-
         function saveNewCustomFactor() {
             const name = document.getElementById('fc-name').value.trim();
             if (!name) {
@@ -4513,176 +4337,15 @@
             };
 
             userCreatedFactors.unshift(newFactor);
+            saveState();
+
             if (!document.getElementById('checkin-modal').classList.contains('hidden')) {
                 currentUserFactorValues[newFactor.id] = type === 'scale' ? 3 : true;
                 renderStep2Factors();
             }
-            saveState();
 
             document.getElementById('factor-creator-modal').classList.add('hidden');
             showToast(`${role === 'protective' ? 'Protecteur' : 'Facteur'} « ${name} » créé ✨`);
-        }
-
-        function getFactorOrderKey(item) {
-            return item.isDefault ? ('def::' + item.name) : ('usr::' + item.id);
-        }
-
-        function persistOrderedListForRole(role, orderedItems) {
-            const seenKeys = new Set();
-            const uniqueOrdered = orderedItems.filter(it => {
-                const k = getFactorOrderKey(it);
-                if (seenKeys.has(k)) return false;
-                seenKeys.add(k);
-                return true;
-            });
-
-            savedFactorOrder[role] = uniqueOrdered.map(getFactorOrderKey);
-            localStorage.setItem(FACTOR_ORDER_KEY, JSON.stringify(savedFactorOrder));
-
-            const customOrderedIds = uniqueOrdered.filter(i => !i.isDefault).map(i => i.id);
-            const roleCustomMap = new Map(
-                userCreatedFactors
-                    .filter(f => !f.archived && ((role === 'protective') ? f.role === 'protective' : f.role !== 'protective'))
-                    .map(f => [f.id, f])
-            );
-            const reorderedRoleCustoms = customOrderedIds.map(id => roleCustomMap.get(id)).filter(Boolean);
-            const otherCustoms = userCreatedFactors.filter(f => f.archived || ((role === 'protective') ? f.role === 'protective' : f.role !== 'protective'));
-            userCreatedFactors = [...reorderedRoleCustoms, ...otherCustoms];
-            saveState();
-        }
-
-        function getOrderedFactorsForRole(role) {
-            const defaults = (role === 'protective' ? DEFAULT_PROTECTIVE_FACTORS : DEFAULT_TRIGGER_FACTORS)
-                .filter(d => !deletedDefaultFactorNames.includes(d.name));
-            const customs = userCreatedFactors
-                .filter(f => !f.archived && ((role === 'protective') ? f.role === 'protective' : f.role !== 'protective'));
-
-            const seen = new Set();
-            const combined = [...defaults, ...customs].filter(item => {
-                const k = getFactorOrderKey(item);
-                if (seen.has(k)) return false;
-                seen.add(k);
-                return true;
-            });
-
-            const orderArr = Array.isArray(savedFactorOrder[role]) ? savedFactorOrder[role] : [];
-            if (orderArr.length === 0) return combined;
-
-            const rankMap = new Map(orderArr.map((k, idx) => [k, idx]));
-            return combined.slice().sort((a, b) => {
-                const ka = getFactorOrderKey(a);
-                const kb = getFactorOrderKey(b);
-                const ra = rankMap.has(ka) ? rankMap.get(ka) : 9999;
-                const rb = rankMap.has(kb) ? rankMap.get(kb) : 9999;
-                return ra - rb;
-            });
-        }
-
-        function moveFactorToTarget(role, sourceKey, targetKey) {
-            if (!sourceKey || !targetKey || sourceKey === targetKey) return;
-            const currentList = getOrderedFactorsForRole(role);
-            const fromIdx = currentList.findIndex(it => getFactorOrderKey(it) === sourceKey);
-            const toIdx = currentList.findIndex(it => getFactorOrderKey(it) === targetKey);
-            if (fromIdx === -1 || toIdx === -1) return;
-
-            const [moved] = currentList.splice(fromIdx, 1);
-            currentList.splice(toIdx, 0, moved);
-            persistOrderedListForRole(role, currentList);
-            renderStep2Factors();
-        }
-
-        function startFactorLongPress(evt, role, factorKey, tileEl) {
-            // Ignorer le clic droit ou les boutons ✕
-            if (evt.type === 'mousedown' && evt.button !== 0) return;
-            if (evt.target && evt.target.closest('button[aria-label^="Supprimer"]')) return;
-            if (activeDragFactorKey) return;
-
-            cleanupFactorDragListeners();
-
-            const isTouch = evt.type === 'touchstart';
-            const point = evt.touches && evt.touches[0] ? evt.touches[0] : evt;
-            const startX = point.clientX;
-            const startY = point.clientY;
-            let pressTriggered = false;
-
-            const onMove = (moveEvt) => {
-                const mp = moveEvt.touches && moveEvt.touches[0] ? moveEvt.touches[0] : moveEvt;
-                if (!pressTriggered) {
-                    if (Math.hypot(mp.clientX - startX, mp.clientY - startY) > 10) {
-                        cleanupFactorDragListeners();
-                    }
-                    return;
-                }
-                if (!activeDragFactorKey || activeDragRole !== role) return;
-                if (moveEvt.cancelable) moveEvt.preventDefault();
-                const elUnder = document.elementFromPoint(mp.clientX, mp.clientY);
-                const targetTile = elUnder ? elUnder.closest('[data-factor-key][data-factor-role="' + role + '"]') : null;
-                if (targetTile) {
-                    const targetKey = targetTile.getAttribute('data-factor-key');
-                    if (targetKey && targetKey !== activeDragFactorKey && targetKey !== lastSwappedTargetKey) {
-                        lastSwappedTargetKey = targetKey;
-                        moveFactorToTarget(role, activeDragFactorKey, targetKey);
-                    }
-                }
-            };
-
-            const finishInteraction = () => {
-                const wasDragging = pressTriggered && !!activeDragFactorKey;
-                cleanupFactorDragListeners();
-                activeDragFactorKey = null;
-                activeDragRole = null;
-                lastSwappedTargetKey = null;
-                if (wasDragging) {
-                    renderStep2Factors();
-                    setTimeout(() => { suppressNextFactorClick = false; }, 80);
-                } else {
-                    suppressNextFactorClick = false;
-                }
-            };
-
-            if (isTouch) {
-                document.addEventListener('touchmove', onMove, { passive: false });
-                document.addEventListener('touchend', finishInteraction, { once: true });
-                document.addEventListener('touchcancel', finishInteraction, { once: true });
-                activeDragCleanupFn = () => {
-                    document.removeEventListener('touchmove', onMove, { passive: false });
-                    document.removeEventListener('touchend', finishInteraction);
-                    document.removeEventListener('touchcancel', finishInteraction);
-                };
-            } else {
-                document.addEventListener('mousemove', onMove);
-                document.addEventListener('mouseup', finishInteraction, { once: true });
-                window.addEventListener('blur', finishInteraction, { once: true });
-                activeDragCleanupFn = () => {
-                    document.removeEventListener('mousemove', onMove);
-                    document.removeEventListener('mouseup', finishInteraction);
-                    window.removeEventListener('blur', finishInteraction);
-                };
-            }
-
-            longPressTimer = setTimeout(() => {
-                pressTriggered = true;
-                activeDragFactorKey = factorKey;
-                activeDragRole = role;
-                lastSwappedTargetKey = null;
-                suppressNextFactorClick = true;
-                if (navigator.vibrate) {
-                    try { navigator.vibrate(25); } catch (_) {}
-                }
-                const currentTile = document.querySelector(`[data-factor-key="${factorKey}"][data-factor-role="${role}"]`) || tileEl;
-                if (currentTile) {
-                    currentTile.classList.add('ring-2', 'ring-emerald-500', 'scale-[1.02]', 'shadow-md', 'z-10');
-                }
-                showToast('Maintenez et glissez pour déplacer le facteur ↕️');
-            }, 320);
-        }
-
-        function handleFactorTileClick(callback) {
-            if (suppressNextFactorClick) {
-                suppressNextFactorClick = false;
-                return;
-            }
-            callback();
         }
 
         function renderCustomUserFactorCard(f, accentType) {
@@ -4692,7 +4355,7 @@
             const activePill = isProt ? 'bg-success text-white' : 'bg-warning text-white';
 
             if (f.type === 'binary') {
-                const isChecked = val === true;
+                const isChecked = !!val;
                 return `
                     <button type="button" onclick="toggleBinaryUserFactor('${f.id}')" class="w-full flex items-center justify-between p-2.5 rounded-2xl border text-left transition ${isChecked ? activeBorder + ' text-slate-900' : 'border-slate-200 bg-white text-slate-700'}">
                         <span class="text-xs font-medium flex items-center gap-2"><span>${f.icon}</span><span>${f.name}</span></span>
@@ -4716,125 +4379,39 @@
             }
         }
 
-        function openCreatorModal() {
-            const modal = document.getElementById('creator-about-modal');
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function deleteDefaultFactor(name) {
-            if (!deletedDefaultFactorNames.includes(name)) {
-                deletedDefaultFactorNames.push(name);
-                localStorage.setItem(DELETED_DEFAULT_FACTORS_KEY, JSON.stringify(deletedDefaultFactorNames));
-            }
-            selectedLibraryFactors.delete(name);
-            renderStep2Factors();
-            showToast(`Facteur « ${name} » retiré`);
-        }
-
-        function deleteUserCreatedFactor(id) {
-            const target = userCreatedFactors.find(f => f.id === id);
-            userCreatedFactors = userCreatedFactors.filter(f => f.id !== id);
-            delete currentUserFactorValues[id];
-            saveState();
-            renderStep2Factors();
-            showToast(target ? `Facteur « ${target.name} » supprimé` : 'Facteur supprimé');
-        }
-
-        function toggleDefaultFactorChip(name) {
-            if (selectedLibraryFactors.has(name)) selectedLibraryFactors.delete(name);
-            else selectedLibraryFactors.add(name);
-            renderStep2Factors();
-        }
-
-        function renderUnifiedFactorTile(item, accentType) {
-            const isProt = accentType === 'protective';
-            const roleKey = isProt ? 'protective' : 'trigger';
-            const fKey = getFactorOrderKey(item);
-            const isDragging = activeDragFactorKey === fKey;
-            const dragRing = isDragging ? 'ring-2 ring-emerald-500 scale-[1.02] shadow-md z-10' : '';
-
-            const activeCls = isProt
-                ? 'border-success bg-success/10 text-slate-900 font-semibold'
-                : 'border-warning bg-warning/10 text-slate-900 font-semibold';
-            const inactiveCls = 'border-slate-200 bg-white text-slate-700 font-medium hover:bg-softGray/60';
-            const pillCls = isProt ? 'bg-success text-white' : 'bg-warning text-white';
-
-            if (item.isDefault) {
-                const checked = selectedLibraryFactors.has(item.name);
-                return `
-                    <div data-factor-key="${fKey}" data-factor-role="${roleKey}" onmousedown="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" ontouchstart="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" class="flex items-center justify-between gap-1.5 p-2.5 rounded-2xl border transition ${checked ? activeCls : inactiveCls} ${dragRing}">
-                        <button type="button" onclick="handleFactorTileClick(() => toggleDefaultFactorChip('${item.name.replace(/'/g, "\'")}'))" class="flex items-center gap-2 text-left text-xs flex-1 min-w-0">
-                            <span class="shrink-0">${item.icon}</span>
-                            <span class="truncate">${item.name}</span>
-                        </button>
-                        <button type="button" onclick="event.stopPropagation(); deleteDefaultFactor('${item.name.replace(/'/g, "\'")}')" title="Supprimer ce facteur" aria-label="Supprimer ${item.name}" class="w-5 h-5 rounded-full text-[10px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition">
-                            ✕
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (item.type === 'binary') {
-                const isChecked = currentUserFactorValues[item.id] === true;
-                return `
-                    <div data-factor-key="${fKey}" data-factor-role="${roleKey}" onmousedown="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" ontouchstart="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" class="flex items-center justify-between gap-1.5 p-2.5 rounded-2xl border transition ${isChecked ? activeCls : inactiveCls} ${dragRing}">
-                        <button type="button" onclick="handleFactorTileClick(() => toggleBinaryUserFactor('${item.id}'))" class="flex items-center gap-2 text-left text-xs flex-1 min-w-0">
-                            <span class="shrink-0">${item.icon}</span>
-                            <span class="truncate">${item.name}</span>
-                        </button>
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" onclick="event.stopPropagation(); handleFactorTileClick(() => toggleBinaryUserFactor('${item.id}'))" class="text-[9px] font-bold px-1.5 py-0.5 rounded-md transition ${isChecked ? pillCls : 'bg-slate-100 text-slate-400'}">${isChecked ? 'Oui ✓' : 'Non'}</button>
-                            <button type="button" onclick="event.stopPropagation(); deleteUserCreatedFactor('${item.id}')" title="Supprimer ce facteur" aria-label="Supprimer ${item.name}" class="w-5 h-5 rounded-full text-[10px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
-                                ✕
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            const numVal = typeof currentUserFactorValues[item.id] === 'number' ? currentUserFactorValues[item.id] : 0;
-            return `
-                <div data-factor-key="${fKey}" data-factor-role="${roleKey}" onmousedown="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" ontouchstart="startFactorLongPress(event, '${roleKey}', '${fKey}', this)" class="col-span-2 p-2.5 rounded-2xl border transition ${numVal > 0 ? activeCls : 'border-slate-200 bg-white text-slate-700'} ${dragRing} space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-medium text-slate-800 flex items-center gap-1.5 truncate"><span>${item.icon}</span><span class="truncate">${item.name}</span></span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span class="text-[11px] font-bold ${numVal > 0 ? (isProt ? 'text-emerald-700' : 'text-amber-700') : 'text-slate-400'}">${numVal}/5</span>
-                            <button type="button" onclick="deleteUserCreatedFactor('${item.id}')" title="Supprimer ce facteur" aria-label="Supprimer ${item.name}" class="w-5 h-5 rounded-full text-[10px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
-                                ✕
-                            </button>
-                        </div>
-                    </div>
-                    <input type="range" min="0" max="5" value="${numVal}" oninput="setScaleUserFactor('${item.id}', this.value)" class="w-full ${isProt ? 'accent-success' : 'accent-warning'} h-1.5 bg-slate-200 rounded-lg cursor-pointer">
-                </div>
-            `;
-        }
-
         function renderStep2Factors() {
-            const triggerGrid = document.getElementById('survey-trigger-factors-grid');
-            const protectiveGrid = document.getElementById('survey-protective-factors-grid');
+            const triggerCustomContainer = document.getElementById('survey-user-trigger-factors');
+            const protectiveCustomContainer = document.getElementById('survey-user-protective-factors');
 
-            const allTriggers = getOrderedFactorsForRole('trigger');
-            const allProtectives = getOrderedFactorsForRole('protective');
+            const activeTriggers = userCreatedFactors.filter(f => !f.archived && f.role !== 'protective');
+            const activeProtectives = userCreatedFactors.filter(f => !f.archived && f.role === 'protective');
 
-            if (triggerGrid) {
-                triggerGrid.innerHTML = allTriggers.length === 0
-                    ? '<p class="col-span-2 text-[11px] text-slate-400 bg-softGray/60 p-3 rounded-2xl">Aucun déclencheur listé. Ajoutez-en un avec « + Ajouter un facteur ».</p>'
-                    : allTriggers.map(f => renderUnifiedFactorTile(f, 'trigger')).join('');
+            if (triggerCustomContainer) {
+                triggerCustomContainer.innerHTML = activeTriggers.length === 0 ? '' : `
+                    <div class="space-y-1.5">
+                        <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">✨ Vos déclencheurs personnalisés</span>
+                        <div class="space-y-2">
+                            ${activeTriggers.map(f => renderCustomUserFactorCard(f, 'trigger')).join('')}
+                        </div>
+                    </div>
+                `;
             }
 
-            if (protectiveGrid) {
-                protectiveGrid.innerHTML = allProtectives.length === 0
-                    ? '<p class="col-span-2 text-[11px] text-slate-400 bg-softGray/60 p-3 rounded-2xl">Aucun facteur protecteur listé. Ajoutez-en un avec « + Ajouter un facteur ».</p>'
-                    : allProtectives.map(f => renderUnifiedFactorTile(f, 'protective')).join('');
+            if (protectiveCustomContainer) {
+                protectiveCustomContainer.innerHTML = activeProtectives.length === 0 ? '' : `
+                    <div class="space-y-1.5">
+                        <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">✨ Vos protecteurs personnalisés</span>
+                        <div class="space-y-2">
+                            ${activeProtectives.map(f => renderCustomUserFactorCard(f, 'protective')).join('')}
+                        </div>
+                    </div>
+                `;
             }
         }
 
         function toggleBinaryUserFactor(id) {
-            if (currentUserFactorValues[id] === true) {
-                currentUserFactorValues[id] = false;
-            } else {
-                currentUserFactorValues[id] = true;
-            }
+            if (currentUserFactorValues[id]) delete currentUserFactorValues[id];
+            else currentUserFactorValues[id] = true;
             renderStep2Factors();
         }
 
@@ -4981,25 +4558,6 @@
         }
 
         // --- NAVIGATION DANS LE BILAN (AUJOURD'HUI OU DATE ANTÉRIEURE) ---
-        function updateSymptomRangeFill(inputEl, colorHex) {
-            if (!inputEl) return;
-            const min = Number(inputEl.min ?? 0);
-            const max = Number(inputEl.max ?? 10);
-            const val = Number(inputEl.value ?? min);
-            const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
-            inputEl.style.setProperty('--thumb-color', colorHex);
-            inputEl.style.background = `linear-gradient(to right, ${colorHex} ${pct}%, #E2E8F0 ${pct}%)`;
-        }
-
-        function syncAllSymptomRangeFills() {
-            const pEl = document.getElementById('input-pain');
-            const bEl = document.getElementById('input-bloating');
-            const fEl = document.getElementById('input-flatulence');
-            if (pEl) updateSymptomRangeFill(pEl, '#059669');
-            if (bEl) updateSymptomRangeFill(bEl, '#EAB308');
-            if (fEl) updateSymptomRangeFill(fEl, '#6366F1');
-        }
-
         function onCheckinDateChange(isoDate) {
             const hint = document.getElementById('checkin-date-hint');
             const todayIso = getTodayIso();
@@ -5014,13 +4572,10 @@
                 selectedGlobalMood = existing.globalMood !== undefined ? Number(existing.globalMood) : (existing.pain <= 3 ? 4 : 2);
                 selectGlobalMood(selectedGlobalMood);
                 document.getElementById('input-pain').value = existing.pain ?? 0;
-                updateSymptomRangeFill(document.getElementById('input-pain'), '#059669');
                 document.getElementById('pain-display').innerText = (existing.pain ?? 0) + ' / 10';
                 document.getElementById('input-bloating').value = existing.bloating ?? 0;
-                updateSymptomRangeFill(document.getElementById('input-bloating'), '#EAB308');
                 document.getElementById('bloating-display').innerText = (existing.bloating ?? 0) + ' / 10';
                 document.getElementById('input-flatulence').value = existing.flatulence ?? 0;
-                updateSymptomRangeFill(document.getElementById('input-flatulence'), '#6366F1');
                 document.getElementById('flatulence-display').innerText = (existing.flatulence ?? 0) + ' / 10';
                 document.getElementById('input-stress').value = existing.stress ?? 2;
                 document.getElementById('stress-display').innerText = (existing.stress ?? 2) + ' / 5';
@@ -5032,11 +4587,12 @@
                 selectedBristolType = existing.bristol !== undefined ? Number(existing.bristol) : 4;
                 renderBristolSelector();
 
-                selectedLibraryFactors = new Set([
-                    ...(existing.factors || []),
-                    ...(existing.protectiveFactors || [])
-                ].map(f => f.replace(/\s*\(\d+\/5\)$/, '').trim()));
-                renderStep2Factors();
+                document.querySelectorAll('.std-factor').forEach(cb => {
+                    cb.checked = (existing.factors || []).includes(cb.value);
+                });
+                document.querySelectorAll('.protective-factor').forEach(cb => {
+                    cb.checked = (existing.protectiveFactors || []).includes(cb.value);
+                });
             }
         }
 
@@ -5174,13 +4730,10 @@
             }
 
             document.getElementById('input-pain').value = 0;
-            updateSymptomRangeFill(document.getElementById('input-pain'), '#059669');
             document.getElementById('pain-display').innerText = '0 / 10';
             document.getElementById('input-bloating').value = 0;
-            updateSymptomRangeFill(document.getElementById('input-bloating'), '#EAB308');
             document.getElementById('bloating-display').innerText = '0 / 10';
             document.getElementById('input-flatulence').value = 0;
-            updateSymptomRangeFill(document.getElementById('input-flatulence'), '#6366F1');
             document.getElementById('flatulence-display').innerText = '0 / 10';
             selectedGlobalMood = 4;
             selectGlobalMood(selectedGlobalMood);
@@ -5191,7 +4744,7 @@
                 document.getElementById('sleep-display').innerText = '3 / 5';
             }
 
-            selectedLibraryFactors = new Set();
+            document.querySelectorAll('.std-factor, .protective-factor').forEach(cb => cb.checked = false);
             renderBristolSelector();
             renderStep2Factors();
             onCheckinDateChange(chosenDate);
@@ -5234,9 +4787,8 @@
             const flatulence = parseInt(document.getElementById('input-flatulence').value, 10);
             const stress = parseInt(document.getElementById('input-stress').value, 10);
             const sleep = parseInt(document.getElementById('input-sleep')?.value ?? 3, 10);
-            const defaultProtNames = new Set(DEFAULT_PROTECTIVE_FACTORS.map(p => p.name));
-            const stdFactors = Array.from(selectedLibraryFactors).filter(name => !defaultProtNames.has(name));
-            const stdProtectiveFactors = Array.from(selectedLibraryFactors).filter(name => defaultProtNames.has(name));
+            const stdFactors = Array.from(document.querySelectorAll('.std-factor:checked')).map(cb => cb.value);
+            const stdProtectiveFactors = Array.from(document.querySelectorAll('.protective-factor:checked')).map(cb => cb.value);
 
             const customTriggersCollected = [];
             const customProtectiveCollected = [];
@@ -5610,10 +5162,6 @@
         function confirmFullReset() {
             entries = [];
             userCreatedFactors = [];
-            deletedDefaultFactorNames = [];
-            savedFactorOrder = { trigger: [], protective: [] };
-            localStorage.removeItem(DELETED_DEFAULT_FACTORS_KEY);
-            localStorage.removeItem(FACTOR_ORDER_KEY);
             challenges = [];
             gamification = { points: 0, completedChallenges: 0, missedDaysCount: 0, unlockedBadges: [], activeGages: [], rewardedEntryDates: [], rewardedStreakMilestones: [], streakShields: 0, shieldUsedDates: [], bestStreak: 0 };
             reminderSettings = { enabled: false, time: '20:30', lastNotifiedDate: '' };
