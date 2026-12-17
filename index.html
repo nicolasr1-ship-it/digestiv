@@ -231,7 +231,7 @@
                         </button>
                     </div>
                     <p class="text-emerald-50/95 text-xs leading-relaxed mb-4">
-                        Enregistrez vos ressentis, votre transit et vos facteurs chaque jour pour repérer ce qui vous apaise ou vous irrite.
+                        Enregistrez vos ressentis, votre transit et d'autres facteurs pour repérer ce qui vous apaise ou vous irrite.
                     </p>
                     <div class="space-y-2.5">
                         <button onclick="openCheckinModal()" class="w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-sm active:scale-[0.99]">
@@ -301,7 +301,7 @@
                 <div>
                     <h2 class="font-bold text-slate-900 text-lg">Analyses</h2>
                     <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-                        Visualisez l'évolution de vos symptômes, votre transit et les facteurs ou duos associés à vos crises et accalmies.
+                        Visualisez l'évolution de votre transit et comprenez les facteurs qui vous apaisent ou vous irritent.
                     </p>
                 </div>
 
@@ -332,7 +332,6 @@
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <h3 class="font-bold text-slate-800 text-sm">🌈 Ressenti Global de la Journée</h3>
-                                <p class="text-[10px] text-slate-500">Répartition de votre humeur globale sur vos bilans</p>
                             </div>
                             <span id="mood-avg-badge" class="text-[10px] font-bold bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full shrink-0">— / 5</span>
                         </div>
@@ -384,7 +383,7 @@
                             <span class="text-[10px] bg-emerald-500/10 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold shrink-0">Crise vs Calme</span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Affiche uniquement les facteurs ayant un <strong>impact significatif</strong> (déclencheurs ou protecteurs). Les facteurs neutres et les solutions d'apaisement ne sont jamais pénalisés.
+                            Affiche uniquement les facteurs ayant un <strong>impact significatif</strong> (déclencheurs ou protecteurs).
                         </p>
                         <div id="correlations-list" class="space-y-3"></div>
                     </div>
@@ -468,9 +467,6 @@
             <div id="tab-community" class="space-y-4 hidden">
                 <div>
                     <h2 class="font-bold text-slate-900 text-lg">📚 Ressources Médicales & Digestives</h2>
-                    <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
-                        Référentiels cliniques internationaux, nutrition FODMAP, axe cerveau-intestin, traitements validés et associations de patients.
-                    </p>
                 </div>
 
                 <!-- Filtres par thématique médicale -->
@@ -505,7 +501,7 @@
                             <h3 class="font-bold text-slate-900 text-base" id="profile-user-title">Mon Espace Digestiv</h3>
                             <button onclick="openUserNameModal()" class="text-[11px] text-emerald-700 font-semibold hover:underline">✏️ Prénom</button>
                         </div>
-                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi digestif personnel • 100% Hors-ligne</p>
+                        <p class="text-xs text-slate-500" id="profile-first-use-label">Suivi digestif personnel • Données locales + Cloud</p>
                         <span class="inline-block mt-1 text-[10px] bg-success/15 text-success font-semibold px-2 py-0.5 rounded-full" id="total-entries-badge">0 bilan enregistré</span>
                     </div>
                 </div>
@@ -678,22 +674,22 @@
                     <div class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 flex items-start gap-2.5">
                         <span class="text-base shrink-0">✍️</span>
                         <div>
-                            <strong class="text-slate-900 block">Accueil & Bilan (bouton +)</strong>
-                            <span class="text-slate-600 text-[11px]">Notez vos symptômes, votre transit Bristol (aujourd'hui ou à une date passée) ou validez une journée calme en 1 clic.</span>
+                            <strong class="text-slate-900 block">Accueil & Bilan</strong>
+                            <span class="text-slate-600 text-[11px]">Enregistrez vos ressentis, votre transit et d'autres facteurs pour comprendre ce qui vous apaise ou vous irrite.</span>
                         </div>
                     </div>
                     <div class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 flex items-start gap-2.5">
                         <span class="text-base shrink-0">📊</span>
                         <div>
-                            <strong class="text-slate-900 block">Analyses & Combos</strong>
-                            <span class="text-slate-600 text-[11px]">Identifiez les facteurs et duos qui déclenchent vos crises ou apaisent votre ventre.</span>
+                            <strong class="text-slate-900 block">Analyses</strong>
+                            <span class="text-slate-600 text-[11px]">Identifiez les facteurs qui déclenchent vos crises ou apaisent votre ventre.</span>
                         </div>
                     </div>
                     <div class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 flex items-start gap-2.5">
                         <span class="text-base shrink-0">📚</span>
                         <div>
                             <strong class="text-slate-900 block">Ressources Médicales & Urgence Crise</strong>
-                            <span class="text-slate-600 text-[11px]">Accédez aux guides cliniques validés et aux exercices de respiration/postures en cas de crise.</span>
+                            <span class="text-slate-600 text-[11px]">Accédez aux ressources médicales validées et aux bonnes pratiques en cas de crise.</span>
                         </div>
                     </div>
                     <div class="bg-softGray/80 border border-slate-200/70 rounded-2xl p-3 flex items-start gap-2.5">
@@ -948,24 +944,49 @@
                     <input type="text" id="custom-challenge-title" onkeydown="if(event.key==='Enter') saveCustomChallenge(true)" placeholder="Ex: Sans gluten, Pas d'écran 30 min avant dodo..." class="w-full bg-softGray border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="col-span-2">
                         <label class="block text-xs font-bold text-slate-700 mb-1">Durée (jours)</label>
-                        <select id="custom-challenge-duration" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none">
+                        <select id="custom-challenge-duration" onchange="onChallengeDurationSelectChange(this.value, 'custom-challenge-duration-manual')" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none">
                             <option value="3">3 jours (Test flash)</option>
                             <option value="7" selected>7 jours (Recommandé)</option>
                             <option value="14">14 jours (Approfondi)</option>
                             <option value="21">21 jours (Nouvelle habitude)</option>
+                            <option value="custom">✏️ Autre durée (manuelle)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Thématique</label>
-                        <select id="custom-challenge-cat" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none">
-                            <option value="Alimentation">🥗 Alimentation</option>
-                            <option value="Stress">🧘‍♂️ Stress & Sommeil</option>
-                            <option value="Hygiène de vie">🏃‍♂️ Hygiène de vie</option>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Logo</label>
+                        <select id="custom-challenge-icon" class="w-full bg-softGray border border-slate-200 rounded-2xl px-2 py-2 text-base text-center focus:outline-none">
+                            <option value="🧪">🧪</option>
+                            <option value="☕">☕</option>
+                            <option value="🥛">🥛</option>
+                            <option value="🚶">🚶</option>
+                            <option value="🫁">🫁</option>
+                            <option value="💧">💧</option>
+                            <option value="🍬">🍬</option>
+                            <option value="🍵">🍵</option>
+                            <option value="🍽️">🍽️</option>
+                            <option value="🥗">🥗</option>
+                            <option value="🧘">🧘</option>
+                            <option value="😴">😴</option>
+                            <option value="🔥">🔥</option>
+                            <option value="🌿">🌿</option>
+                            <option value="🎯">🎯</option>
                         </select>
                     </div>
+                </div>
+                <div id="custom-challenge-duration-manual-wrap" class="hidden">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre de jours personnalisé</label>
+                    <input type="number" id="custom-challenge-duration-manual" min="1" max="365" placeholder="Ex : 10, 30, 45..." class="w-full bg-softGray border border-slate-200 rounded-2xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Thématique</label>
+                    <select id="custom-challenge-cat" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none">
+                        <option value="Alimentation">🥗 Alimentation</option>
+                        <option value="Stress">🧘‍♂️ Stress & Sommeil</option>
+                        <option value="Hygiène de vie">🏃‍♂️ Hygiène de vie</option>
+                    </select>
                 </div>
 
                 <div class="flex gap-2">
@@ -981,6 +1002,73 @@
     </div>
 
     <!-- ===================================================================== -->
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : MODIFIER UN DÉFI EN COURS (NOM, LOGO, DURÉE)                 -->
+    <!-- ===================================================================== -->
+    <div id="edit-challenge-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">✏️ Modifier le défi en cours</h3>
+                    <p class="text-[11px] text-slate-500">Votre progression déjà validée est conservée.</p>
+                </div>
+                <button type="button" onclick="document.getElementById('edit-challenge-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+            </div>
+            <input type="hidden" id="edit-challenge-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nom du défi</label>
+                    <input type="text" id="edit-challenge-title" onkeydown="if(event.key==='Enter') saveEditedChallenge()" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Durée (jours)</label>
+                        <select id="edit-challenge-duration" onchange="onChallengeDurationSelectChange(this.value, 'edit-challenge-duration-manual')" class="w-full bg-softGray border border-slate-200 rounded-2xl px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none">
+                            <option value="3">3 jours (Test flash)</option>
+                            <option value="7">7 jours (Recommandé)</option>
+                            <option value="14">14 jours (Approfondi)</option>
+                            <option value="21">21 jours (Nouvelle habitude)</option>
+                            <option value="custom">✏️ Autre durée (manuelle)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Logo</label>
+                        <select id="edit-challenge-icon" class="w-full bg-softGray border border-slate-200 rounded-2xl px-2 py-2 text-base text-center focus:outline-none">
+                            <option value="🧪">🧪</option>
+                            <option value="☕">☕</option>
+                            <option value="🥛">🥛</option>
+                            <option value="🚶">🚶</option>
+                            <option value="🫁">🫁</option>
+                            <option value="💧">💧</option>
+                            <option value="🍬">🍬</option>
+                            <option value="🍵">🍵</option>
+                            <option value="🍽️">🍽️</option>
+                            <option value="🥗">🥗</option>
+                            <option value="🧘">🧘</option>
+                            <option value="😴">😴</option>
+                            <option value="🔥">🔥</option>
+                            <option value="🌿">🌿</option>
+                            <option value="🎯">🎯</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="edit-challenge-duration-manual-wrap" class="hidden">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre de jours personnalisé</label>
+                    <input type="number" id="edit-challenge-duration-manual" min="1" max="365" placeholder="Ex : 10, 30, 45..." class="w-full bg-softGray border border-slate-200 rounded-2xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="document.getElementById('edit-challenge-modal').classList.add('hidden')" class="px-4 py-2.5 rounded-2xl bg-softGray text-slate-600 text-xs font-semibold hover:bg-slate-200/70 transition">
+                        Annuler
+                    </button>
+                    <button type="button" onclick="saveEditedChallenge()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-2xl text-xs shadow-md transition">
+                        Enregistrer les modifications
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODALE : BADGE DÉBLOQUÉ (CIRCUIT DE LA RÉCOMPENSE / DOPAMINE)         -->
     <!-- ===================================================================== -->
     <div id="badge-unlock-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
@@ -1291,7 +1379,7 @@
                     <span class="w-9 h-9 rounded-2xl bg-white shadow-xs flex items-center justify-center text-lg">🆘</span>
                     <div>
                         <h3 class="font-bold text-slate-900 text-sm">Protocole Urgence Crise & Apaisement</h3>
-                        <p class="text-[11px] text-slate-500">Outils immédiats pour calmer les spasmes et le nerf vague</p>
+                        <p class="text-[11px] text-slate-500">Bonnes pratiques pour calmer votre système digestif.</p>
                     </div>
                 </div>
                 <button onclick="closeCrisisModal()" class="w-8 h-8 rounded-full bg-white/80 text-slate-600 hover:bg-white flex items-center justify-center text-xs font-bold shadow-xs">✕</button>
@@ -1394,21 +1482,21 @@
                     </ol>
                 </div>
 
-                <!-- 4. Check-list Chaleur & Plantes Validées -->
+                <!-- 4. Réflexes Chaleur & Plantes Validées -->
                 <div class="bg-amber-50/70 border border-amber-200/70 rounded-3xl p-4 space-y-2.5">
                     <h4 class="font-bold text-amber-900 text-xs">☕ Réflexes Chaleur, Hydratation & Phytothérapie</h4>
-                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
-                        <input type="checkbox" class="accent-warning w-4 h-4 rounded mt-0.5">
+                    <div class="flex items-start gap-2.5 text-xs text-slate-700">
+                        <span class="text-amber-600 text-lg leading-none font-black shrink-0 -mt-0.5">•</span>
                         <span><strong>Chaleur locale :</strong> Poser une bouillotte tiède 15-20 min sur l'abdomen pour détendre les fibres musculaires.</span>
-                    </label>
-                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
-                        <input type="checkbox" class="accent-warning w-4 h-4 rounded mt-0.5">
+                    </div>
+                    <div class="flex items-start gap-2.5 text-xs text-slate-700">
+                        <span class="text-amber-600 text-lg leading-none font-black shrink-0 -mt-0.5">•</span>
                         <span><strong>Infusion antispasmodique :</strong> Menthe poivrée, fenouil, mélisse ou camomille matricaire (sans sucre ni miel riche en FODMAP).</span>
-                    </label>
-                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
-                        <input type="checkbox" class="accent-warning w-4 h-4 rounded mt-0.5">
+                    </div>
+                    <div class="flex items-start gap-2.5 text-xs text-slate-700">
+                        <span class="text-amber-600 text-lg leading-none font-black shrink-0 -mt-0.5">•</span>
                         <span><strong>Hydratation fractionnée :</strong> Boire de l'eau à température ambiante par petites gorgées (éviter l'eau glacée ou gazeuse).</span>
-                    </label>
+                    </div>
                 </div>
 
                 <!-- 5. Signaux d'Alerte Médicale -->
@@ -2457,6 +2545,7 @@
                     profileBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-2xl shadow-xs transition shrink-0';
                 }
             }
+            if (typeof updateStreakAndKPIs === 'function') updateStreakAndKPIs();
         }
 
         async function handleGoogleSignIn() {
@@ -2762,7 +2851,8 @@
             }
 
             document.getElementById('total-entries-badge').innerText = `${entries.length} bilan${entries.length > 1 ? 's' : ''} enregistré${entries.length > 1 ? 's' : ''}`;
-            document.getElementById('profile-first-use-label').innerText = `Suivi digestif depuis le ${formatIsoShort(installDate)} • 100% Hors-ligne`;
+            const modeText = currentUser ? 'Sauvegarde Cloud active' : 'Mode local (Cloud optionnel)';
+            document.getElementById('profile-first-use-label').innerText = `Suivi digestif depuis le ${formatIsoShort(installDate)} • ${modeText}`;
         }
 
         function openPeaceInfoModal() {
@@ -3334,13 +3424,14 @@
                 return `
                     <div class="bg-softGray/60 border border-emerald-200/70 rounded-2xl p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full">🧪 ${ch.category}</span>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full">${ch.icon || '🧪'} ${ch.category}</span>
                             <div class="flex items-center gap-1.5">
                                 ${missedCount > 0 ? `<span class="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">⚠️ ${missedCount} écart${missedCount > 1 ? 's' : ''}</span>` : ''}
                                 <span class="text-[11px] text-slate-700 font-bold">${validatedCount} / ${ch.duration} j</span>
+                                <button type="button" onclick="openEditChallengeModal('${ch.id}')" title="Modifier ce défi" class="w-6 h-6 rounded-lg bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border border-slate-200/80 flex items-center justify-center text-[10px] transition active:scale-95">✏️</button>
                             </div>
                         </div>
-                        <h4 class="text-xs font-bold text-slate-900">${ch.title}</h4>
+                        <h4 class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><span>${ch.icon || '🧪'}</span><span>${ch.title}</span></h4>
                         <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
                             <div class="bg-success h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                         </div>
@@ -3480,6 +3571,80 @@
             showToast('Défi sélectionné : choisissez sa durée et sa thématique 👇');
         }
 
+        function onChallengeDurationSelectChange(val, manualInputId) {
+            const wrap = document.getElementById(manualInputId + '-wrap');
+            if (wrap) wrap.classList.toggle('hidden', val !== 'custom');
+            if (val === 'custom') {
+                setTimeout(() => document.getElementById(manualInputId)?.focus(), 50);
+            }
+        }
+
+        function resolveChallengeDuration(selectId, manualInputId) {
+            const selVal = document.getElementById(selectId).value;
+            if (selVal === 'custom') {
+                const manualVal = parseInt(document.getElementById(manualInputId).value, 10);
+                if (!manualVal || manualVal < 1 || manualVal > 365) {
+                    showToast('Indiquez une durée valide (entre 1 et 365 jours)');
+                    return null;
+                }
+                return manualVal;
+            }
+            return parseInt(selVal, 10);
+        }
+
+        function openEditChallengeModal(challengeId) {
+            const ch = challenges.find(c => c.id === challengeId);
+            if (!ch) return;
+            document.getElementById('edit-challenge-id').value = ch.id;
+            document.getElementById('edit-challenge-title').value = ch.title;
+            document.getElementById('edit-challenge-icon').value = ch.icon || '🧪';
+
+            const durSelect = document.getElementById('edit-challenge-duration');
+            const manualWrap = document.getElementById('edit-challenge-duration-manual-wrap');
+            const manualInput = document.getElementById('edit-challenge-duration-manual');
+            const presetValues = ['3', '7', '14', '21'];
+            if (presetValues.includes(String(ch.duration))) {
+                durSelect.value = String(ch.duration);
+                manualWrap.classList.add('hidden');
+                manualInput.value = '';
+            } else {
+                durSelect.value = 'custom';
+                manualWrap.classList.remove('hidden');
+                manualInput.value = ch.duration;
+            }
+            document.getElementById('edit-challenge-modal').classList.remove('hidden');
+        }
+
+        function saveEditedChallenge() {
+            const id = document.getElementById('edit-challenge-id').value;
+            const ch = challenges.find(c => c.id === id);
+            if (!ch) return;
+            const title = document.getElementById('edit-challenge-title').value.trim();
+            if (!title) {
+                showToast('Le nom du défi ne peut pas être vide');
+                return;
+            }
+            const duration = resolveChallengeDuration('edit-challenge-duration', 'edit-challenge-duration-manual');
+            if (!duration) return;
+            const icon = document.getElementById('edit-challenge-icon').value || '🧪';
+
+            ch.title = title;
+            ch.duration = duration;
+            ch.icon = icon;
+
+            if ((ch.checkedDates || []).length >= ch.duration) {
+                ch.completed = true;
+                ch.completedDate = getTodayIso();
+                gamification.completedChallenges += 1;
+                evaluateGamificationBadges(false);
+            }
+
+            saveState();
+            document.getElementById('edit-challenge-modal').classList.add('hidden');
+            renderChallengesUI();
+            showToast(`Défi « ${title} » modifié ✏️`);
+        }
+
         function saveCustomChallenge(keepOpen = false) {
             const activeCount = challenges.filter(c => !c.completed).length;
             if (activeCount >= MAX_ACTIVE_CHALLENGES) {
@@ -3491,14 +3656,17 @@
                 showToast('Indiquez un titre pour votre défi');
                 return;
             }
-            const duration = parseInt(document.getElementById('custom-challenge-duration').value, 10);
+            const duration = resolveChallengeDuration('custom-challenge-duration', 'custom-challenge-duration-manual');
+            if (!duration) return;
             const category = document.getElementById('custom-challenge-cat').value;
+            const icon = document.getElementById('custom-challenge-icon')?.value || '🧪';
 
             challenges.push({
                 id: 'ch_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 title,
                 duration,
                 category,
+                icon,
                 startDate: getTodayIso(),
                 checkedDates: [],
                 missedDates: [],
@@ -3696,6 +3864,12 @@
             document.getElementById('radar-info-modal').classList.remove('hidden');
         }
 
+        let triggerCombosExpanded = false;
+        function toggleTriggerCombosExpanded() {
+            triggerCombosExpanded = !triggerCombosExpanded;
+            renderCombosRadar();
+        }
+
         function renderCombosRadar() {
             const container = document.getElementById('combos-radar-container');
             if (!container) return;
@@ -3711,9 +3885,12 @@
                 return;
             }
 
+            const visible = triggerCombosExpanded ? combos : combos.slice(0, 5);
+            const remaining = combos.length - 5;
+
             container.innerHTML = `
                 <div class="space-y-2">
-                    ${combos.slice(0, 5).map(c => `
+                    ${visible.map(c => `
                         <div class="px-3 py-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-slate-900 truncate">⚡ ${c.factorA} + ${c.factorB}</span>
                             <span class="text-[10px] font-bold bg-white text-amber-800 px-2 py-0.5 rounded-lg border border-amber-200 shrink-0">
@@ -3721,6 +3898,11 @@
                             </span>
                         </div>
                     `).join('')}
+                    ${remaining > 0 ? `
+                        <button type="button" onclick="toggleTriggerCombosExpanded()" class="w-full py-2 rounded-2xl bg-amber-50/60 hover:bg-amber-100/70 text-amber-800 border border-amber-200/70 text-[11px] font-bold transition active:scale-[0.99]">
+                            ${triggerCombosExpanded ? 'Réduire (afficher le top 5) ▲' : `Voir les ${remaining} autres duos déclencheurs ▼`}
+                        </button>
+                    ` : ''}
                 </div>
             `;
         }
@@ -3761,6 +3943,12 @@
                 .sort((a, b) => b.count - a.count);
         }
 
+        let healingCombosExpanded = false;
+        function toggleHealingCombosExpanded() {
+            healingCombosExpanded = !healingCombosExpanded;
+            renderHealingCombosRadar();
+        }
+
         function renderHealingCombosRadar() {
             const container = document.getElementById('healing-combos-radar-container');
             if (!container) return;
@@ -3776,9 +3964,12 @@
                 return;
             }
 
+            const visible = healingCombosExpanded ? combos : combos.slice(0, 5);
+            const remaining = combos.length - 5;
+
             container.innerHTML = `
                 <div class="space-y-2">
-                    ${combos.slice(0, 5).map(c => `
+                    ${visible.map(c => `
                         <div class="px-3 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-slate-900 truncate">✨ ${c.factorA} + ${c.factorB}</span>
                             <span class="text-[10px] font-bold bg-white text-emerald-800 px-2 py-0.5 rounded-lg border border-emerald-200 shrink-0">
@@ -3786,6 +3977,11 @@
                             </span>
                         </div>
                     `).join('')}
+                    ${remaining > 0 ? `
+                        <button type="button" onclick="toggleHealingCombosExpanded()" class="w-full py-2 rounded-2xl bg-emerald-50/60 hover:bg-emerald-100/70 text-emerald-800 border border-emerald-200/70 text-[11px] font-bold transition active:scale-[0.99]">
+                            ${healingCombosExpanded ? 'Réduire (afficher le top 5) ▲' : `Voir les ${remaining} autres duos guérisseurs ▼`}
+                        </button>
+                    ` : ''}
                 </div>
             `;
         }
@@ -4240,15 +4436,46 @@
             .sort((a, b) => Math.abs(b.realImpact) - Math.abs(a.realImpact) || b.total - a.total);
         }
 
+        let correlationsExpanded = false;
+        function toggleCorrelationsExpanded() {
+            correlationsExpanded = !correlationsExpanded;
+            calculateCorrelations();
+        }
+
         function calculateCorrelations() {
-            const sorted = computeRealImpactScores();
+            const allItems = computeRealImpactScores();
             const container = document.getElementById('correlations-list');
-            if (sorted.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-400">Aucun facteur nettement déclencheur ou apaisant isolé pour le moment (les facteurs neutres sont masqués).</p>';
+            if (!container) return;
+            if (allItems.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400">Aucun facteur nettement déclencheur ou apaisant isolé pour le moment.</p>';
                 return;
             }
 
-            container.innerHTML = sorted.slice(0, 6).map(item => {
+            // Séparer déclencheurs (négatifs pour le ventre, realImpact > 0) et positifs (alliés / tolérés, realImpact < 0)
+            const triggers = allItems
+                .filter(item => !item.isProtective && item.realImpact > 0)
+                .sort((a, b) => b.realImpact - a.realImpact || b.total - a.total);
+            const positives = allItems
+                .filter(item => item.isProtective || item.realImpact <= 0)
+                .sort((a, b) => a.realImpact - b.realImpact || b.total - a.total);
+
+            // Liste complète ordonnée du plus négatif (fort déclencheur) au plus positif
+            const fullOrdered = [...triggers, ...positives];
+
+            // Sélection native équilibrée de 8 éléments max (jusqu'à 4 déclencheurs + 4 positifs, avec report)
+            let visibleItems = fullOrdered;
+            if (!correlationsExpanded && fullOrdered.length > 8) {
+                const pickNegCount = Math.min(triggers.length, Math.max(4, 8 - positives.length));
+                const pickPosCount = Math.min(positives.length, 8 - pickNegCount);
+                const selectedTriggers = triggers.slice(0, pickNegCount);
+                const selectedPositives = positives.slice(0, pickPosCount);
+                // Re-trier du plus négatif (fort déclencheur) au plus positif
+                visibleItems = [...selectedTriggers, ...selectedPositives];
+            }
+
+            const remaining = fullOrdered.length - 8;
+
+            const cardsHtml = visibleItems.map(item => {
                 const barColor = item.isProtective || item.realImpact <= -10
                     ? 'bg-success'
                     : (item.realImpact >= 25 ? 'bg-rose-500' : 'bg-warning');
@@ -4259,21 +4486,25 @@
                     <div class="p-3 rounded-2xl bg-softGray/80 border border-slate-200/60 space-y-1.5">
                         <div class="flex justify-between items-center gap-2 text-xs font-semibold text-slate-800">
                             <span class="truncate">${item.name}</span>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.verdict}</span>
-                                <span class="font-bold text-slate-900">${item.displayScore}</span>
-                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.badgeClass}">${item.verdict}</span>
                         </div>
                         <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
                             <div class="${barColor} h-full rounded-full" style="width: ${item.rateWith}%"></div>
                         </div>
-                        <div class="flex justify-between text-[10px] text-slate-500">
+                        <div class="text-[10px] text-slate-500">
                             <span>${detailLine}</span>
-                            <span>${item.stars} (${item.total}x)</span>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            const toggleBtnHtml = remaining > 0 ? `
+                <button type="button" onclick="toggleCorrelationsExpanded()" class="w-full py-2.5 rounded-2xl bg-softGray hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200/80 text-[11px] font-bold transition active:scale-[0.99]">
+                    ${correlationsExpanded ? 'Réduire (afficher les 8 principaux) ▲' : `Voir les ${remaining} autres facteurs ▼`}
+                </button>
+            ` : '';
+
+            container.innerHTML = cardsHtml + toggleBtnHtml;
         }
 
         function adjustTrendZoom(deltaPoints) {
